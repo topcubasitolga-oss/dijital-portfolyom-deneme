@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-drjnXAeShal/CUDf/3q5yjmzzdgC8kYCGy/LPnf9s04=' 'sha256-g2cgEsAskkQpl02aBlHj+7vsdrnZeqGrTJNsYBgu8zA=' 'sha256-girDMVN+XEAmRwHp2f2cgeS5dmFmVzAGy+ZXjegPtuQ=' 'sha256-daEdpEyAJIa8b2VkCqSKcw8PaExcB6Qro80XNes/sHA=' 'sha256-kCvSZDesjNc2xJ4zcVf3Fwzt4WTsyFDZVolTWiYTK8o=' 'sha256-r3KYyv9V+LdlH5+ZvbbsqfWfNjlCkD6GICbyTR0mpPY='; style-src 'unsafe-inline'; font-src 'self'; img-src data: blob:; connect-src https://erfejfzlpbnqsjhuynci.supabase.co; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-drjnXAeShal/CUDf/3q5yjmzzdgC8kYCGy/LPnf9s04=' 'sha256-g2cgEsAskkQpl02aBlHj+7vsdrnZeqGrTJNsYBgu8zA=' 'sha256-girDMVN+XEAmRwHp2f2cgeS5dmFmVzAGy+ZXjegPtuQ=' 'sha256-daEdpEyAJIa8b2VkCqSKcw8PaExcB6Qro80XNes/sHA=' 'sha256-kCvSZDesjNc2xJ4zcVf3Fwzt4WTsyFDZVolTWiYTK8o=' 'sha256-DfZIk+TBBVa4DQzs1sOuTAK8rxvZj2rFpQ1XO3dmGrI='; style-src 'unsafe-inline'; font-src 'self'; img-src data: blob:; connect-src https://erfejfzlpbnqsjhuynci.supabase.co; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dijital Portfolyom</title>
 
@@ -270,15 +270,468 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
 .batch li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:5px 0}
 @media (max-width:560px){.editrow{grid-template-columns:1fr}}
 @media (max-width:560px){.inline{grid-template-columns:1fr}}
+/* ==========================================================================
+   Dijital Portfolyom · Tasarım 2 (Aralık 2026)
+   Temel stilin (src/index.template.html) üstüne gelir; düzen ve sınıf adları aynıdır.
+   Üç renk teması: gece (varsayılan), canli, zumrut. <html data-tema="..."> ile seçilir.
+   Yazı tipleri SIL OFL ile dağıtılır: Plus Jakarta Sans, JetBrains Mono (fonts/ klasörü).
+   ========================================================================== */
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/PlusJakartaSans-latinext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/PlusJakartaSans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url(fonts/JetBrainsMono-latinext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url(fonts/JetBrainsMono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ---------- Renk ve biçim değişkenleri ---------- */
+:root{
+  --display:"Plus Jakarta Sans","Libre Franklin","Segoe UI",system-ui,sans-serif;
+  --body:"Plus Jakarta Sans","Libre Franklin","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono","Courier Prime",ui-monospace,monospace;
+  --serif:"Besley",Georgia,serif;
+  --r-sm:10px;--r:16px;--r-lg:24px;--r-pill:999px;
+  --sh-sm:0 1px 2px rgba(17,20,45,.06),0 2px 8px -2px rgba(17,20,45,.08);
+  --sh:0 2px 4px rgba(17,20,45,.05),0 12px 32px -12px rgba(17,20,45,.22);
+  --sh-lg:0 30px 70px -28px rgba(9,11,40,.55);
+  /* gece */
+  --paper:#F5F6FB;--surface:#FFFFFF;--ink:#11142D;--muted:#5A6180;--line:#E3E6F1;--wash:#EEF0F8;
+  --brand:#3346F0;--brand2:#7A4DFF;--accent:#3346F0;--on-accent:#FFFFFF;--brand-soft:#ECEEFF;
+  --gold:#F7BD45;--gold2:#E5891B;--coral:#FF6B57;--seal:#0B8A61;--mint:#24C79C;--decl:#956600;--crit:#C62828;
+  --night:#0E1135;
+  --grad-hero:radial-gradient(60% 85% at 88% 6%,rgba(247,189,69,.30),transparent 62%),radial-gradient(55% 75% at 0% 100%,rgba(122,77,255,.50),transparent 62%),linear-gradient(135deg,#0E1135 0%,#1A2068 55%,#2E40D6 100%);
+  --grad-card:radial-gradient(70% 120% at 100% 0%,rgba(247,189,69,.28),transparent 60%),linear-gradient(130deg,#151A57 0%,#2638C9 62%,#6B4DF4 100%);
+  --grad-brand:linear-gradient(135deg,var(--brand),var(--brand2));
+  --on-dark:#FFFFFF;--on-dark-muted:rgba(232,236,255,.78);
+}
+:root[data-tema="canli"]{
+  --paper:#FFF8EF;--surface:#FFFFFF;--ink:#1C1A36;--muted:#625F7B;--line:#F0E5D6;--wash:#FFF0DB;
+  --brand:#2457F5;--brand2:#9B3CF0;--accent:#2457F5;--brand-soft:#E8EEFF;
+  --gold:#FFC93D;--gold2:#FF9F1C;--coral:#FF4F79;--seal:#0A9467;--mint:#2BD6A8;--decl:#9A6100;
+  --night:#1A2A9E;--r:20px;--r-lg:30px;
+  --grad-hero:radial-gradient(50% 75% at 92% 0%,rgba(255,201,61,.62),transparent 60%),radial-gradient(45% 65% at 0% 100%,rgba(255,79,121,.55),transparent 62%),linear-gradient(120deg,#1C47D8 0%,#2457F5 42%,#8A3FF0 100%);
+  --grad-card:radial-gradient(70% 120% at 100% 0%,rgba(255,201,61,.45),transparent 60%),linear-gradient(125deg,#1E4CE0 0%,#5A43F0 60%,#B03CE6 100%);
+}
+:root[data-tema="zumrut"]{
+  --display:"Besley",Georgia,serif;
+  --paper:#F4F6F1;--surface:#FFFFFF;--ink:#10241E;--muted:#55675F;--line:#DCE4DD;--wash:#E8EFE9;
+  --brand:#0E7A5F;--brand2:#18A483;--accent:#0E7A5F;--brand-soft:#E3F2EC;
+  --gold:#DDAA45;--gold2:#B07A1F;--coral:#E2704F;--seal:#0B7A53;--mint:#2CC292;--decl:#8E6410;
+  --night:#062A23;
+  --grad-hero:radial-gradient(55% 80% at 90% 6%,rgba(221,170,69,.32),transparent 62%),radial-gradient(50% 70% at 0% 100%,rgba(24,164,131,.40),transparent 62%),linear-gradient(135deg,#05221D 0%,#0A3F34 55%,#0F6A54 100%);
+  --grad-card:radial-gradient(70% 120% at 100% 0%,rgba(221,170,69,.32),transparent 60%),linear-gradient(130deg,#06302A 0%,#0E5E4B 60%,#16876A 100%);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0B0D20;--surface:#141834;--ink:#ECEEFB;--muted:#A3A9C8;--line:#272C4E;--wash:#1A1F40;
+    --brand:#7D8BFF;--brand2:#A98DFF;--accent:#8E9BFF;--on-accent:#0B0D20;--brand-soft:#20264F;
+    --seal:#45D6A6;--mint:#45D6A6;--decl:#E6BC5C;--crit:#FF8A80;
+    --sh-sm:0 1px 2px rgba(0,0,0,.4);--sh:0 12px 32px -14px rgba(0,0,0,.7);
+  }
+  :root[data-tema="canli"]:not([data-theme="light"]){
+    --paper:#120F24;--surface:#1C1934;--ink:#F3F0FF;--muted:#B1ACC9;--line:#2E2A4C;--wash:#241F42;
+    --brand:#7FA0FF;--brand2:#C08BFF;--accent:#8EABFF;--brand-soft:#232A55;--coral:#FF7A98;
+  }
+  :root[data-tema="zumrut"]:not([data-theme="light"]){
+    --paper:#08130F;--surface:#0F1E19;--ink:#E7F2EC;--muted:#9DB3A8;--line:#21352D;--wash:#13261F;
+    --brand:#4FD1AA;--brand2:#7BE0C2;--accent:#5BD6B0;--on-accent:#06130E;--brand-soft:#13312A;
+  }
+}
+
+/* ---------- Genel ---------- */
+/* Tam genişlik bantlar yatay kaydırma oluşturmasın: kök yatayda gizler, gövde keser (yapışkan üst çubuk çalışmaya devam eder). */
+html{scroll-padding-top:84px;overflow-x:hidden}
+body{background:var(--paper);font:400 16px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.022em;line-height:1.1}
+:root[data-tema="zumrut"] h1,:root[data-tema="zumrut"] h2,:root[data-tema="zumrut"] h3{font-weight:700;letter-spacing:-.01em}
+.mono{font-family:var(--mono);font-weight:600;letter-spacing:.01em}
+.eyebrow{font:700 11.5px/1.3 var(--body);letter-spacing:.14em;color:var(--brand)}
+a{color:var(--accent);text-underline-offset:3px}
+::selection{background:color-mix(in srgb,var(--brand) 26%,transparent)}
+.btn{font:700 14px/1 var(--body);padding:12px 18px;border:1.5px solid var(--line);border-radius:var(--r-pill);background:var(--surface);color:var(--ink);gap:8px;box-shadow:var(--sh-sm);transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease}
+.btn:hover{background:var(--surface);border-color:color-mix(in srgb,var(--brand) 45%,var(--line));transform:translateY(-1px);box-shadow:var(--sh)}
+.btn:active{transform:translateY(0)}
+.btn.pri{background:var(--grad-brand);border-color:transparent;color:#fff;box-shadow:0 10px 24px -10px color-mix(in srgb,var(--brand) 75%,transparent)}
+.btn.pri:hover{filter:brightness(1.07);box-shadow:0 16px 30px -12px color-mix(in srgb,var(--brand) 80%,transparent)}
+.btn.big{padding:15px 22px;font-size:15px}
+.btn svg{width:18px;height:18px}
+.btn[disabled]{transform:none;box-shadow:none}
+.link{font:700 14px/1.3 var(--body);color:var(--accent)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:3px;border-radius:6px}
+label{font:700 12.5px/1.3 var(--body);color:var(--muted)}
+input,select,textarea{font:500 15px/1.35 var(--body);border:1.5px solid var(--line);border-radius:var(--r-sm);padding:11px 13px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--brand) 30%,var(--line))}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent)}
+.p-note{font-size:14px;line-height:1.55}
+.f-err{font-weight:700}
+
+/* Tam genişlik bantlar: ana kutudan taşar, sayfanın iki kenarına uzanır. */
+.bleed{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:calc(50vw - 50% + 20px);padding-right:calc(50vw - 50% + 20px)}
+
+/* ---------- Üst çubuk ---------- */
+.top{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line);padding:0;background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px)}
+.top-in{align-items:center;min-height:68px;gap:10px 18px;padding-top:8px;padding-bottom:8px}
+.brand{font:800 19px/1 var(--display);padding:0;gap:10px;letter-spacing:-.02em}
+.brand .logo{width:36px;height:36px;filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--brand) 35%,transparent))}
+.proto{font:700 10.5px/1 var(--body);letter-spacing:.08em;color:var(--decl);border:0;background:color-mix(in srgb,var(--gold) 22%,transparent);border-radius:var(--r-pill);padding:7px 11px;margin:0}
+.tabs{gap:4px;margin:0 0 0 auto;padding:4px;background:var(--wash);border:1px solid var(--line);border-radius:var(--r-pill);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{border:0;border-radius:var(--r-pill);background:transparent;padding:9px 15px;font:700 13.5px/1 var(--body);color:var(--muted);transition:background .15s,color .15s}
+.tabs a:hover{color:var(--ink);background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.tabs a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:var(--sh-sm);border:0}
+.acct{font-size:13.5px;padding-top:10px;padding-bottom:0;min-height:30px}
+.acct:empty{display:none}
+.acct b{font-weight:700}
+.gmsg{border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-sm);padding:13px 16px}
+.gmsg.err{border-color:color-mix(in srgb,var(--crit) 40%,var(--line));background:color-mix(in srgb,var(--crit) 6%,var(--surface))}
+.notice{border:0;border-radius:var(--r);background:color-mix(in srgb,var(--gold) 16%,var(--surface));padding:14px 18px;box-shadow:inset 4px 0 0 var(--gold)}
+.notice b{color:var(--ink)}
+
+/* ---------- Kart biçimi: paneller, formlar, yan bölümler ---------- */
+.panel,.form,.try,.side>section,.codebox{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--sh)}
+.panel,.form{padding:26px}
+.side>section{padding:22px 22px 18px}
+.side h2,.two h2{border-bottom:0;padding-bottom:0;font-size:21px}
+.side section+section{margin-top:18px}
+.codebox{border-radius:var(--r);box-shadow:none;background:var(--wash)}
+
+/* ---------- Tanıtım ---------- */
+#v-tanitim{padding-top:0}
+.t-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px 56px;align-items:center;padding-top:64px;padding-bottom:84px;border:0;background:var(--grad-hero);color:var(--on-dark);overflow:hidden;isolation:isolate}
+.t-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px);-webkit-mask-image:linear-gradient(to bottom,#000,transparent 85%);mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.t-hero::after{content:"";position:absolute;width:560px;height:560px;right:-160px;bottom:-300px;z-index:-1;border-radius:50%;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 60px rgba(255,255,255,.03),0 0 0 120px rgba(255,255,255,.025)}
+.pill-eyebrow{display:inline-flex;align-items:center;gap:9px;font:700 11.5px/1 var(--body);letter-spacing:.13em;color:var(--on-dark);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--r-pill);padding:9px 14px}
+.pill-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 30%,transparent)}
+.t-hero h1{font-size:clamp(40px,5.8vw,68px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 20px;color:#fff}
+.t-hero h1 em{font-style:normal;display:block;background:linear-gradient(95deg,var(--gold) 0%,#FFE29A 45%,var(--coral) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t-hero .lead{color:var(--on-dark-muted);font-size:18px;max-width:52ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-cta .btn.pri{background:#fff;color:var(--night);box-shadow:0 14px 34px -12px rgba(0,0,0,.55)}
+.hero-cta .btn.pri svg{color:var(--brand)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.3);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5)}
+.hero-trust{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;font:600 14px/1.3 var(--body);color:var(--on-dark-muted)}
+.hero-trust li{display:inline-flex;align-items:center;gap:8px}
+.hero-trust svg{width:19px;height:19px;color:var(--gold)}
+.t-visual{position:relative;padding:34px 0 26px}
+.t-visual .try{position:relative;z-index:2;color:var(--ink);border:1px solid rgba(255,255,255,.6);padding:26px;box-shadow:var(--sh-lg)}
+.try h2{font-size:22px}
+.try-out{border-top:1.5px dashed var(--line)}
+.try-out .seal{color:var(--seal)}
+.try-row{border-color:var(--line)}
+.deco-medal{position:absolute;z-index:3;width:104px;top:-6px;right:-26px;transform:rotate(12deg);filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));animation:float 6s ease-in-out infinite}
+.deco-toast{position:absolute;z-index:3;right:-22px;bottom:-4px;display:flex;align-items:center;gap:12px;background:var(--surface);color:var(--ink);border-radius:var(--r);padding:12px 16px 12px 12px;box-shadow:var(--sh-lg);animation:float 7s ease-in-out -2s infinite}
+.deco-toast .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--mint) 20%,transparent);color:var(--seal)}
+.deco-toast .ic svg{width:22px;height:22px}
+.deco-toast b{display:block;font-size:14px}
+.deco-toast small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+
+.t-band{list-style:none;margin:-34px 0 0;padding:0;position:relative;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh)}
+.t-band li{padding:20px 22px}
+.t-band li+li{border-left:1px solid var(--line)}
+.t-band b{display:block;font:800 26px/1.1 var(--display);letter-spacing:-.02em;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t-band span{display:block;color:var(--muted);font-size:14px;margin-top:6px;line-height:1.45}
+
+.t-sec{margin-top:88px}
+.kicker{font:800 12px/1 var(--body);letter-spacing:.16em;color:var(--brand);margin-bottom:12px}
+.t-sec>h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px;max-width:22ch}
+.steps{gap:20px}
+.steps li{position:relative;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:26px 24px 22px;box-shadow:var(--sh-sm);transition:transform .2s ease,box-shadow .2s ease}
+.steps li:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.steps .st-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--grad-brand);color:#fff;box-shadow:0 12px 22px -10px color-mix(in srgb,var(--brand) 80%,transparent)}
+.steps .st-ic svg{width:26px;height:26px}
+.steps .n{position:absolute;top:16px;right:22px;font:800 64px/1 var(--display);color:var(--wash);letter-spacing:-.04em}
+.steps h3{font-size:20px;margin:18px 0 8px;position:relative}
+.steps p{position:relative}
+
+.t-show{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:40px 56px;align-items:center}
+.t-show h2{font-size:clamp(28px,3.8vw,40px);margin:0 0 16px}
+.t-show .lead{font-size:17px}
+.ticks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.ticks li{display:flex;align-items:center;gap:10px;font-weight:600}
+.ticks svg{width:22px;height:22px;flex:none;padding:3px;border-radius:50%;background:color-mix(in srgb,var(--mint) 22%,transparent);color:var(--seal)}
+.show-cert{position:relative;perspective:1400px}
+.show-cert::before{content:"";position:absolute;inset:8% -4% -6% 10%;border-radius:var(--r-lg);background:var(--grad-card);transform:rotate(4deg);opacity:.9;z-index:0}
+.show-cert .cert{position:relative;z-index:1;transform:rotate(-2deg)}
+
+.two{gap:20px}
+.card-list{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:26px;box-shadow:var(--sh-sm)}
+.card-list h2{display:flex;align-items:center;gap:12px;font-size:22px;margin-bottom:6px}
+.h-ic{width:42px;height:42px;flex:none;border-radius:13px;display:inline-grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.h-ic svg{width:22px;height:22px}
+.gain li{border-bottom:1px solid var(--line);padding:13px 0;grid-template-columns:26px minmax(0,1fr)}
+.gain li:last-child{border-bottom:0;padding-bottom:0}
+.gain svg{width:22px;height:22px;padding:3px;border-radius:50%;background:color-mix(in srgb,var(--mint) 20%,transparent);color:var(--seal);margin-top:1px}
+.gain b{font-weight:700}
+
+.t-trust{padding-top:72px;padding-bottom:78px;margin-top:88px;background:var(--grad-hero);color:var(--on-dark)}
+.t-trust .kicker{color:var(--gold)}
+.t-trust>h2{color:#fff}
+.trust-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.trust-grid li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r-lg);padding:22px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.trust-grid .h-ic{background:rgba(255,255,255,.12);color:var(--gold);margin-bottom:16px}
+.trust-grid b{display:block;font:700 16.5px/1.3 var(--display);color:#fff}
+.trust-grid li>span:last-child{display:block;margin-top:8px;font-size:14.5px;color:var(--on-dark-muted)}
+
+.t-cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 30px;align-items:center;margin-top:64px;padding:34px 36px;border:0;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh)}
+.t-cta h2{font-size:clamp(24px,3vw,32px)}
+.t-cta p{color:var(--muted);margin-top:8px;max-width:56ch}
+.t-cta-b{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---------- Belge (sertifika görünümü) ---------- */
+.cert{--c-ink:#18183A;--c-muted:#5F6382;--c-line:#E4DCC6;background:#FFFDF8;color:var(--c-ink);border-radius:18px;padding:12px;box-shadow:var(--sh-lg)}
+.cert-in{position:relative;overflow:hidden;border:1.5px solid #D9C690;border-radius:12px;padding:26px 28px 22px;background:
+  radial-gradient(120% 80% at 0% 0%,rgba(247,189,69,.10),transparent 55%),
+  radial-gradient(120% 80% at 100% 100%,rgba(51,70,240,.07),transparent 55%),
+  repeating-radial-gradient(circle at 50% 120%,rgba(201,170,92,.10) 0 1px,transparent 1px 9px),#FFFDF8}
+.cert-in::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,170,92,.45);border-radius:8px;pointer-events:none}
+.cert-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative}
+.cert-brand{display:inline-flex;align-items:center;gap:8px;font:800 13px/1 var(--body);letter-spacing:-.01em;color:var(--c-ink)}
+.cert-brand svg{width:24px;height:24px}
+.cert-code{font-size:12.5px;color:var(--c-muted);background:#F5EEDC;border-radius:var(--r-pill);padding:6px 10px}
+.cert-kicker{position:relative;margin-top:22px;font:700 11px/1 var(--body);letter-spacing:.24em;color:#A27B1C;text-align:center}
+.cert .cert-title{position:relative;font:700 clamp(22px,3vw,30px)/1.15 var(--serif);letter-spacing:-.01em;text-align:center;margin:12px auto 8px;max-width:22ch;color:var(--c-ink)}
+.cert-to{position:relative;text-align:center;color:var(--c-muted);font-size:14px}
+.cert-to b{display:block;font:700 21px/1.3 var(--serif);color:var(--c-ink);letter-spacing:.06em;margin-top:2px}
+.cert .cert-meta{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 16px;margin:20px 0 0;padding:14px 0 0;border-top:1px solid var(--c-line)}
+.cert .cert-meta div{min-width:0}
+.cert .cert-meta dt{font:700 10px/1.2 var(--body);letter-spacing:.14em;color:var(--c-muted);text-transform:uppercase}
+.cert .cert-meta dd{margin:4px 0 0;font-weight:700;font-size:14px;overflow-wrap:anywhere;color:var(--c-ink)}
+.cert .cert-meta dd .mono{white-space:nowrap}
+.cert-foot{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:16px}
+.cert-foot .qr{width:84px;height:84px;border:0;border-radius:8px;box-shadow:0 0 0 1px var(--c-line)}
+.cert-foot .seal{width:112px;color:var(--seal)}
+.cert-foot .sig{flex:1;text-align:center;font-size:12px;color:var(--c-muted);padding-bottom:6px}
+.cert-foot .sig b{display:block;font:700 15px/1.2 var(--serif);color:var(--c-ink);border-bottom:1px solid var(--c-line);padding-bottom:6px;margin:0 auto 6px;max-width:220px}
+.cert.mini .cert-in{padding:22px 22px 18px}
+
+/* ---------- Doğrulama ---------- */
+.ver-head{text-align:center;border:0;padding:20px 0 6px;margin-bottom:22px;display:flex;flex-direction:column;align-items:center}
+.ver-head h1{font-size:clamp(34px,5.4vw,56px)}
+.ver-head p:last-child{margin:0 auto}
+.ver-badge{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--grad-brand);color:#fff;margin-bottom:16px;box-shadow:0 18px 34px -14px color-mix(in srgb,var(--brand) 85%,transparent)}
+.ver-badge svg{width:32px;height:32px}
+.ver-form{max-width:720px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);padding:8px 8px 8px 22px;box-shadow:var(--sh);align-items:center;flex-wrap:nowrap}
+.ver-form .fld{display:flex;flex-direction:column}
+.ver-form label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ver-form input{border:0;box-shadow:none;background:transparent;font:700 20px/1.2 var(--mono);letter-spacing:.04em;padding:12px 4px}
+.ver-form input:focus{box-shadow:none}
+.ver-form .btn{padding:16px 26px;font-size:15px}
+.chips{justify-content:center;max-width:720px;margin-left:auto;margin-right:auto}
+.chip{font:600 13px/1 var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);padding:8px 12px;box-shadow:var(--sh-sm)}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+#ver-result{max-width:1040px;margin:0 auto}
+#ver-result .notice{margin:26px auto 0;max-width:840px}
+.ver{border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh);margin-top:26px;padding:26px;gap:26px}
+.ver.ok{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;max-width:none;background:transparent;border:0;box-shadow:none;padding:0}
+.ver.ok .cert .seal{width:118px}
+.checks{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--sh)}
+.checks .eyebrow{color:var(--seal);display:flex;align-items:center;gap:8px}
+.checks .eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 30%,transparent)}
+.checks h2{font-size:23px;margin:10px 0 16px}
+.checks ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.checks li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--line);animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.checks li:last-child{border-bottom:0}
+.checks li:nth-child(2){animation-delay:.12s}.checks li:nth-child(3){animation-delay:.24s}.checks li:nth-child(4){animation-delay:.36s}.checks li:nth-child(5){animation-delay:.48s}.checks li:nth-child(6){animation-delay:.6s}
+.checks .ck{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--mint) 22%,transparent);color:var(--seal)}
+.checks .ck svg{width:17px;height:17px}
+.checks li.warn .ck{background:color-mix(in srgb,var(--gold) 26%,transparent);color:var(--decl)}
+.checks li.info .ck{background:var(--brand-soft);color:var(--brand)}
+.checks b{display:block;font-size:15px}
+.checks small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px;overflow-wrap:anywhere}
+.checks .f-actions{margin-top:18px}
+.checks .p-note{margin-top:14px}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ver.no{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;max-width:840px;margin-left:auto;margin-right:auto;background:var(--surface);border:1px solid var(--line)}
+.ver.no h2{font-size:23px;margin:4px 0 8px}
+.ver-ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--wash);color:var(--muted)}
+.ver-ic svg{width:28px;height:28px}
+.ver.no.st-rev{box-shadow:var(--sh),inset 5px 0 0 var(--crit)} .ver.no.st-rev .ver-ic{background:color-mix(in srgb,var(--crit) 12%,transparent);color:var(--crit)}
+.ver.no.st-arch{box-shadow:var(--sh),inset 5px 0 0 var(--gold)} .ver.no.st-arch .ver-ic{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--decl)}
+.ver.no.st-none .ver-ic{background:var(--brand-soft);color:var(--brand)}
+.ver.no.st-err .ver-ic{background:color-mix(in srgb,var(--crit) 12%,transparent);color:var(--crit)}
+.note{margin:40px auto 0;text-align:center;max-width:68ch}
+.note h2{color:var(--brand)}
+#v-dogrula .empty{text-align:center}
+
+/* ---------- Giriş ---------- */
+#v-giris .vhead{border:0;margin-bottom:12px}
+.recent.demo{display:grid;gap:10px;margin-top:14px}
+.recent.demo li{border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 12px 16px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
+.recent.demo li:hover{border-color:color-mix(in srgb,var(--brand) 40%,var(--line));box-shadow:var(--sh-sm)}
+
+/* ---------- Veli: portfolyo ---------- */
+.who{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);padding:8px 10px 8px 18px;box-shadow:var(--sh-sm);display:inline-flex}
+.who select{border:0;background:var(--wash);border-radius:var(--r-pill);padding:9px 14px;font-weight:700}
+.hero{position:relative;overflow:hidden;isolation:isolate;border:0;border-radius:var(--r-lg);background:var(--grad-card);color:#fff;padding:30px 32px 28px;box-shadow:var(--sh-lg);align-items:center}
+.hero::after{content:"";position:absolute;z-index:-1;width:420px;height:420px;right:-120px;top:-180px;border-radius:50%;border:1px solid rgba(255,255,255,.15);box-shadow:0 0 0 50px rgba(255,255,255,.04),0 0 0 100px rgba(255,255,255,.03)}
+.hero .eyebrow{color:rgba(255,255,255,.75)}
+.hero .avatar{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;margin-bottom:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);font:800 22px/1 var(--display);letter-spacing:.02em;color:#fff}
+.name{font-size:clamp(34px,6vw,64px);letter-spacing:-.035em;margin:8px 0 8px;color:#fff}
+.hero .sub{color:rgba(255,255,255,.8)}
+.tally{gap:10px;margin:22px 0 14px}
+.tally>div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 16px;min-width:116px}
+.tally dt{color:rgba(255,255,255,.75);font-size:10.5px}
+.tally dd{font:800 30px/1 var(--display);margin-top:6px;color:#fff}
+.tally .k dd{color:#9FF3D3} .tally .b dd{color:#FFD98A}
+.mix{height:8px;border-radius:var(--r-pill);overflow:hidden;background:rgba(255,255,255,.14)}
+.mix .k{background:#5EE6B8} .mix .e{background:#fff} .mix .b{background:repeating-linear-gradient(90deg,#FFD98A 0 4px,transparent 4px 7px)}
+.hero-seal{color:#fff;opacity:.95;filter:drop-shadow(0 12px 22px rgba(0,0,0,.25))}
+.actions{gap:10px;margin-top:20px}
+.index{gap:8px;margin-top:26px}
+.index button{font:700 13.5px/1 var(--body);border:1px solid var(--line);border-radius:var(--r-pill);padding:9px 14px;background:var(--surface);box-shadow:var(--sh-sm)}
+.index button:hover{border-color:var(--brand);color:var(--brand)}
+.index button span{font-family:var(--mono);font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:var(--r-pill);padding:2px 7px;margin-left:6px}
+.index button[disabled]{box-shadow:none;background:transparent}
+.sec{margin-top:40px}
+.sec-h{border-bottom:0;padding-bottom:12px;align-items:center}
+.sec-h h2{display:flex;align-items:center;gap:12px;font-size:25px}
+.sec-ic{width:40px;height:40px;flex:none;border-radius:13px;display:inline-grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.sec-ic svg{width:22px;height:22px}
+.sec-n{font-weight:700;color:var(--muted);background:var(--wash);border-radius:var(--r-pill);padding:6px 11px}
+.rows{display:grid;gap:10px}
+.row{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--sh-sm);overflow:hidden;transition:box-shadow .15s,border-color .15s}
+.row:hover{box-shadow:var(--sh);border-color:color-mix(in srgb,var(--brand) 22%,var(--line))}
+.row.tr-kurum{box-shadow:var(--sh-sm),inset 4px 0 0 var(--mint)}
+.row.tr-edevlet{box-shadow:var(--sh-sm),inset 4px 0 0 var(--brand)}
+.row.tr-beyan{box-shadow:var(--sh-sm),inset 4px 0 0 var(--gold)}
+.row-b{padding:16px 18px 16px 22px;gap:6px 20px}
+.row-b:hover{background:transparent}
+.r-date{font-size:13px;color:var(--muted)}
+.r-title{font-weight:700;font-size:16.5px}
+.t-k{font:800 11px/1 var(--body);letter-spacing:.1em;color:var(--seal);background:color-mix(in srgb,var(--mint) 16%,transparent);border-radius:var(--r-pill);padding:6px 10px 6px 6px}
+.t-k svg{width:18px;height:18px}
+.t-e{font:800 11px/1 var(--body);letter-spacing:.1em;border:0;color:var(--brand);background:var(--brand-soft);border-radius:var(--r-pill);padding:7px 10px}
+.t-b{font:800 11px/1 var(--body);letter-spacing:.12em;border:1.5px dashed color-mix(in srgb,var(--decl) 60%,transparent);color:var(--decl);background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:var(--r-pill);padding:6px 10px}
+.t-x{border-radius:var(--r-pill);font-weight:800;font-size:11px}
+.t-code{font-size:12.5px;color:var(--muted)}
+.row-d{padding:0 18px 18px 22px;grid-template-columns:minmax(0,1fr) auto;border-top:1px dashed var(--line);padding-top:14px;margin:0 0 0 0}
+.row-d .qr{border-radius:10px;border:0;box-shadow:0 0 0 1px var(--line)}
+.row.off{box-shadow:none;background:var(--wash)}
+@keyframes flash{from{background:color-mix(in srgb,var(--mint) 26%,transparent)}to{background:transparent}}
+
+/* ---------- Kurum paneli ---------- */
+.kid{border:0;border-radius:var(--r-lg);background:var(--grad-card);color:#fff;padding:26px 30px;box-shadow:var(--sh-lg);margin-bottom:22px}
+.kid .eyebrow{color:rgba(255,255,255,.75)}
+.kid h1{color:#fff;font-size:clamp(28px,4.4vw,44px)}
+.kid p:last-child{color:rgba(255,255,255,.8)}
+.kid .seal{color:#fff}
+.stu th{font:800 10.5px/1.3 var(--body)}
+.stu tr:hover td{background:color-mix(in srgb,var(--wash) 60%,transparent)}
+.recent li{border-bottom:1px solid var(--line)}
+.recent li:last-child{border-bottom:0}
+.done{border-top:1.5px dashed var(--line)}
+.erow{border-bottom:1px solid var(--line)}
+
+/* ---------- Rapor ---------- */
+.rep-bar{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;box-shadow:var(--sh-sm)}
+.sheet{--display:"Besley",Rockwell,Georgia,serif;--body:"Libre Franklin","Franklin Gothic Medium","Segoe UI",system-ui,sans-serif;--mono:"Courier Prime","Courier New",ui-monospace,monospace;border-radius:6px;box-shadow:var(--sh-lg)}
+
+/* ---------- Yönetim ---------- */
+.ylist{display:grid;gap:10px}
+.yrow{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:14px 18px;box-shadow:var(--sh-sm)}
+.vhead{border-bottom:0;padding-bottom:6px}
+
+/* ---------- Tema seçici (yalnız deneme sürümlerinde) ---------- */
+.tema-sec{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);padding:7px 8px 7px 14px;box-shadow:var(--sh);font:700 12px/1 var(--body);color:var(--muted)}
+.tema-sec button{width:26px;height:26px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
+.tema-sec button[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--ink)}
+.tema-sec .tg{background:linear-gradient(135deg,#1A2068,#7A4DFF)} .tema-sec .tc{background:linear-gradient(135deg,#2457F5,#FF4F79)} .tema-sec .tz{background:linear-gradient(135deg,#0A3F34,#DDAA45)}
+
+/* ---------- Alt bilgi ---------- */
+.foot{margin-top:40px;border-top:0;background:var(--night);color:rgba(232,236,255,.75);padding:36px 0 48px}
+.foot-brand{display:flex;align-items:center;gap:10px;color:#fff;font:800 17px/1 var(--display)}
+.foot-brand .logo{width:30px;height:30px}
+
+/* ---------- Telefon ve tablet ---------- */
+@media (max-width:960px){
+  .t-hero{grid-template-columns:1fr;padding-top:44px;padding-bottom:70px}
+  .t-visual{max-width:560px}
+  .t-band{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .t-band li:nth-child(3){border-left:0}
+  .t-band li:nth-child(n+3){border-top:1px solid var(--line)}
+  .t-show,.ver.ok{grid-template-columns:1fr}
+  .trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .top{position:relative}
+  .top-in{min-height:60px}
+  .proto{font-size:9.5px;padding:6px 9px}
+  .brand span{font-size:17px}
+  .tabs{width:100%;margin-left:0;overflow-x:auto;justify-content:flex-start}
+  .t-hero{padding-top:34px;padding-bottom:62px}
+  .t-hero h1{font-size:40px}
+  .deco-medal{width:78px;right:-6px;top:4px}
+  .deco-toast{right:0;bottom:-10px}
+  .t-band{grid-template-columns:1fr}
+  .show-cert::before{transform:none;inset:6% 0 -4% 8%}
+  .show-cert .cert{transform:none}
+  .t-band li+li{border-left:0;border-top:1px solid var(--line)}
+  .trust-grid{grid-template-columns:1fr}
+  .t-cta{grid-template-columns:1fr;padding:26px 22px}
+  .ver-form{border-radius:var(--r-lg);flex-wrap:wrap;padding:10px}
+  .ver-form .btn{width:100%;justify-content:center}
+  .ver.no{grid-template-columns:1fr}
+  .hero{padding:24px 20px}
+  .tally>div{min-width:0;flex:1 1 40%}
+  .hero-seal{position:absolute;right:16px;top:18px;width:84px;margin:0;order:0}
+  .tema-sec{padding:6px;font-size:0;gap:6px}
+  .tema-sec button{width:22px;height:22px}
+  .cert-in{padding:22px 16px 18px}
+  .cert-foot .seal,.ver.ok .cert .seal{width:88px}
+  .cert-foot .qr{width:70px;height:70px}
+  .cert-foot .sig{display:none}
+  .who{display:flex;border-radius:var(--r-lg)}
+  .tema-sec{right:12px;bottom:12px}
+}
+
+/* ---------- Yazdırma: yalnız belge ---------- */
+@media print{
+  body.print-cert{background:#fff}
+  body.print-cert *{visibility:hidden!important}
+  body.print-cert .ver.ok .cert,body.print-cert .ver.ok .cert *{visibility:visible!important}
+  body.print-cert .ver.ok .cert{position:absolute;left:0;top:0;width:100%;box-shadow:none}
+  .top,.foot,.tema-sec{display:none}
+}
+@media (prefers-reduced-motion:reduce){.deco-medal,.deco-toast{animation:none}}
+
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-seal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="8.1" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M7.7 12.3l3 3 5.7-6.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="square"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--brand)"/><stop offset="1" style="stop-color:var(--brand2)"/></linearGradient>
+<linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold2)"/></linearGradient>
+</defs>
+<symbol id="i-seal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="8.1" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M7.7 12.3l3 3 5.7-6.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="square"/></symbol>
+<symbol id="i-logo" viewBox="0 0 24 24"><path d="M12.00 2.40Q14.64 0.43 16.17 3.35Q19.40 2.72 19.51 6.01Q22.70 6.85 21.36 9.86Q23.87 12.00 21.36 14.14Q22.70 17.15 19.51 17.99Q19.40 21.28 16.17 20.65Q14.64 23.57 12.00 21.60Q9.36 23.57 7.83 20.65Q4.60 21.28 4.49 17.99Q1.30 17.15 2.64 14.14Q0.13 12.00 2.64 9.86Q1.30 6.85 4.49 6.01Q4.60 2.72 7.83 3.35Q9.36 0.43 12.00 2.40Z" fill="url(#g-brand)"/><circle cx="12" cy="12" r="6.7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/><path d="M8.7 12.2l2.3 2.3 4.4-4.9" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></symbol>
+<symbol id="i-q" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.6v.4"/><path d="M12 17h.01"/></g></symbol>
+<symbol id="i-archive" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4.5" rx="1.2"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></g></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM18 14h2.5M14 18v2.5"/></g></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.2L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.2 19 4 20z"/><path d="M13.5 7.3l3.2 3.2"/></g></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M8 13.5h8"/></g></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.6c0 4.4-3.1 7.7-7.5 9.4-4.4-1.7-7.5-5-7.5-9.4V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></g></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2"/></g></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></g></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.1 1.1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.1-1.1"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="i-school" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M5 20.5V10l7-5 7 5v10.5M10 20.5v-5h4v5"/><path d="M12 9.5v.01"/></g></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.8 14.6c2.3.2 4 1.8 4.6 4.9"/></g></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.7 5.2 5.3 1.8-5.3 1.8L12 17.5l-1.7-5.2L5 10.5l5.3-1.8z"/><path d="M19 16.5l.6 1.8 1.9.7-1.9.6-.6 1.9-.6-1.9-1.9-.6 1.9-.7z"/></g></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol>
+<symbol id="i-report" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5M9 12.5h7M9 16h7"/></g></symbol>
+<symbol id="s-sertifika" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.5" r="5.2"/><path d="M8.6 10.6L6.5 3.5h3.3L12 8M15.4 10.6l2.1-7.1h-3.3L12 8"/><path d="M12 12.3l.7 1.4 1.5.2-1.1 1 .3 1.5-1.4-.7-1.4.7.3-1.5-1.1-1 1.5-.2z"/></g></symbol>
+<symbol id="s-egitim" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.8c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.8M21.5 9.5v5"/></g></symbol>
+<symbol id="s-yarisma" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5.5a4 4 0 0 1-8 0z"/><path d="M8 6H5.2A2.6 2.6 0 0 0 8 10.3M16 6h2.8a2.6 2.6 0 0 1-2.8 4.3M12 13.5V17M8.5 20.5h7M9.5 17h5v3.5h-5z"/></g></symbol>
+<symbol id="s-sergi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="12" rx="1.5"/><path d="M6.5 13l3.5-3.5 2.5 2.5 2-2 3 3M8.5 20.5l1.5-4.5M15.5 20.5L14 16"/></g></symbol>
+<symbol id="s-hizmet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-7.5-4.3-7.5-9.6A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.5c0 5.3-7.5 9.6-7.5 9.6z"/></g></symbol>
+<symbol id="s-referans" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/><path d="M9 9.2c-.8.3-1.2 1-1.2 1.9v1.3h2v-2h-1M14.2 9.2c-.8.3-1.2 1-1.2 1.9v1.3h2v-2h-1"/></g></symbol>
+</svg>
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#tanitim"><svg aria-hidden="true"><use href="#i-seal"/></svg>Dijital Portfolyom</a>
+    <a class="brand" href="#tanitim"><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg><span>Dijital Portfolyom</span></a>
     <p class="proto" id="env-chip" hidden>DENEME ORTAMI · VERİLER KURGUSALDIR</p>
     <nav class="tabs" aria-label="Görünümler" id="tabs"></nav>
   </div>
@@ -289,13 +742,24 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
 <main class="wrap" id="app">
 
 <section class="view" id="v-tanitim" data-view="tanitim">
-  <div class="t-hero">
-    <div>
-      <p class="eyebrow">OKULLAR VE KURUMLAR İÇİN</p>
-      <h1>Verdiğiniz her belge kendini kanıtlasın.</h1>
+  <div class="t-hero bleed">
+    <div class="t-copy">
+      <p class="pill-eyebrow"><span class="dot" aria-hidden="true"></span>OKULLAR VE KURUMLAR İÇİN</p>
+      <h1>Verdiğiniz her belge <em>kendini kanıtlasın.</em></h1>
       <p class="lead">Dijital Portfolyom, kurumunuzun verdiği sertifika, başarı ve katılım belgelerine doğrulama kodu ve karekod ekler. Belgeler öğrencinin portfolyosunda toplanır, veli tek raporla paylaşır, belgeyi alan kişi kodu sorgular.</p>
+      <div class="hero-cta">
+        <button type="button" class="btn pri big" data-act="t-start">Kurumunuzu ekleyin<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <a class="btn ghost big" href="#dogrula">Bir kodu doğrulayın</a>
+      </div>
+      <ul class="hero-trust">
+        <li><svg aria-hidden="true"><use href="#i-shield"/></svg>Kurum onaylı mühür</li>
+        <li><svg aria-hidden="true"><use href="#i-qr"/></svg>Karekodla doğrulama</li>
+        <li><svg aria-hidden="true"><use href="#i-lock"/></svg>Paylaşımı veli yönetir</li>
+      </ul>
     </div>
-    <form class="try" id="t-form" novalidate>
+    <div class="t-visual">
+      <svg class="deco-medal" viewBox="0 0 120 150" aria-hidden="true" focusable="false"><path d="M40 74L26 140l19-10 11 17 10-64z" fill="url(#g-brand)"/><path d="M80 74l14 66-19-10-11 17-10-64z" style="fill:var(--coral)"/><circle cx="60" cy="58" r="45" fill="url(#g-gold)"/><circle cx="60" cy="58" r="45" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><circle cx="60" cy="58" r="35.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="1.5 4.2" stroke-linecap="round"/><path d="M60 35.5l6.6 13.4 14.8 2.2-10.7 10.4 2.5 14.7L60 69.3l-13.2 6.9 2.5-14.7-10.7-10.4 14.8-2.2z" fill="#fff"/></svg>
+      <form class="try" id="t-form" novalidate>
       <h2>Kurumunuzun adını yazın</h2>
       <p class="p-note">Mührünüz ve kod kısaltmanız yazarken oluşur.</p>
       <div class="grid2">
@@ -312,53 +776,85 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
       <div class="f-actions"><button class="btn pri" type="submit" id="t-submit">Bu adla başvuru oluştur</button><span class="f-err" id="t-err" role="alert"></span></div>
       <div id="t-done" aria-live="polite"></div>
     </form>
+      <div class="deco-toast" aria-hidden="true"><span class="ic"><svg><use href="#i-check"/></svg></span><span><b>Belge doğrulandı</b><small class="mono">DP-TTR-26-7K4Q9</small></span></div>
+    </div>
   </div>
 
+  <ul class="t-band" aria-label="Kısaca Dijital Portfolyom">
+    <li><b>3 adım</b><span>Kurum girer, veli toplar, belgeyi alan doğrular.</span></li>
+    <li><b>1 kod</b><span>Her kurum kaydına özel doğrulama kodu ve karekod.</span></li>
+    <li><b>6 bölüm</b><span>Sertifikadan referans mektubuna tek portfolyo.</span></li>
+    <li><b>0 sosyal özellik</b><span>Takip, beğeni ve mesajlaşma yok.</span></li>
+  </ul>
+
   <div class="t-sec">
-    <h2>Nasıl çalışır</h2>
+    <p class="kicker">NASIL ÇALIŞIR</p>
+    <h2>Üç adımda doğrulanabilir portfolyo</h2>
     <ol class="steps">
-      <li><span class="n">1</span><h3>Öğretmeniniz belgeyi girer</h3><p>Kurum panelinde öğrenciyi seçer, belgeyi yazar. Kayıt kurumunuzun mührünü, kodunu ve karekodunu alır.</p><a class="link" href="#kurum">Kurum panelini aç</a></li>
-      <li><span class="n">2</span><h3>Veli portfolyoda görür</h3><p>Farklı kurumlardan gelen belgeler tek portfolyoda toplanır. Veli raporu PDF olarak indirir ya da gizli linkle paylaşır.</p><a class="link" href="#veli">Veli sayfasını aç</a></li>
-      <li><span class="n">3</span><h3>Belgeyi alan kişi doğrular</h3><p>Karekodu okutur ya da kodu yazar. Hangi kurumun onayladığını görür; öğrencinin adı maskelenir.</p><a class="link" href="#dogrula">Doğrulama sayfasını aç</a></li>
+      <li><span class="st-ic" aria-hidden="true"><svg><use href="#i-pen"/></svg></span><span class="n">1</span><h3>Öğretmeniniz belgeyi girer</h3><p>Kurum panelinde öğrenciyi seçer, belgeyi yazar. Kayıt kurumunuzun mührünü, kodunu ve karekodunu alır.</p><a class="link" href="#kurum">Kurum panelini aç</a></li>
+      <li><span class="st-ic" aria-hidden="true"><svg><use href="#i-folder"/></svg></span><span class="n">2</span><h3>Veli portfolyoda görür</h3><p>Farklı kurumlardan gelen belgeler tek portfolyoda toplanır. Veli raporu PDF olarak indirir ya da gizli linkle paylaşır.</p><a class="link" href="#veli">Veli sayfasını aç</a></li>
+      <li><span class="st-ic" aria-hidden="true"><svg><use href="#i-qr"/></svg></span><span class="n">3</span><h3>Belgeyi alan kişi doğrular</h3><p>Karekodu okutur ya da kodu yazar. Hangi kurumun onayladığını görür; öğrencinin adı maskelenir.</p><a class="link" href="#dogrula">Doğrulama sayfasını aç</a></li>
     </ol>
   </div>
 
-  <div class="t-sec two">
-    <div>
-      <h2>Kurumunuza özel</h2>
-      <ul class="gain">
-        <li><svg aria-hidden="true"><use href="#i-seal"/></svg><div><b>Kendi mührünüz ve kodunuz</b><span>Her belge kurumunuzun adını ve kısaltmasını taşır.</span></div></li>
-        <li><svg aria-hidden="true"><use href="#i-seal"/></svg><div><b>Kayıtları kendi öğretmenleriniz girer</b><span>Belge sizin panelinizden çıkar; başka kimse sizin adınıza kayıt açamaz.</span></div></li>
-        <li><svg aria-hidden="true"><use href="#i-seal"/></svg><div><b>Kurumunuzun adıyla rapor</b><span>Öğrencileriniz için yalnız sizin verdiğiniz kayıtlardan oluşan raporu alırsınız.</span></div></li>
-        <li><svg aria-hidden="true"><use href="#i-seal"/></svg><div><b>Yalnız kendi kayıtlarınız</b><span>Öğrencinin başka kurumlardaki kayıtları panelinizde görünmez.</span></div></li>
-        <li><svg aria-hidden="true"><use href="#i-seal"/></svg><div><b>Mevcut sisteminizle bağlantı</b><span>İstenirse okulunuzun kullandığı öğrenci sistemiyle bağlantı ayrı bir proje olarak kurulur.</span></div></li>
+  <div class="t-sec t-show">
+    <div class="show-copy">
+      <p class="kicker">BELGE GÖRÜNÜMÜ</p>
+      <h2>Her kayıt, kendini kanıtlayan bir belgeye dönüşür</h2>
+      <p class="lead">Kurumun girdiği kayıt; kurumun mührünü, doğrulama kodunu ve karekodunu taşır. Belgeyi alan kişi karekodu okutur, onaylayan kurumu ve kaydın durumunu adım adım görür.</p>
+      <ul class="ticks">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Kurumun adı ve mührü</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Kayda özel doğrulama kodu ve karekod</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Doğrulama sayfasında öğrencinin adı maskelenir</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>İptal ve düzeltme anında görünür</li>
       </ul>
     </div>
-    <div>
-      <h2>Veli ve öğrenci için</h2>
+    <div class="show-cert" id="t-cert"></div>
+  </div>
+
+  <div class="t-sec two">
+    <div class="card-list">
+      <h2><span class="h-ic" aria-hidden="true"><svg><use href="#i-school"/></svg></span>Kurumunuza özel</h2>
       <ul class="gain">
-        <li><svg aria-hidden="true"><use href="#i-seal"/></svg><div><b>Tek portfolyo</b><span>Okul, kurs ve yarışma belgeleri tek dosyada toplanır.</span></div></li>
-        <li><svg aria-hidden="true"><use href="#i-seal"/></svg><div><b>Tek formatta rapor</b><span>Bölümlere ayrılmış PDF raporu başvurularda ve görüşmelerde kullanılır.</span></div></li>
-        <li><svg aria-hidden="true"><use href="#i-seal"/></svg><div><b>Paylaşımı veli yönetir</b><span>Gizli linki veli açar, süresini belirler, istediği an kapatır.</span></div></li>
-        <li><svg aria-hidden="true"><use href="#i-seal"/></svg><div><b>Onaylı ve beyan ayrı görünür</b><span>Kurumun girdiği kayıt mühürlüdür; velinin eklediği kayıt beyan olarak işaretlenir.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Kendi mührünüz ve kodunuz</b><span>Her belge kurumunuzun adını ve kısaltmasını taşır.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Kayıtları kendi öğretmenleriniz girer</b><span>Belge sizin panelinizden çıkar; başka kimse sizin adınıza kayıt açamaz.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Kurumunuzun adıyla rapor</b><span>Öğrencileriniz için yalnız sizin verdiğiniz kayıtlardan oluşan raporu alırsınız.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Yalnız kendi kayıtlarınız</b><span>Öğrencinin başka kurumlardaki kayıtları panelinizde görünmez.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Mevcut sisteminizle bağlantı</b><span>İstenirse okulunuzun kullandığı öğrenci sistemiyle bağlantı ayrı bir proje olarak kurulur.</span></div></li>
+      </ul>
+    </div>
+    <div class="card-list">
+      <h2><span class="h-ic" aria-hidden="true"><svg><use href="#i-users"/></svg></span>Veli ve öğrenci için</h2>
+      <ul class="gain">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Tek portfolyo</b><span>Okul, kurs ve yarışma belgeleri tek dosyada toplanır.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Tek formatta rapor</b><span>Bölümlere ayrılmış PDF raporu başvurularda ve görüşmelerde kullanılır.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Paylaşımı veli yönetir</b><span>Gizli linki veli açar, süresini belirler, istediği an kapatır.</span></div></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Onaylı ve beyan ayrı görünür</b><span>Kurumun girdiği kayıt mühürlüdür; velinin eklediği kayıt beyan olarak işaretlenir.</span></div></li>
       </ul>
     </div>
   </div>
 
-  <div class="t-sec">
+  <div class="t-sec t-trust bleed">
+    <p class="kicker">GÜVEN</p>
     <h2>Güven nasıl sağlanır</h2>
-    <ul class="gain">
-      <li><svg aria-hidden="true"><use href="#i-seal"/></svg><div><b>Kurumlar onaylanarak katılır</b><span>Başvuran her kurum, kayıt girmeden önce platform yönetimince onaylanır.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#i-seal"/></svg><div><b>Doğrulama sayfası yalnız sorulan kaydı gösterir</b><span>Öğrencinin adı maskelenir, diğer kayıtları açılmaz.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#i-seal"/></svg><div><b>Hesap velinindir</b><span>Çocuğun portfolyosunu veli yönetir; sayfada takip ve mesajlaşma gibi sosyal özellik yoktur.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#i-seal"/></svg><div><b>Hangi kurumun kayıt gireceğine veli karar verir</b><span>Yeni bir kurum, öğrenciyi ancak velinin verdiği kodla portfolyoya bağlayabilir.</span></div></li>
+    <ul class="trust-grid">
+      <li><span class="h-ic" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><b>Kurumlar onaylanarak katılır</b><span>Başvuran her kurum, kayıt girmeden önce platform yönetimince onaylanır.</span></li>
+      <li><span class="h-ic" aria-hidden="true"><svg><use href="#i-eye"/></svg></span><b>Doğrulama sayfası yalnız sorulan kaydı gösterir</b><span>Öğrencinin adı maskelenir, diğer kayıtları açılmaz.</span></li>
+      <li><span class="h-ic" aria-hidden="true"><svg><use href="#i-lock"/></svg></span><b>Hesap velinindir</b><span>Çocuğun portfolyosunu veli yönetir; sayfada takip ve mesajlaşma gibi sosyal özellik yoktur.</span></li>
+      <li><span class="h-ic" aria-hidden="true"><svg><use href="#i-users"/></svg></span><b>Hangi kurumun kayıt gireceğine veli karar verir</b><span>Yeni bir kurum, öğrenciyi ancak velinin verdiği kodla portfolyoya bağlayabilir.</span></li>
     </ul>
   </div>
 
   <div class="t-cta">
-    <a class="btn pri" href="#giris" id="cta-login">Giriş yap</a>
-    <a class="btn" href="#kurum">Kurum paneli</a>
-    <a class="btn" href="#dogrula">Bir kodu doğrula</a>
+    <div>
+      <h2>Kurumunuz için deneyin</h2>
+      <p>Deneme hesaplarıyla kurum panelini, veli portfolyosunu ve doğrulama sayfasını birkaç dakikada görün.</p>
+    </div>
+    <div class="t-cta-b">
+      <a class="btn pri big" href="#giris" id="cta-login">Giriş yap</a>
+      <a class="btn big" href="#kurum">Kurum paneli</a>
+      <a class="btn big" href="#dogrula">Bir kodu doğrula</a>
+    </div>
   </div>
 </section>
 
@@ -562,7 +1058,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
 </section>
 
 <section class="view" id="v-dogrula" data-view="dogrula" hidden>
-  <header class="vhead">
+  <header class="vhead ver-head">
+    <span class="ver-badge" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
     <p class="eyebrow">HERKESE AÇIK SAYFA</p>
     <h1>Belge doğrulama</h1>
     <p>Raporu ya da belgeyi alan kişi, üzerindeki kodu buraya yazar. Kayıt bulunursa hangi kurumun onayladığını görür.</p>
@@ -605,8 +1102,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
 
 </main>
 
+<div class="tema-sec" id="tema-sec" role="group" aria-label="Renk teması" hidden></div>
+
 <footer class="foot">
   <div class="wrap foot-in">
+    <p class="foot-brand"><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg><b>Dijital Portfolyom</b></p>
     <p id="foot-text"></p>
   </div>
 </footer>
@@ -1562,6 +2062,48 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
     if (t === 'edevlet') return '<span class="t-e">e-DEVLET BARKODLU</span><span class="mono t-code">' + esc(d.edevlet) + '</span>';
     return '<span class="t-b">BEYAN</span>';
   }
+  /* Belge görünümü: kurum kaydının sertifika biçimi (doğrulama sonucu ve tanıtım örneği). */
+  function certHtml(o) {
+    var meta = [['Onaylayan kurum', esc(o.inst.name)], ['Tarih', '<span class="mono">' + esc(C.fmtDate(o.date)) + '</span>']];
+    if (o.issuer && o.issuer !== o.inst.name) meta.push(['Düzenleyen', esc(o.issuer)]);
+    if (o.extra) meta.push(['Düzey ve sonuç', esc(o.extra)]);
+    var h = o.h || 'h3';
+    return '<article class="cert' + (o.mini ? ' mini' : '') + '"><div class="cert-in">' +
+      '<header class="cert-top"><span class="cert-brand"><svg aria-hidden="true"><use href="#i-logo"/></svg>' + esc(C.PLATFORM.name) + '</span>' +
+      '<span class="mono cert-code">' + esc(o.code) + '</span></header>' +
+      '<p class="cert-kicker">' + esc(o.kicker || 'KURUM ONAYLI BELGE') + '</p>' +
+      '<' + h + ' class="cert-title">' + esc(o.title) + '</' + h + '>' +
+      '<p class="cert-to">Öğrenci<b>' + esc(o.masked) + '</b></p>' +
+      '<dl class="cert-meta">' + meta.map(function (m) { return '<div><dt>' + m[0] + '</dt><dd>' + m[1] + '</dd></div>'; }).join('') + '</dl>' +
+      '<footer class="cert-foot">' + qrSvg(o.qr || verUrl(o.code)) +
+      '<p class="sig"><b>' + esc(o.inst.name) + '</b>kurum paneli üzerinden onaylandı</p>' +
+      instSeal(o.inst, o.sealLabel || 'DOĞRULANDI', CHECK, 'stamp') + '</footer></div></article>';
+  }
+  function initials(name) {
+    return String(name || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return Array.from(w)[0]; }).join('').toLocaleUpperCase('tr-TR');
+  }
+  var TEMALAR = [['gece', 'Gece', 'tg'], ['canli', 'Canlı', 'tc'], ['zumrut', 'Zümrüt', 'tz']];
+  function temaSec(t) {
+    if (!TEMALAR.some(function (x) { return x[0] === t; })) t = 'gece';
+    document.documentElement.setAttribute('data-tema', t);
+    var box = $('tema-sec');
+    if (!box || box.hidden) return;
+    try { window.localStorage.setItem('dp-tema', t); } catch (e) { /* tarayıcı saklamaya izin vermiyor */ }
+    box.innerHTML = 'Tema' + TEMALAR.map(function (x) {
+      return '<button type="button" class="' + x[2] + '" data-act="tema" data-t="' + x[0] + '" aria-pressed="' + (x[0] === t) + '" title="' + x[1] + '" aria-label="' + x[1] + ' teması"></button>';
+    }).join('');
+  }
+  // Karar (9 Aralık 2026): bütün ortamlarda tema Gece. Öteki iki tema yalnızca karşılaştırma için durur;
+  // seçici, yapılandırmada temaSecici açıksa ya da adreste ?tema= varsa görünür ve ancak o zaman seçim saklanır.
+  function temaBasla() {
+    var m = /[?&]tema=([a-z]+)/.exec(window.location.search), acik = !!(CFG.temaSecici || m), t = CFG.tema || 'gece';
+    if (acik) {
+      try { t = window.localStorage.getItem('dp-tema') || t; } catch (e) { /* yok */ }
+      if (m) t = m[1];
+    }
+    $('tema-sec').hidden = !acik;
+    temaSec(t);
+  }
   function codeBox(title, code, note) {
     return '<div class="codebox"><p class="eyebrow">' + esc(title) + '</p><span class="mono">' + esc(code) + '</span><p>' + esc(note) + '</p></div>';
   }
@@ -1664,6 +2206,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
     $('t-out').innerHTML = seal(name ? C.upperTr(name) : 'KURUMUNUZUN ADI', 'KURUM ONAYLI', mid(short || '···'), '') +
       '<div><p class="eyebrow">ÖRNEK DOĞRULAMA KODU</p><p class="mono try-code">DP-' + esc(short || 'XXX') + '-' + String(new Date().getFullYear()).slice(-2) + '-7K4Q9</p>' +
       '<div class="try-row"><b>Yıl Sonu Başarı Belgesi</b><small>' + esc(shown) + ' · ' + esc(C.fmtDate(C.isoToday())) + '</small>' + okMark('KURUM ONAYLI') + '</div></div>';
+    if (!$('t-cert').firstChild) {
+      $('t-cert').innerHTML = certHtml({ inst: { name: 'Örnek Kurum', upper: 'ÖRNEK KURUM' }, title: 'Robotik Kodlama 1. Kur Sertifikası', date: '2026-06-14',
+        masked: 'D**** K*****', code: 'DP-ORN-26-7K4Q9', extra: 'Kurum içi · Başarıyla tamamladı', kicker: 'ÖRNEK BELGE', sealLabel: 'KURUM ONAYLI', qr: 'DP-ORN-26-7K4Q9', mini: true });
+    }
     $('t-more').hidden = !ui.more;
     $('t-submit').textContent = ui.more ? 'Başvuruyu gönder' : 'Bu adla başvuru oluştur';
     var a = ui.applied;
@@ -1726,7 +2272,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
   function heroHtml(st, docs, c, sealName) {
     var last = docs.length ? 'son kayıt ' + C.fmtDate(docs[0].date) : '', names = C.issuersOf(docs);
     var label = c.all + ' kayıttan ' + c.kurum + ' kurum onaylı, ' + c.edevlet + ' e-Devlet barkodlu, ' + c.beyan + ' beyan';
-    return '<div><p class="eyebrow">PORTFOLYO <span class="mono">' + esc(st.no) + '</span></p>' +
+    return '<div><span class="avatar" aria-hidden="true">' + esc(initials(st.name)) + '</span><p class="eyebrow">PORTFOLYO <span class="mono">' + esc(st.no) + '</span></p>' +
       '<h1 class="name">' + esc(st.name) + '</h1>' +
       '<p class="sub">' + esc([st.grade, names.length ? 'kayıt veren kurumlar: ' + names.join(', ') : '', last].filter(Boolean).join(' · ')) + '</p>' +
       '<dl class="tally"><div><dt>KAYIT</dt><dd>' + c.all + '</dd></div><div class="k"><dt>KURUM ONAYLI</dt><dd>' + c.kurum + '</dd></div>' +
@@ -1754,7 +2300,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
         : '<button type="button" class="link" data-act="edit-ask" data-id="' + esc(d.id) + '">Düzelt</button>' +
           '<button type="button" class="link del" data-act="del-ask" data-id="' + esc(d.id) + '">Kaydı sil</button>';
     }
-    return '<li class="row' + (ui.fresh === d.id ? ' new' : '') + '" id="row-' + esc(d.id) + '">' +
+    return '<li class="row tr-' + t + (ui.fresh === d.id ? ' new' : '') + '" id="row-' + esc(d.id) + '">' +
       '<button type="button" class="row-b" data-act="toggle" data-id="' + esc(d.id) + '" aria-expanded="' + open + '" aria-controls="det-' + esc(d.id) + '">' +
       '<span class="mono r-date">' + esc(C.fmtDate(d.date)) + '</span>' +
       '<span><span class="r-title">' + esc(d.title) + '</span><span class="r-meta">' + esc(meta(d)) + '</span></span>' +
@@ -1775,7 +2321,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
     C.SECS.forEach(function (s) {
       var list = docs.filter(function (d) { return d.sec === s.id; });
       if (!list.length) { empty.push(s.t); return; }
-      html += '<section class="sec" id="sec-' + s.id + '"><header class="sec-h"><h2>' + esc(s.t) + '</h2><span class="sec-n">' + list.length + ' kayıt</span></header>' +
+      html += '<section class="sec" id="sec-' + s.id + '"><header class="sec-h"><h2><span class="sec-ic" aria-hidden="true"><svg><use href="#s-' + s.id + '"/></svg></span>' + esc(s.t) + '</h2><span class="sec-n">' + list.length + ' kayıt</span></header>' +
         '<ol class="rows">' + list.map(function (d) { return rowHtml(d, ro); }).join('') + '</ol></section>';
     });
     if (!docs.length) html = '<p class="empty">' + esc(emptyText) + '</p>';
@@ -2262,6 +2808,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
     D.verify(code).then(function (rows) { if (ui.ver !== my) return; my.st = rows.length ? 'ok' : 'none'; my.row = rows[0]; renderVer(); },
       function (e) { if (ui.ver !== my) return; my.st = 'err'; my.msg = e.message; renderVer(); });
   }
+  var framed = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+  function noBox(kind, icon, inner) {
+    return '<div class="ver no st-' + kind + '"><span class="ver-ic" aria-hidden="true"><svg><use href="#' + icon + '"/></svg></span><div>' + inner + '</div></div>';
+  }
   function renderVer() {
     var samples = CFG.sampleCodes || [];
     $('ver-samples').innerHTML = samples.length ? 'Denemek için: ' + samples.map(function (c) {
@@ -2270,35 +2820,41 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
     if (document.activeElement !== $('ver-code')) $('ver-code').value = ui.verCode;
     var v = ui.ver, out = '';
     if (v && v.st === 'wait') out = '<p class="empty">Sorgulanıyor…</p>';
-    else if (v && v.st === 'err') out = '<div class="ver no"><h2>Sorgu yapılamadı</h2><p>' + esc(v.msg) + '</p></div>';
+    else if (v && v.st === 'err') out = noBox('err', 'i-x', '<h2>Sorgu yapılamadı</h2><p>' + esc(v.msg) + '</p>');
     else if (v && v.st === 'none') {
-      out = '<div class="ver no"><h2>Bu kodla kayıt bulunamadı</h2><p>Kodu belgede yazdığı gibi girin; örneğin DP-TTR-26-7K4Q9. ' +
-        'Belge beyan olarak eklenmiş olabilir; beyan kayıtlarının doğrulama kodu olmaz.</p></div>';
+      out = noBox('none', 'i-q', '<h2>Bu kodla kayıt bulunamadı</h2><p>Kodu belgede yazdığı gibi girin; örneğin DP-TTR-26-7K4Q9. ' +
+        'Belge beyan olarak eklenmiş olabilir; beyan kayıtlarının doğrulama kodu olmaz.</p>');
     } else if (v && v.st === 'ok') {
       var r = v.row, i = { name: r.institution_name, upper: r.institution_seal || C.upperTr(r.institution_name) };
       if (r.status === 'revoked') {
-        out = '<div class="ver no"><h2>Bu kayıt iptal edilmiştir</h2><p><b>' + esc(r.institution_name) + '</b> bu kaydı ' +
+        out = noBox('rev', 'i-x', '<h2>Bu kayıt iptal edilmiştir</h2><p><b>' + esc(r.institution_name) + '</b> bu kaydı ' +
           esc(untilText(r.revoked_at)) + ' tarihinde iptal etti. Bu kodu taşıyan belge geçerli sayılmaz.</p>' +
-          '<p class="mono" style="margin-top:10px">' + esc(r.verify_code) + '</p></div>';
+          '<p class="mono" style="margin-top:10px">' + esc(r.verify_code) + '</p>');
       } else if (r.archived_at) {
         // Portfolyosu silinmiş kayıt: veritabanı içerik ve ad döndürmez; sayfa belgeyi veren kuruma yönlendirir.
-        out = '<div class="ver no"><h2>Bu belgenin içeriği burada gösterilmiyor</h2><p>Bu kod, <b>' + esc(r.institution_name) + '</b> tarafından verilmiş bir belgeye aittir. ' +
+        out = noBox('arch', 'i-archive', '<h2>Bu belgenin içeriği burada gösterilmiyor</h2><p>Bu kod, <b>' + esc(r.institution_name) + '</b> tarafından verilmiş bir belgeye aittir. ' +
           'Belgenin yer aldığı portfolyo silindiği için içeriği ve kime verildiği bu sayfada gösterilmez; kayıt, kurumun kendi arşivindedir.</p>' +
           '<p style="margin-top:10px">Belgenin kime ve ne için verildiğini <b>' + esc(r.institution_name) + '</b> kurumundan teyit edebilirsiniz' +
           (r.institution_status === 'approved' ? '.' : '; kurumun platform kaydı şu an askıdadır.') + '</p>' +
-          '<p class="mono" style="margin-top:10px">' + esc(r.verify_code) + '</p></div>';
+          '<p class="mono" style="margin-top:10px">' + esc(r.verify_code) + '</p>');
       } else {
-        var extra = [r.level, r.result].filter(Boolean).join(' · ');
-        out = '<div class="ver">' + instSeal(i, 'DOĞRULANDI', CHECK, 'stamp') + '<div><p class="eyebrow">KAYIT BULUNDU</p><h2>' + esc(r.title) + '</h2><dl>' +
-          '<dt>Onaylayan kurum</dt><dd>' + esc(r.institution_name) + '</dd>' +
-          '<dt>Kurum kaydı</dt><dd>' + (r.institution_status === 'approved' ? esc(C.PLATFORM.name) + ' tarafından onaylı' : 'Kurumun platform kaydı askıda') + '</dd>' +
-          (r.issuer_name && r.issuer_name !== r.institution_name ? '<dt>Düzenleyen</dt><dd>' + esc(r.issuer_name) + '</dd>' : '') +
-          '<dt>Tarih</dt><dd class="mono">' + esc(C.fmtDate(r.event_date)) + '</dd>' +
-          (extra ? '<dt>Düzey ve sonuç</dt><dd>' + esc(extra) + '</dd>' : '') +
-          '<dt>Öğrenci</dt><dd>' + esc(r.student_masked) + '</dd>' +
-          '<dt>Kod</dt><dd class="mono">' + esc(r.verify_code) + '</dd>' +
-          (r.corrected_at ? '<dt>Son düzeltme</dt><dd><span class="mono">' + esc(untilText(r.corrected_at)) + '</span> · kurum bu kaydın bilgilerini düzeltti</dd>' : '') + '</dl>' +
-          '<p class="p-note">Bu kaydı ' + esc(r.institution_name) + ' kendi panelinden girmiştir. Öğrencinin diğer kayıtları bu sayfada gösterilmez.</p></div></div>';
+        var extra = [r.level, r.result].filter(Boolean).join(' · '), okInst = r.institution_status === 'approved';
+        var step = function (cls, icon, title, note) {
+          return '<li class="' + cls + '"><span class="ck" aria-hidden="true"><svg><use href="#' + icon + '"/></svg></span><div><b>' + title + '</b><small>' + note + '</small></div></li>';
+        };
+        out = '<div class="ver ok">' + certHtml({ inst: i, title: r.title, date: r.event_date, masked: r.student_masked, code: r.verify_code,
+            issuer: r.issuer_name, extra: extra, h: 'h2' }) +
+          '<aside class="checks" aria-label="Doğrulama adımları"><p class="eyebrow">KAYIT BULUNDU</p><h2>Doğrulama sonucu</h2><ol>' +
+          step('ok', 'i-check', 'Kod kayıtlı', '<span class="mono">' + esc(r.verify_code) + '</span> bu platformda bir kayda karşılık geliyor.') +
+          step(okInst ? 'ok' : 'warn', okInst ? 'i-check' : 'i-q', 'Kurum kaydı',
+            okInst ? esc(C.PLATFORM.name) + ' tarafından onaylı' : 'Kurumun platform kaydı askıda') +
+          step('ok', 'i-check', 'Kayıt geçerli', esc(r.institution_name) + ' bu kaydı iptal etmedi.') +
+          (r.corrected_at ? step('info', 'i-pen', 'Son düzeltme', '<span class="mono">' + esc(untilText(r.corrected_at)) + '</span> · kurum bu kaydın bilgilerini düzeltti') : '') +
+          step('ok', 'i-eye', 'Kişisel veri korunuyor', 'Öğrencinin adı maskelendi; diğer kayıtları bu sayfada gösterilmez.') + '</ol>' +
+          '<div class="f-actions">' + (framed ? '' : '<button type="button" class="btn" data-act="ver-print"><svg aria-hidden="true"><use href="#i-print"/></svg>Yazdır</button>') +
+          '<button type="button" class="btn" data-act="ver-copy" data-code="' + esc(r.verify_code) + '"><svg aria-hidden="true"><use href="#i-link"/></svg>Bağlantıyı kopyala</button>' +
+          '<span class="p-note" id="ver-msg" aria-live="polite"></span></div>' +
+          '<p class="p-note">Bu kaydı ' + esc(r.institution_name) + ' kendi panelinden girmiştir. Öğrencinin diğer kayıtları bu sayfada gösterilmez.</p></aside></div>';
       }
     }
     if (out && CFG.env !== 'canli' && v && (v.st === 'ok' || v.st === 'none')) {
@@ -2318,9 +2874,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
   function renderPay() {
     var p = ui.pay, el = $('pay-body');
     if (!p || p.st === 'wait') { el.innerHTML = '<p class="empty">Portfolyo açılıyor…</p>'; return; }
-    if (p.st === 'err') { el.innerHTML = '<div class="ver no"><h2>Portfolyo açılamadı</h2><p>' + esc(p.msg) + '</p></div>'; return; }
+    if (p.st === 'err') { el.innerHTML = noBox('err', 'i-x', '<h2>Portfolyo açılamadı</h2><p>' + esc(p.msg) + '</p>'); return; }
     if (p.st === 'none') {
-      el.innerHTML = '<div class="ver no"><h2>Bu paylaşım linki açık değil</h2><p>Link kapatılmış ya da süresi dolmuş olabilir. Portfolyoyu paylaşan veliden yeni bir link isteyin.</p></div>';
+      el.innerHTML = noBox('none', 'i-lock', '<h2>Bu paylaşım linki açık değil</h2><p>Link kapatılmış ya da süresi dolmuş olabilir. Portfolyoyu paylaşan veliden yeni bir link isteyin.</p>');
       return;
     }
     var d = p.data, st = { name: d.student.name, grade: d.student.grade || '', no: d.student.portfolio_no };
@@ -2603,6 +3159,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
         if (s) run(D.setStaff(state.panel, id, s.role, !s.active).then(function () { return refresh(); }));
         break;
       case 'ver-try': $('ver-code').value = code; ui.verDeep = ''; doVerify(code); break;
+      case 'ver-copy': copyText(CFG.localLinks ? code : link('d', code), $('ver-msg')); break;
+      case 'ver-print':
+        document.body.classList.add('print-cert');
+        try { window.print(); } catch (e) { if ($('ver-msg')) $('ver-msg').textContent = 'Bu görünümde yazdırma açılamadı.'; }
+        setTimeout(function () { document.body.classList.remove('print-cert'); }, 800);
+        break;
+      case 't-start': $('t-form').scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }); $('t-name').focus({ preventScroll: true }); break;
+      case 'tema': temaSec(el.getAttribute('data-t')); break;
       case 'inst-report': ui.repSid = sid; ui.pdfMsg = ''; go('rapor'); break;
       case 'inst-approve': ui.stampInst = id; ui.askInst = null; run(D.decideInstitution(id, 'approved').then(function () { return refresh(); })); break;
       case 'inst-susp-ask': ui.askInst = id; renderYon(); break;
@@ -2685,6 +3249,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
     $('stu-grade').innerHTML = opts(GRADES.map(function (g) { return [g, g]; }), '4. sınıf');
     $('t-kind').innerHTML = opts(C.KINDS.map(function (k) { return [k, k]; }), C.KINDS[0]);
     $('d-date').value = C.isoToday(); $('i-date').value = C.isoToday();
+    temaBasla();
     $('env-chip').hidden = CFG.env === 'canli';
     if (CFG.envLabel) $('env-chip').textContent = CFG.envLabel;
     $('foot-text').textContent = CFG.footText || (CFG.env === 'canli'
