@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-VTqiLLOd+vz648+PrGFkYWpax3IariVLVGRyCX3I0Gs=' 'sha256-g2cgEsAskkQpl02aBlHj+7vsdrnZeqGrTJNsYBgu8zA=' 'sha256-girDMVN+XEAmRwHp2f2cgeS5dmFmVzAGy+ZXjegPtuQ=' 'sha256-daEdpEyAJIa8b2VkCqSKcw8PaExcB6Qro80XNes/sHA=' 'sha256-44RHGHX0znBxwHhYCSiypiB/OchcDdbk0hv4I7hTJiA=' 'sha256-ZwZGEdne9CaWNeyQL7ACUNIwwkVRMAMGfzmP1OcIQBE='; style-src 'unsafe-inline'; font-src 'self'; img-src data: blob:; connect-src https://erfejfzlpbnqsjhuynci.supabase.co; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-VTqiLLOd+vz648+PrGFkYWpax3IariVLVGRyCX3I0Gs=' 'sha256-jRIZfEEHnIiGhU1nEJ9tpdlg/UM38M85j04PQtYraY8=' 'sha256-girDMVN+XEAmRwHp2f2cgeS5dmFmVzAGy+ZXjegPtuQ=' 'sha256-daEdpEyAJIa8b2VkCqSKcw8PaExcB6Qro80XNes/sHA=' 'sha256-Iwu6k2EbblQqWWlwk9+1eteqhsQcBUWbyOkByHRpv7k=' 'sha256-xbUCoaZeg8iAX6QjYOa/1KtkEhDPiaCgy6uDGpHK0DA='; style-src 'unsafe-inline'; font-src 'self'; img-src data: blob:; connect-src https://erfejfzlpbnqsjhuynci.supabase.co; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dijital Portfolyom</title>
 
@@ -693,6 +693,27 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
 }
 @media (prefers-reduced-motion:reduce){.deco-medal,.deco-toast{animation:none}}
 
+/* ---------- Tablodan toplu kayıt ---------- */
+.main-col{display:grid;gap:18px;align-content:start}
+.bulk .p-note{margin-top:6px}
+.bulk textarea{font:13.5px/1.45 var(--mono);white-space:pre;overflow-x:auto}
+.bulk-sum{margin-top:18px}
+.bulk-sum p{margin:0}
+.bulk .scroll{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface)}
+.btab{width:100%;border-collapse:collapse;font-size:14px}
+.btab th{text-align:left;font:600 12.5px/1.2 var(--body);color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--line);background:var(--wash)}
+.btab td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.btab tr:last-child td{border-bottom:0}
+.btab small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.btab .nw{white-space:nowrap}
+.btab .mono{font:600 13px/1.3 var(--mono);white-space:nowrap}
+.btab .why{display:block;color:var(--crit);font-size:13px;margin-top:4px;min-width:16ch}
+.bst{display:inline-block;padding:2px 9px;border-radius:var(--r-pill);font:600 12px/1.6 var(--body);white-space:nowrap}
+.bst.ok{background:color-mix(in srgb,var(--seal) 13%,var(--surface));color:var(--seal)}
+.bst.new{background:var(--brand-soft);color:var(--brand)}
+.bst.bad{background:color-mix(in srgb,var(--crit) 11%,var(--surface));color:var(--crit)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -974,6 +995,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     <header class="vhead kid" id="kurum-id"></header>
     <div id="kurum-note"></div>
     <div class="cols" id="kurum-cols">
+      <div class="main-col">
       <form class="form" id="inst-form" novalidate>
         <h2 id="i-head">Yeni kayıt</h2>
         <div class="grid2">
@@ -993,6 +1015,24 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
         <p class="p-note" id="i-hint" style="margin-top:12px" hidden>Öğrenci ve doğrulama kodu değişmez. Doğrulama sayfası kaydın düzeltildiğini tarihiyle gösterir. Yanlış öğrenciye girilen kayıt düzeltilmez; iptal edilip yeniden girilir.</p>
         <div id="inst-result" aria-live="polite"></div>
       </form>
+      <form class="form bulk" id="bulk-form" novalidate>
+        <h2>Tablodan toplu kayıt</h2>
+        <p class="p-note">Bir sınıfın sonuçlarını Excel'de hazırladıysanız hepsini birden girin. Her satır ayrı bir kayıt olur ve kendi doğrulama kodunu alır; öğrenciler adlarıyla eşleşir.</p>
+        <div class="f-actions" id="bulk-start"><button class="btn" type="button" data-act="bulk-open">Toplu kayda başla</button></div>
+        <div id="bulk-body" hidden>
+          <div class="grid2">
+            <div class="wide"><label for="bulk-text">Tabloyu yapıştırın (ilk satır sütun adları)</label><textarea id="bulk-text" rows="6" spellcheck="false" placeholder="Öğrenci; Belge adı; Tarih; Sonuç"></textarea></div>
+            <div class="wide"><label for="bulk-file">ya da CSV dosyası seçin</label><input id="bulk-file" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain"></div>
+            <div><label for="bulk-sec">Bölüm sütunu yoksa</label><select id="bulk-sec"></select></div>
+            <div><label for="bulk-date">Tarih sütunu yoksa</label><input id="bulk-date" type="date"></div>
+            <div class="wide"><label class="chk" for="bulk-new"><input type="checkbox" id="bulk-new"> Listede olmayan öğrencilere yeni portfolyo aç</label></div>
+          </div>
+          <div class="f-actions"><button class="btn pri" type="submit">Tabloyu denetle</button><button class="btn" type="button" data-act="bulk-sample" id="bulk-sample">Örnek tabloyu indir</button><button class="btn" type="button" data-act="bulk-close">Kapat</button><span class="f-err" id="bulk-err" role="alert"></span><span class="p-note" id="bulk-note" aria-live="polite"></span></div>
+          <p class="p-note" id="bulk-help">Tanınan sütunlar: Öğrenci, Sınıf, Bölüm, Belge adı, Tarih, Düzey, Sonuç, Açıklama, Veren, e-Devlet barkodu. Yalnız Öğrenci ve Belge adı zorunludur. Tarih 14.06.2026 ya da 2026-06-14 biçiminde yazılır.</p>
+          <div id="bulk-out" aria-live="polite"></div>
+        </div>
+      </form>
+      </div>
       <div class="side">
         <section>
           <h2>Öğrencilerimiz</h2>
@@ -1392,7 +1432,188 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     };
   }
 
+  /* ---------- Tablodan toplu kayıt ----------
+     Kurum, Excel'den yapıştırdığı (sekmeyle ayrılmış) ya da CSV (noktalı virgül ya da virgülle ayrılmış)
+     bir tablodan çok sayıda kayıt girer. Buradaki işlevler yalnız tabloyu okur ve her satırı denetler;
+     yazma yetkisini ve doğrulama kodunu her zamanki gibi veritabanı uygular. */
+  var BULK_MAX = 200;
+  var GRADES = ['Okul öncesi', '1. sınıf', '2. sınıf', '3. sınıf', '4. sınıf', '5. sınıf', '6. sınıf', '7. sınıf', '8. sınıf', '9. sınıf', '10. sınıf', '11. sınıf', '12. sınıf'];
+  var BULK_COLS = {
+    name: ['OGRENCI', 'OGRENCI ADI', 'OGRENCI ADI SOYADI', 'OGRENCININ ADI SOYADI', 'AD SOYAD', 'ADI SOYADI', 'AD', 'ADI', 'ISIM', 'ISIM SOYISIM'],
+    grade: ['SINIF', 'SINIFI'],
+    sec: ['BOLUM', 'TUR', 'KAYIT TURU', 'PORTFOLYO BOLUMU'],
+    title: ['BELGE', 'BELGE ADI', 'BELGENIN ADI', 'ETKINLIK', 'ETKINLIK ADI', 'BASLIK', 'BELGENIN YA DA ETKINLIGIN ADI', 'KAYIT', 'KAYIT ADI'],
+    date: ['TARIH', 'TARIHI', 'ETKINLIK TARIHI', 'BELGE TARIHI'],
+    issuer: ['VEREN', 'DUZENLEYEN', 'VEREN KURUM', 'DUZENLEYEN KURUM', 'VEREN YA DA DUZENLEYEN KURUM'],
+    level: ['DUZEY', 'SEVIYE'],
+    result: ['SONUC', 'DERECE', 'SURE', 'PUAN', 'SONUC DERECE YA DA SURE'],
+    desc: ['ACIKLAMA', 'KISA ACIKLAMA', 'NOT', 'NOTLAR'],
+    edevlet: ['E DEVLET', 'E DEVLET BARKOD', 'E DEVLET BARKOD NUMARASI', 'BARKOD', 'BARKOD NO']
+  };
+  var BULK_SECS = { SERTIFIKA: 'sertifika', SERTIFIKALAR: 'sertifika', EGITIM: 'egitim', EGITIMLER: 'egitim', 'ALDIGIM EGITIMLER': 'egitim', KURS: 'egitim',
+    YARISMA: 'yarisma', YARISMALAR: 'yarisma', SERGI: 'sergi', SERGILER: 'sergi', HIZMET: 'hizmet', 'TOPLUMA HIZMET': 'hizmet',
+    'TOPLUMA HIZMET VE KATKI': 'hizmet', REFERANS: 'referans', 'REFERANS MEKTUBU': 'referans', 'REFERANS MEKTUPLARI': 'referans' };
+
+  // Karşılaştırma anahtarı: büyük harf, Türkçe ve öteki aksanlı harfler sade, harf dışı her şey tek boşluk.
+  function nameKey(s) {
+    return String(s || '').toLocaleUpperCase('tr-TR').normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^A-Z0-9]+/g, ' ').trim();
+  }
+  function len(s) { return Array.from(String(s || '')).length; }
+  // İki ad arasındaki harf farkı (Levenshtein); yazım hatasını yakalamak için.
+  function distance(a, b) {
+    if (a === b) return 0;
+    var prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      for (j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  // 14.06.2026, 14/6/2026 ya da 2026-06-14 -> 2026-06-14; okunamazsa boş metin.
+  function dateParse(v) {
+    var s = String(v || '').trim(), m, y, mo, d;
+    if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+    else if ((m = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/.exec(s))) { d = +m[1]; mo = +m[2]; y = +m[3]; }
+    else return '';
+    var t = new Date(Date.UTC(y, mo - 1, d));
+    if (t.getUTCFullYear() !== y || t.getUTCMonth() !== mo - 1 || t.getUTCDate() !== d) return '';
+    return t.toISOString().slice(0, 10);
+  }
+  function gradeParse(v) {
+    var k = nameKey(v), m = /^(\d{1,2})( SINIF)?$/.exec(k);
+    if (!k) return '';
+    if (m && +m[1] >= 1 && +m[1] <= 12) return +m[1] + '. sınıf';
+    if (k === 'OKUL ONCESI' || k === 'ANASINIFI' || k === 'ANA SINIFI') return 'Okul öncesi';
+    return null;
+  }
+  // Metni satır ve hücrelere böler. Ayırıcıyı ilk dolu satırdan seçer: sekme, noktalı virgül ya da virgül.
+  // Tırnak içindeki ayırıcı ve satır sonu hücreye aittir; "" tek tırnak olur.
+  function tableParse(text) {
+    var s = String(text == null ? '' : text).replace(/^﻿/, '').replace(/\r\n?/g, '\n');
+    var first = s.split('\n').filter(function (l) { return l.trim(); })[0] || '';
+    var count = function (ch) {
+      var n = 0, q = false;
+      for (var i = 0; i < first.length; i++) { if (first[i] === '"') q = !q; else if (!q && first[i] === ch) n++; }
+      return n;
+    };
+    var sep = count('\t') ? '\t' : (count(';') && count(';') >= count(',') ? ';' : ',');
+    var rows = [], row = [], cell = '', q = false;
+    for (var i = 0; i < s.length; i++) {
+      var c = s[i];
+      if (q) {
+        if (c === '"') { if (s[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+        else cell += c;
+      } else if (c === '"' && !cell.trim()) { q = true; cell = ''; }
+      else if (c === sep) { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += c;
+    }
+    row.push(cell); rows.push(row);
+    return {
+      sep: sep,
+      rows: rows.map(function (r) { return r.map(function (x) { return x.replace(/\s+/g, ' ').trim(); }); })
+        .filter(function (r) { return r.some(function (x) { return x !== ''; }); })
+    };
+  }
+  /* Her satırı denetler. o: {
+       students: [{ id, name }]   kurumun kayıt girebildiği öğrenciler
+       existing: [{ sid, title, date, code }]   kurumun portfolyodaki kayıtları (aynı kaydı iki kez girmemek için)
+       issuer: kurumun adı, sec: bölüm sütunu yoksa bölüm, date: tarih sütunu yoksa tarih,
+       createMissing: listede olmayan öğrenciye yeni portfolyo açılsın mı, today: 'YYYY-MM-DD' }
+     Dönüş: { error, rows: [{ line, name, grade, sid, isNew, error, d: {sec, title, issuer, date, level, result, desc, edevlet} }],
+              ready, bad, newStudents } */
+  function bulkPlan(table, o) {
+    var out = { error: '', rows: [], ready: 0, bad: 0, newStudents: 0, cols: [] };
+    var rows = table && table.rows ? table.rows : (table || []);
+    if (!rows.length) { out.error = 'Tablo boş.'; return out; }
+    var col = {};
+    rows[0].forEach(function (h, i) {
+      var k = nameKey(h);
+      Object.keys(BULK_COLS).forEach(function (f) { if (col[f] == null && BULK_COLS[f].indexOf(k) >= 0) col[f] = i; });
+    });
+    out.cols = Object.keys(col);
+    if (col.name == null || col.title == null) {
+      out.error = 'İlk satırda sütun adları olmalı. En az "Öğrenci" ve "Belge adı" sütunları gerekir; örnek tabloya bakın.';
+      return out;
+    }
+    var data = rows.slice(1);
+    if (!data.length) { out.error = 'Sütun adlarından sonra kayıt satırı yok.'; return out; }
+    if (data.length > BULK_MAX) { out.error = 'Tek seferde en çok ' + BULK_MAX + ' satır girilir; bu tabloda ' + data.length + ' satır var.'; return out; }
+
+    var today = o.today || isoToday(), last = new Date(Date.parse(today + 'T00:00:00Z') + 366 * 864e5).toISOString().slice(0, 10);
+    var byName = {};
+    (o.students || []).forEach(function (s) { var k = nameKey(s.name); (byName[k] = byName[k] || []).push(s); });
+    var names = Object.keys(byName), have = {}, seen = {};
+    (o.existing || []).forEach(function (d) { have[d.sid + '|' + nameKey(d.title) + '|' + d.date] = d.code || 'kayıtlı'; });
+    var get = function (r, f) { return col[f] == null ? '' : String(r[col[f]] == null ? '' : r[col[f]]); };
+
+    data.forEach(function (r, i) {
+      var x = { line: i + 2, name: get(r, 'name'), grade: '', sid: '', isNew: false, error: '',
+        d: { sec: '', title: get(r, 'title'), issuer: get(r, 'issuer') || o.issuer || '', date: '', level: '', result: get(r, 'result'),
+          desc: get(r, 'desc'), edevlet: get(r, 'edevlet') } };
+      var bad = function (m) { if (!x.error) x.error = m; };
+      if (len(x.name) < 3) bad('Öğrencinin adı yok ya da çok kısa.');
+      else if (len(x.name) > 120) bad('Öğrencinin adı çok uzun.');
+      var sec = get(r, 'sec');
+      x.d.sec = sec ? (BULK_SECS[nameKey(sec)] || '') : (o.sec || '');
+      if (!x.d.sec) bad(sec ? 'Bölüm tanınmadı: "' + sec + '". Sertifika, Eğitim, Yarışma, Sergi, Topluma hizmet ya da Referans yazın.' : 'Bölüm yok.');
+      if (len(x.d.title) < 2) bad('Belgenin ya da etkinliğin adı yok.');
+      else if (len(x.d.title) > 120) bad('Belge adı en çok 120 karakter olabilir.');
+      var dt = get(r, 'date');
+      x.d.date = dt ? dateParse(dt) : (o.date || '');
+      if (!x.d.date) bad(dt ? 'Tarih okunamadı: "' + dt + '". 14.06.2026 ya da 2026-06-14 biçiminde yazın.' : 'Tarih yok.');
+      else if (x.d.date < '1990-01-01' || x.d.date > last) bad('Tarih geçerli aralıkta değil.');
+      var lv = get(r, 'level');
+      if (lv) {
+        x.d.level = LEVELS.filter(function (l) { return nameKey(l) === nameKey(lv); })[0] || '';
+        if (!x.d.level) bad('Düzey tanınmadı: "' + lv + '". ' + LEVELS.join(', ') + ' yazın.');
+      }
+      if (len(x.d.issuer) < 2) bad('Veren kurum yok.');
+      else if (len(x.d.issuer) > 80) bad('Veren kurum adı en çok 80 karakter olabilir.');
+      if (len(x.d.result) > 60) bad('Sonuç en çok 60 karakter olabilir.');
+      if (len(x.d.desc) > 280) bad('Açıklama en çok 280 karakter olabilir.');
+      if (len(x.d.edevlet) > 40) bad('e-Devlet barkodu en çok 40 karakter olabilir.');
+      if (!x.error) {
+        var k = nameKey(x.name), hit = byName[k] || [];
+        if (hit.length === 1) { x.sid = hit[0].id; x.name = hit[0].name; }
+        else if (hit.length > 1) bad('Bu adda birden çok öğrenci var; bu kaydı panelden tek tek girin.');
+        else {
+          var near = names.filter(function (n) { return distance(n, k) <= (k.length >= 8 ? 2 : 1); })[0];
+          if (near) bad('Öğrenci bulunamadı. ' + byName[near][0].name + ' mi demek istediniz?');
+          else if (!o.createMissing) bad('Öğrenci bu kurumda kayıtlı değil. Önce öğrenciyi ekleyin ya da yeni portfolyo açma seçeneğini işaretleyin.');
+          else {
+            x.isNew = true;
+            var g = gradeParse(get(r, 'grade'));
+            if (g === null) bad('Sınıf tanınmadı: "' + get(r, 'grade') + '". 4. sınıf ya da Okul öncesi gibi yazın.');
+            else x.grade = g;
+          }
+        }
+      }
+      if (!x.error) {
+        var who = x.sid || 'yeni:' + nameKey(x.name), mark = who + '|' + nameKey(x.d.title) + '|' + x.d.date;
+        if (seen[mark]) bad(seen[mark] + '. satırla aynı kayıt.');
+        else if (x.sid && have[mark]) bad('Bu kayıt portfolyoda zaten var (' + have[mark] + ').');
+        else seen[mark] = x.line;
+      }
+      if (x.error) out.bad++; else out.ready++;
+      out.rows.push(x);
+    });
+    var fresh = {};
+    out.rows.forEach(function (x) { if (x.isNew && !x.error) fresh[nameKey(x.name)] = true; });
+    out.newStudents = Object.keys(fresh).length;
+    return out;
+  }
+  function bulkSample() {
+    return [['Öğrenci', 'Sınıf', 'Bölüm', 'Belge adı', 'Tarih', 'Düzey', 'Sonuç', 'Açıklama'],
+      ['Ada Yılmaz', '4. sınıf', 'Sertifika', 'Robotik Kodlama 2. Kur Sertifikası', '14.06.2026', 'Kurum içi', 'Başarıyla tamamladı', '32 saatlik kur'],
+      ['Can Demir', '4. sınıf', 'Yarışma', 'Okul Bilim Şenliği', '20.05.2026', 'Okul', 'Birincilik', '']];
+  }
+
   var api = { SECS: SECS, LEVELS: LEVELS, KINDS: KINDS, PLATFORM: PLATFORM, TRUST: TRUST, seed: seed, valid: valid, upgrade: upgrade, trust: trust,
+    GRADES: GRADES, BULK_MAX: BULK_MAX, nameKey: nameKey, dateParse: dateParse, tableParse: tableParse, bulkPlan: bulkPlan, bulkSample: bulkSample,
     fmtDate: fmtDate, isoToday: isoToday, student: student, inst: inst, approved: approved, studentsOf: studentsOf, docsOf: docsOf, counts: counts,
     issuersOf: issuersOf, newCode: newCode, normCode: normCode, findByCode: findByCode, maskName: maskName, newPortfolioNo: newPortfolioNo,
     findByNo: findByNo, cleanShort: cleanShort, shortTaken: shortTaken, shortFrom: shortFrom, upperTr: upperTr, reportData: reportData };
@@ -1893,6 +2114,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
         return (r.data || []).map(function (x) { return { id: x.id, code: x.verify_code || '', sid: x.student_id }; });
       });
   }
+  // Tablodan toplu kayıt: her satır ayrı kayıttır, öğrencisi ve içeriği farklı olabilir. Tek işlemdir:
+  // biri yazılamazsa hiçbiri yazılmaz. Yetkiyi ve doğrulama kodunu her zamanki gibi veritabanı uygular.
+  function addRecordList(list) {
+    return client().from('records').insert(list.map(recRow)).select('id,verify_code,student_id,title,event_date')
+      .then(function (r) {
+        if (r.error) throw toErr(r.error);
+        return (r.data || []).map(function (x) { return { id: x.id, code: x.verify_code || '', sid: x.student_id, title: x.title, date: String(x.event_date || '').slice(0, 10) }; });
+      });
+  }
   // Düzeltme: öğrenci, kurum ve doğrulama kodu değişmez; düzeltme tarihini veritabanı işler.
   function updateRecord(id, d) {
     var row = { section: d.sec, title: d.title, issuer_name: d.issuer, event_date: d.date,
@@ -1931,7 +2161,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     decideInstitution: function (id, status) { return rpc('decide_institution', { p_institution: id, p_status: status }); },
     setStaff: function (inst, uid, role, active) { return rpc('set_staff', { p_institution: inst, p_user: uid, p_role: role, p_active: active }); },
     addStudent: function (inst, name, grade) { return rpc('add_student', { p_institution: inst, p_full_name: name, p_grade: nn(grade) }); },
-    addRecord: addRecord, addRecords: addRecords, updateRecord: updateRecord, updateStudent: updateStudent,
+    addRecord: addRecord, addRecords: addRecords, addRecordList: addRecordList, updateRecord: updateRecord, updateStudent: updateStudent,
     deleteRecord: deleteRecord, deleteArchive: deleteArchive, unlink: unlink,
     requestErasure: function (sid, note) { return rpc('request_erasure', { p_student: sid, p_note: nn(note) }); },
     withdrawErasure: function (id) { return rpc('withdraw_erasure', { p_request: id }); },
@@ -1978,7 +2208,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     return { open: {}, fresh: null, verCode: '', ver: null, verDeep: '', pay: null, payToken: '', instLast: null, del: null, undo: null, share: false, decl: false, links: false,
       claim: false, pdfMsg: '', scope: '', repSid: '', shortEdited: false, stampInst: null, askInst: null, attMsg: '', pick: '', codes: {}, unlink: '',
       edit: null, multi: false, picked: {}, batch: null, lastKind: '', recSid: '', recAll: false, stuEdit: '', instEdit: '', gradeEdit: false,
-      eraseAsk: false, eraseDecide: null, auditAll: false, archDel: '', archAll: false, csvMsg: '',
+      eraseAsk: false, eraseDecide: null, auditAll: false, archDel: '', archAll: false, csvMsg: '', bulk: null,
       after: '', loginEmail: '', codeSent: false, applied: null, more: false };
   }
   function $(id) { return document.getElementById(id); }
@@ -2480,6 +2710,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
         }).join('');
     }
     $('i-head').textContent = ed ? 'Kaydı düzelt' : 'Yeni kayıt';
+    renderBulk();
     $('i-submit').textContent = ed ? 'Düzeltmeyi kaydet' : (multi ? 'Seçilen öğrencilere ekle ve onayla' : 'Belgeyi ekle ve onayla');
     $('i-cancel').hidden = !ed; $('i-hint').hidden = !ed;
     $('i-submit').disabled = !studs.length && !ed;
@@ -2782,6 +3013,143 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
       say('Rozet indirildi: ' + name);
     }).catch(function (e) { say(e.message || 'Rozet alınamadı. Yeniden deneyin.'); })
       .then(function () { btn.disabled = false; });
+  }
+
+  /* ---------- Tablodan toplu kayıt ----------
+     Tabloyu okuyan ve satırları denetleyen işlevler src/core.js içinde (tableParse, bulkPlan). Burada yalnız
+     ekran, dosya ve yazma var. Yazma yetkisini ve doğrulama kodunu her zamanki gibi veritabanı uygular. */
+  function csvText(rows) { return '\ufeff' + rows.map(function (r) { return r.map(csvCell).join(';'); }).join('\r\n') + '\r\n'; }
+  function fileName(s) { return s.replace(/[^\p{L}\p{N} ._-]/gu, '').trim(); }
+  // Dosya kaydetme: sayfa bir görüntüleyicinin içindeyse onun kaydetme penceresi, değilse tarayıcının indirmesi.
+  function saveFile(name, blob, say) {
+    if (dlState === 'none') { say('Dosya indirme bu görünümde açık değil.'); return; }
+    if (dlState === 'ok' && dl) {
+      say('Dosya hazır; kaydetme onayı bekleniyor.');
+      dl.save({ filename: name, data: blob }).then(function () { say('Kaydedildi: ' + name); }, function (err) {
+        var c = err && err.code;
+        say(c === 'declined' ? 'İndirme iptal edildi.' : c === 'rate_limited' ? 'Açık bir kaydetme penceresi var. Onu yanıtlayıp yeniden deneyin.' : 'Dosya kaydedilemedi. Yeniden deneyin.');
+      });
+      return;
+    }
+    var url = window.URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a); a.click(); a.remove();
+    window.setTimeout(function () { window.URL.revokeObjectURL(url); }, 5000);
+    say('İndirildi: ' + name);
+  }
+  function renderBulk() {
+    var b = ui.bulk, open = !!(b && b.open);
+    $('bulk-start').hidden = open; $('bulk-body').hidden = !open;
+    if (!open) { $('bulk-out').innerHTML = ''; return; }
+    $('bulk-sample').hidden = dlState === 'none';
+    $('bulk-out').innerHTML = b.done ? bulkDoneHtml(b) : (b.plan ? bulkPlanHtml(b.plan) : '');
+  }
+  function bulkPlanHtml(p) {
+    var sec = {};
+    C.SECS.forEach(function (x) { sec[x.id] = x.t; });
+    var sum = '<div class="bulk-sum"><p><b>' + p.ready + ' satır hazır.</b>' + (p.bad ? ' ' + p.bad + ' satırda sorun var; bu satırlar girilmez.' : '') +
+      (p.newStudents ? ' ' + p.newStudents + ' öğrenciye yeni portfolyo açılacak.' : '') + '</p></div>';
+    var rows = p.rows.map(function (x) {
+      var st = x.error ? '<span class="bst bad">Sorun</span><span class="why">' + esc(x.error) + '</span>'
+        : (x.isNew ? '<span class="bst new">Hazır · yeni portfolyo</span>' : '<span class="bst ok">Hazır</span>');
+      var meta = [sec[x.d.sec], x.d.level, x.d.result].filter(Boolean).map(esc).join(' · ');
+      return '<tr><td class="nw">' + x.line + '</td><td>' + esc(x.name || '-') + (x.isNew && x.grade ? '<small>' + esc(x.grade) + '</small>' : '') + '</td>' +
+        '<td>' + esc(x.d.title || '-') + (meta ? '<small>' + meta + '</small>' : '') + '</td><td class="nw">' + esc(x.d.date ? C.fmtDate(x.d.date) : '-') + '</td><td>' + st + '</td></tr>';
+    }).join('');
+    var go = p.ready ? '<div class="f-actions"><button class="btn pri" type="button" data-act="bulk-go">' +
+      esc((p.newStudents ? p.newStudents + ' portfolyo aç, ' : '') + p.ready + ' kaydı gir ve onayla') + '</button>' +
+      '<span class="p-note">' + (p.bad ? 'Sorunlu satırları tabloda düzeltip yeniden denetleyebilirsiniz.' : 'Kayıtlar kurumunuz adına onaylanır.') + '</span></div>' : '';
+    return sum + '<div class="scroll"><table class="btab"><caption class="sr">Tablo denetiminin sonucu</caption><thead><tr><th>Satır</th><th>Öğrenci</th><th>Kayıt</th><th>Tarih</th><th>Durum</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table></div>' + go;
+  }
+  function bulkDoneHtml(b) {
+    var inst = C.inst(state, state.panel) || { name: '' };
+    return '<div class="bulk-sum"><p class="notice"><b>' + b.done.length + ' kayıt girildi ve ' + esc(inst.name) + ' adına onaylandı.</b>' +
+      (b.opened ? ' ' + b.opened + ' öğrenciye yeni portfolyo açıldı; velileri için “Öğrencilerimiz” listesinden davet kodu üretebilirsiniz.' : '') + '</p></div>' +
+      '<div class="scroll"><table class="btab"><caption class="sr">Girilen kayıtlar ve doğrulama kodları</caption><thead><tr><th>Öğrenci</th><th>Kayıt</th><th>Tarih</th><th>Doğrulama kodu</th></tr></thead><tbody>' +
+      b.done.map(function (x) {
+        return '<tr><td>' + esc(x.name) + '</td><td>' + esc(x.title) + '</td><td class="nw">' + esc(C.fmtDate(x.date)) + '</td>' +
+          '<td>' + (x.code ? '<a class="mono" href="#/d/' + esc(x.code) + '">' + esc(x.code) + '</a>' : '-') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<div class="f-actions"><button class="btn" type="button" data-act="bulk-codes"' + (dlState === 'none' ? ' hidden' : '') + '>Kodları indir (CSV)</button>' +
+      '<button class="btn" type="button" data-act="bulk-reset">Yeni tablo</button><span class="p-note" id="bulk-done-note" aria-live="polite"></span></div>';
+  }
+  function bulkCheck() {
+    var inst = C.inst(state, state.panel), err = $('bulk-err');
+    if (!inst) return;
+    err.textContent = ''; $('bulk-note').textContent = '';
+    var text = $('bulk-text').value;
+    if (!text.trim()) { err.textContent = 'Önce tabloyu yapıştırın ya da bir dosya seçin.'; $('bulk-text').focus(); return; }
+    var students = (state.roster[inst.id] || []).filter(function (r) { return r.linked; })
+      .map(function (r) { return C.student(state, r.sid); }).filter(Boolean).map(function (s) { return { id: s.id, name: s.name }; });
+    var existing = state.docs.filter(function (d) { return d.verified && d.inst === inst.id; })
+      .map(function (d) { return { sid: d.sid, title: d.title, date: d.date, code: d.code }; });
+    var plan = C.bulkPlan(C.tableParse(text), { students: students, existing: existing, issuer: inst.name, sec: $('bulk-sec').value,
+      date: $('bulk-date').value, createMissing: $('bulk-new').checked, today: C.isoToday() });
+    ui.bulk = { open: true, plan: plan.error ? null : plan };
+    if (plan.error) err.textContent = plan.error;
+    renderBulk();
+  }
+  function bulkFile(inp) {
+    var f = inp.files && inp.files[0], err = $('bulk-err');
+    if (!f) return;
+    err.textContent = '';
+    if (f.size > 1024 * 1024) { err.textContent = 'Dosya çok büyük; en çok 1 MB olabilir.'; inp.value = ''; return; }
+    f.arrayBuffer().then(function (buf) {
+      var text;
+      try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+      catch (e) { text = new TextDecoder('windows-1254').decode(buf); } // Türkçe Excel'in eski "CSV (virgülle ayrılmış)" biçimi
+      $('bulk-text').value = text;
+      bulkCheck();
+    }, function () { err.textContent = 'Dosya okunamadı.'; });
+  }
+  function bulkGo() {
+    var b = ui.bulk, inst = C.inst(state, state.panel), err = $('bulk-err');
+    if (!b || !b.plan || !inst) return;
+    var ready = b.plan.rows.filter(function (x) { return !x.error; });
+    if (!ready.length) return;
+    var made = {}, fresh = [], opened = 0;
+    ready.forEach(function (x) { var k = C.nameKey(x.name); if (x.isNew && !(k in made)) { made[k] = ''; fresh.push(x); } });
+    var job = fresh.reduce(function (p, x) {
+      return p.then(function () { return D.addStudent(inst.id, x.name, x.grade).then(function (id) { made[C.nameKey(x.name)] = id; opened++; }); });
+    }, Promise.resolve()).then(function () {
+      var list = ready.map(function (x) {
+        var d = {};
+        Object.keys(x.d).forEach(function (k) { d[k] = x.d[k]; });
+        d.sid = x.sid || made[C.nameKey(x.name)]; d.inst = inst.id;
+        return d;
+      });
+      return D.addRecordList(list).then(function (rows) {
+        var got = {};
+        rows.forEach(function (r) { got[r.sid + '|' + r.title + '|' + r.date] = r; });
+        var done = list.map(function (d, i) {
+          var r = got[d.sid + '|' + d.title + '|' + d.date] || {};
+          return { name: ready[i].name, title: d.title, date: d.date, code: r.code || '', id: r.id || '' };
+        });
+        ui.bulk = { open: true, done: done, opened: opened }; ui.instLast = null; ui.batch = null; ui.undo = null;
+        $('bulk-text').value = ''; $('bulk-file').value = '';
+        return refresh();
+      });
+    }).catch(function (e) {
+      if (!opened) throw e;
+      ui.bulk = { open: true };
+      return refresh().then(function () {
+        throw new Error(opened + ' öğrencinin portfolyosu açıldı, ama kayıtlar girilemedi: ' + ((e && e.message) || 'bilinmeyen hata') + ' Tabloyu yeniden denetleyip girin.');
+      });
+    });
+    run(job, function () { var box = $('bulk-out'); if (box.scrollIntoView) box.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }); }, err);
+  }
+  function bulkSample() {
+    saveFile('Toplu kayıt örneği.csv', new Blob([csvText(C.bulkSample())], { type: 'text/csv;charset=utf-8' }), function (m) { $('bulk-note').textContent = m; });
+  }
+  function bulkCodes() {
+    var b = ui.bulk, inst = C.inst(state, state.panel);
+    if (!b || !b.done || !inst) return;
+    var rows = [['Öğrenci', 'Kayıt', 'Tarih', 'Doğrulama kodu', 'Doğrulama adresi']].concat(b.done.map(function (x) {
+      return [x.name, x.title, C.fmtDate(x.date), x.code, x.code ? verUrl(x.code) : ''];
+    }));
+    saveFile(fileName('Toplu kayıt kodları - ' + inst.name + ' - ' + C.isoToday()) + '.csv', new Blob([csvText(rows)], { type: 'text/csv;charset=utf-8' }),
+      function (m) { var n = $('bulk-done-note'); if (n) n.textContent = m; });
   }
 
   /* ---------- Kurum kayıt defteri (CSV) ---------- */
@@ -3122,6 +3490,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
         (state.roster[state.panel] || []).forEach(function (r) { if (r.linked) ui.picked[r.sid] = true; });
         renderKurum(); break;
       case 'multi-none': ui.picked = {}; renderKurum(); break;
+      case 'bulk-open': ui.bulk = { open: true }; renderBulk(); $('bulk-text').focus(); break;
+      case 'bulk-close': ui.bulk = null; $('bulk-text').value = ''; $('bulk-file').value = ''; $('bulk-err').textContent = ''; $('bulk-note').textContent = ''; renderBulk(); break;
+      case 'bulk-reset': ui.bulk = { open: true }; $('bulk-text').value = ''; $('bulk-file').value = ''; renderBulk(); $('bulk-text').focus(); break;
+      case 'bulk-sample': bulkSample(); break;
+      case 'bulk-go': bulkGo(); break;
+      case 'bulk-codes': bulkCodes(); break;
       case 'rec-all': ui.recAll = !ui.recAll; renderKurum(); break;
       case 'stu-edit': ui.stuEdit = sid; renderKurum(); if ($('se-name')) $('se-name').focus(); break;
       case 'stu-edit-no': ui.stuEdit = ''; renderKurum(); break;
@@ -3225,6 +3599,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     if (f === 'inst-form') addDoc('i', true);
     else if (f === 'decl-form') addDoc('d', false);
     else if (f === 'stu-form') addStudent();
+    else if (f === 'bulk-form') bulkCheck();
     else if (f === 'att-form') attach();
     else if (f === 'ver-form') { ui.verDeep = ''; doVerify($('ver-code').value); }
     else if (f === 't-form') applyInst();
@@ -3265,9 +3640,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     else if (t.id === 'k-inst') {
       if (ui.edit && ui.edit.p === 'i') clearForm('i');
       state.panel = t.value; ui.undo = null; ui.attMsg = ''; ui.instLast = null; ui.edit = null; ui.batch = null; ui.picked = {}; ui.recSid = ''; ui.recAll = false; ui.stuEdit = '';
+      ui.bulk = null; $('bulk-text').value = ''; $('bulk-file').value = '';
       renderKurum();
     }
     else if (t.id === 'i-sec') titleList();
+    else if (t.id === 'bulk-file') bulkFile(t);
     else if (t.id === 'rec-filter') { ui.recSid = t.value; ui.undo = null; renderKurum(); }
     else if (t.getAttribute && t.getAttribute('data-pick')) {
       ui.picked[t.getAttribute('data-pick')] = t.checked;
@@ -3288,7 +3665,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
   function start() {
     var secOpts = opts(C.SECS.map(function (s) { return [s.id, s.t]; }), 'sertifika');
     var levels = opts([['', 'Belirtilmedi']].concat(C.LEVELS.map(function (l) { return [l, l]; })), '');
-    $('d-sec').innerHTML = secOpts; $('i-sec').innerHTML = secOpts;
+    $('d-sec').innerHTML = secOpts; $('i-sec').innerHTML = secOpts; $('bulk-sec').innerHTML = secOpts;
     $('d-level').innerHTML = levels; $('i-level').innerHTML = levels;
     $('stu-grade').innerHTML = opts(GRADES.map(function (g) { return [g, g]; }), '4. sınıf');
     $('t-kind').innerHTML = opts(C.KINDS.map(function (k) { return [k, k]; }), C.KINDS[0]);
