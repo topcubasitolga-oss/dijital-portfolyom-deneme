@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-VTqiLLOd+vz648+PrGFkYWpax3IariVLVGRyCX3I0Gs=' 'sha256-jRIZfEEHnIiGhU1nEJ9tpdlg/UM38M85j04PQtYraY8=' 'sha256-girDMVN+XEAmRwHp2f2cgeS5dmFmVzAGy+ZXjegPtuQ=' 'sha256-daEdpEyAJIa8b2VkCqSKcw8PaExcB6Qro80XNes/sHA=' 'sha256-Iwu6k2EbblQqWWlwk9+1eteqhsQcBUWbyOkByHRpv7k=' 'sha256-xbUCoaZeg8iAX6QjYOa/1KtkEhDPiaCgy6uDGpHK0DA='; style-src 'unsafe-inline'; font-src 'self'; img-src data: blob:; connect-src https://erfejfzlpbnqsjhuynci.supabase.co; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-VTqiLLOd+vz648+PrGFkYWpax3IariVLVGRyCX3I0Gs=' 'sha256-9i663jNxAb4GqCWjpT2mJyAeL6gVKhbE+Dq0JJpbAMg=' 'sha256-girDMVN+XEAmRwHp2f2cgeS5dmFmVzAGy+ZXjegPtuQ=' 'sha256-daEdpEyAJIa8b2VkCqSKcw8PaExcB6Qro80XNes/sHA=' 'sha256-Iwu6k2EbblQqWWlwk9+1eteqhsQcBUWbyOkByHRpv7k=' 'sha256-U7O+zxwcpuTDLsoqgmTKpHUxtfdGw858S2Bb8Xt7ZKI='; style-src 'unsafe-inline'; font-src 'self'; img-src data: blob:; connect-src https://erfejfzlpbnqsjhuynci.supabase.co; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dijital Portfolyom</title>
 
@@ -714,6 +714,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
 .bst.bad{background:color-mix(in srgb,var(--crit) 11%,var(--surface));color:var(--crit)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+/* Veli bildirimi */
+.news{margin:0 0 18px}
+.news p{margin:0 0 6px}
+.news-l{margin:0 0 12px;padding-left:20px}
+.news-l li{margin:2px 0}
+.r-title .bst{margin-left:8px;vertical-align:2px}
+
 </style>
 </head>
 <body>
@@ -927,6 +934,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
       <button class="link" type="button" data-act="claim-toggle">Başka bir çocuk ekle</button>
       <span id="grade-box"></span>
     </div>
+    <div class="notice news" id="veli-news" role="status" hidden></div>
     <header class="hero" id="veli-hero"></header>
     <div class="actions">
       <a class="btn pri" href="#rapor">Rapor oluştur</a>
@@ -1612,8 +1620,25 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
       ['Can Demir', '4. sınıf', 'Yarışma', 'Okul Bilim Şenliği', '20.05.2026', 'Okul', 'Birincilik', '']];
   }
 
+  /* ---------- Veli bildirimi ----------
+     since: velinin bu portfolyoya son baktığı an (ms). Yalnızca kurum kayıtları sayılır;
+     velinin kendi beyanları bildirim üretmez. */
+  function newsOf(docs, revoked, since) {
+    var out = { added: [], fixed: [], off: [], total: 0 };
+    if (!since) return out;
+    var t = function (v) { return typeof v === 'number' ? v : (Date.parse(v || '') || 0); };
+    (docs || []).forEach(function (d) {
+      if (!d.verified) return;
+      if (t(d.at) > since) out.added.push(d.id);
+      else if (t(d.correctedAt) > since) out.fixed.push(d.id);
+    });
+    (revoked || []).forEach(function (d) { if (d.verified && t(d.revokedAt) > since) out.off.push(d.id); });
+    out.total = out.added.length + out.fixed.length + out.off.length;
+    return out;
+  }
+
   var api = { SECS: SECS, LEVELS: LEVELS, KINDS: KINDS, PLATFORM: PLATFORM, TRUST: TRUST, seed: seed, valid: valid, upgrade: upgrade, trust: trust,
-    GRADES: GRADES, BULK_MAX: BULK_MAX, nameKey: nameKey, dateParse: dateParse, tableParse: tableParse, bulkPlan: bulkPlan, bulkSample: bulkSample,
+    GRADES: GRADES, BULK_MAX: BULK_MAX, nameKey: nameKey, dateParse: dateParse, tableParse: tableParse, bulkPlan: bulkPlan, bulkSample: bulkSample, newsOf: newsOf,
     fmtDate: fmtDate, isoToday: isoToday, student: student, inst: inst, approved: approved, studentsOf: studentsOf, docsOf: docsOf, counts: counts,
     issuersOf: issuersOf, newCode: newCode, normCode: normCode, findByCode: findByCode, maskName: maskName, newPortfolioNo: newPortfolioNo,
     findByNo: findByNo, cleanShort: cleanShort, shortTaken: shortTaken, shortFrom: shortFrom, upperTr: upperTr, reportData: reportData };
@@ -2208,7 +2233,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     return { open: {}, fresh: null, verCode: '', ver: null, verDeep: '', pay: null, payToken: '', instLast: null, del: null, undo: null, share: false, decl: false, links: false,
       claim: false, pdfMsg: '', scope: '', repSid: '', shortEdited: false, stampInst: null, askInst: null, attMsg: '', pick: '', codes: {}, unlink: '',
       edit: null, multi: false, picked: {}, batch: null, lastKind: '', recSid: '', recAll: false, stuEdit: '', instEdit: '', gradeEdit: false,
-      eraseAsk: false, eraseDecide: null, auditAll: false, archDel: '', archAll: false, csvMsg: '', bulk: null,
+      eraseAsk: false, eraseDecide: null, auditAll: false, archDel: '', archAll: false, csvMsg: '', bulk: null, news: null,
       after: '', loginEmail: '', codeSent: false, applied: null, more: false };
   }
   function $(id) { return document.getElementById(id); }
@@ -2549,7 +2574,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     return '<li class="row tr-' + t + (ui.fresh === d.id ? ' new' : '') + '" id="row-' + esc(d.id) + '">' +
       '<button type="button" class="row-b" data-act="toggle" data-id="' + esc(d.id) + '" aria-expanded="' + open + '" aria-controls="det-' + esc(d.id) + '">' +
       '<span class="mono r-date">' + esc(C.fmtDate(d.date)) + '</span>' +
-      '<span><span class="r-title">' + esc(d.title) + '</span><span class="r-meta">' + esc(meta(d)) + '</span></span>' +
+      '<span><span class="r-title">' + esc(d.title) + (ro ? '' : newsTag(d.id)) + '</span><span class="r-meta">' + esc(meta(d)) + '</span></span>' +
       '<span class="r-trust">' + mark(d) + '</span></button>' +
       '<div class="row-d" id="det-' + esc(d.id) + '"' + (open ? '' : ' hidden') + '><div>' +
       (d.desc ? '<p>' + esc(d.desc) + '</p>' : '') + '<p class="dl">' + line + '</p>' +
@@ -2560,7 +2585,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
   }
   function offRowHtml(d) {
     return '<li class="row off"><div class="row-b" style="cursor:default"><span class="mono r-date">' + esc(C.fmtDate(d.date)) + '</span>' +
-      '<span><span class="r-title">' + esc(d.title) + '</span><span class="r-meta">' + esc(meta(d)) + '</span></span>' +
+      '<span><span class="r-title">' + esc(d.title) + newsTag(d.id) + '</span><span class="r-meta">' + esc(meta(d)) + '</span></span>' +
       '<span class="r-trust"><span class="t-x">İPTAL EDİLDİ</span><span class="t-by">' + esc(d.by) + (d.reason ? ' · ' + esc(d.reason) : '') + '</span>' +
       '<span class="mono t-code">' + esc(d.code) + '</span></span></div></li>';
   }
@@ -2611,6 +2636,44 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     if (g) h += codeBox('VELİ DAVET KODU', g, 'Bu kodu ikinci veliye verin. Kendi hesabıyla girip kodu yazdığında portfolyoyu o da görür. 14 gün geçerlidir.');
     return h;
   }
+  /* ---------- Veli bildirimi ----------
+     Velinin her portfolyoya son baktığı an bu tarayıcıda tutulur (cihaza özgü). İlk açılışta
+     bildirim gösterilmez; o andan sonra kurumların eklediği, düzelttiği ya da iptal ettiği kayıtlar sayılır. */
+  function seenKey() { return 'dp-gordu:' + (state.me ? state.me.id : ''); }
+  function seenAll() { try { return JSON.parse(window.localStorage.getItem(seenKey()) || '{}') || {}; } catch (e) { return {}; } }
+  function seenSet(sid, t) {
+    var all = seenAll(); all[sid] = t;
+    try { window.localStorage.setItem(seenKey(), JSON.stringify(all)); return true; } catch (e) { return false; }
+  }
+  function newsFor(sid) {
+    var since = seenAll()[sid] || 0;
+    if (!since) { seenSet(sid, Date.now()); return C.newsOf([], [], 0); }
+    return C.newsOf(C.docsOf(state, sid), state.revoked.filter(function (d) { return d.sid === sid; }), since);
+  }
+  function newsHtml(n, docs, off) {
+    if (!n.total) return '';
+    var parts = [], byId = {};
+    docs.concat(off).forEach(function (d) { byId[d.id] = d; });
+    if (n.added.length) parts.push(n.added.length + ' yeni kurum kaydı');
+    if (n.fixed.length) parts.push(n.fixed.length + ' düzeltme');
+    if (n.off.length) parts.push(n.off.length + ' iptal');
+    var ids = n.added.concat(n.fixed, n.off), list = ids.slice(0, 5).map(function (id) {
+      var d = byId[id]; if (!d) return '';
+      var what = n.added.indexOf(id) >= 0 ? 'eklendi' : (n.fixed.indexOf(id) >= 0 ? 'düzeltildi' : 'iptal edildi');
+      return '<li><b>' + esc(d.title) + '</b> · ' + esc(d.by) + ' · ' + what + '</li>';
+    }).join('');
+    return '<p><b>Son bakışınızdan bu yana ' + esc(parts.join(', ')) + '.</b> İlgili kayıtlar aşağıda işaretlendi.</p>' +
+      '<ul class="news-l">' + list + (ids.length > 5 ? '<li>ve ' + (ids.length - 5) + ' kayıt daha</li>' : '') + '</ul>' +
+      '<button type="button" class="btn" data-act="news-ok">Gördüm</button>';
+  }
+  function newsTag(id) {
+    var n = ui.news; if (!n || !n.total) return '';
+    if (n.added.indexOf(id) >= 0) return '<span class="bst new">Yeni</span>';
+    if (n.fixed.indexOf(id) >= 0) return '<span class="bst new">Düzeltildi</span>';
+    if (n.off.indexOf(id) >= 0) return '<span class="bst bad">Yeni iptal</span>';
+    return '';
+  }
+
   function renderVeli() {
     var me = state.me, kids = me.kids.map(function (id) { return C.student(state, id); }).filter(Boolean);
     $('claim-panel').hidden = !!kids.length && !ui.claim;
@@ -2626,7 +2689,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     state.cur = st.id;
     var docs = C.docsOf(state, st.id), c = C.counts(docs);
     var off = state.revoked.filter(function (d) { return d.sid === st.id; });
-    $('cur-student').innerHTML = studentOpts(kids, st.id);
+    ui.news = newsFor(st.id);
+    $('cur-student').innerHTML = opts(kids.map(function (s) {
+      var k = s.id === st.id ? ui.news.total : newsFor(s.id).total;
+      return [s.id, s.name + (s.grade ? ' · ' + s.grade : '') + (k ? ' · ' + k + ' yeni' : '')];
+    }), st.id);
+    $('veli-news').innerHTML = newsHtml(ui.news, docs, off);
+    $('veli-news').hidden = !ui.news.total;
     $('veli-hero').innerHTML = heroHtml(st, docs, c);
     $('veli-index').innerHTML = indexHtml(docs);
     $('veli-ledger').innerHTML = ledgerHtml(docs, false, 'Bu portfolyoda henüz kayıt yok. Bir kurum kayıt girdiğinde burada görünür.') +
@@ -3440,6 +3509,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     if (!el) return;
     var act = el.getAttribute('data-act'), id = el.getAttribute('data-id'), code = el.getAttribute('data-code'), sid = el.getAttribute('data-sid'), l, s, reason, name;
     switch (act) {
+      case 'news-ok':
+        if (state.me && state.cur) seenSet(state.cur, Date.now());
+        renderVeli();
+        if ($('cur-student')) $('cur-student').focus();
+        break;
       case 'toggle':
         ui.open[id] = !ui.open[id];
         el.setAttribute('aria-expanded', String(!!ui.open[id]));
