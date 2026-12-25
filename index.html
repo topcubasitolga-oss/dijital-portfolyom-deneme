@@ -2,13 +2,19 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qNExZXBOPpFuNjE2B1vnJa1sdr/dIPfptjxB3w+y+ok=' 'sha256-xpVxTuOWZAWFU+C58iDBwZcw/mY4NAfUBrlRToIhH48=' 'sha256-adSh5UDl9ROA1BVrBY+ELVvPxdcCYVmAu09ngsQZ40s=' 'sha256-daEdpEyAJIa8b2VkCqSKcw8PaExcB6Qro80XNes/sHA=' 'sha256-Wb72AwgKpbywW2zrGrVOg0kYIDHxmpJHqArC0g7RE3c=' 'sha256-0vDT6xPdYTBKQHcyCXVRr7hqkfqqum5cbpcbyMPfc3s='; style-src 'unsafe-inline'; font-src 'self'; img-src data: blob:; connect-src https://erfejfzlpbnqsjhuynci.supabase.co; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qNExZXBOPpFuNjE2B1vnJa1sdr/dIPfptjxB3w+y+ok=' 'sha256-nthgRGfHBKBDiIJt6RQffRPfMfO8mba7CoWP2qzp3CA=' 'sha256-adSh5UDl9ROA1BVrBY+ELVvPxdcCYVmAu09ngsQZ40s=' 'sha256-daEdpEyAJIa8b2VkCqSKcw8PaExcB6Qro80XNes/sHA=' 'sha256-7LK3G0dwcSkcZ7TiW+pMvpkPyIhIgaBmYFx8wFA+xEQ=' 'sha256-f4hh2rQPvekByL9NG4JG2XXsiIVSkl3pr7Dl+lMLj6c='; style-src 'unsafe-inline'; font-src 'self'; img-src data: blob:; connect-src https://erfejfzlpbnqsjhuynci.supabase.co; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dijital Portfolyom</title>
 
 <meta name="description" content="Okul ve kursların verdiği belgeleri doğrulama koduyla tek portfolyoda toplayan sistem.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Dijital Portfolyom">
+<meta property="og:title" content="Dijital Portfolyom">
+<meta property="og:description" content="Okul ve kursların verdiği belgeleri doğrulama koduyla tek portfolyoda toplayan sistem. Deneme sitesi; bütün kişi ve kayıtlar kurgusaldır.">
+<meta property="og:url" content="https://dijitalportfolyom.com/">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%234f46e5'/%3E%3Cpath d='M7.4 12.3l3.1 3.1 6-6.7' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 /* Yazı tipleri ve kütüphaneler sayfanın kendi dosyalarıdır; üçüncü taraf bir adresten hiçbir şey yüklenmez. */
 @font-face{font-family:"Besley";font-weight:400 900;font-display:swap;src:url(fonts/Besley-VF.ttf) format("truetype")}
@@ -847,6 +853,25 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
 #hesap-gecmis h2{font-size:21px;margin-bottom:6px}
 #riza-h:focus,#riza-share-h:focus{outline:none}
 
+/* ---------- Beyanlar, aydınlatma metni, deneme uyarıları ---------- */
+#beyan-h:focus{outline:none}
+.ayd{max-width:760px}
+.ayd h2{font-size:18px;margin:26px 0 8px}
+.ayd p{margin:0 0 12px;max-width:72ch}
+.ayd ul{margin:0 0 14px;padding-left:20px}
+.ayd li{margin:6px 0;max-width:70ch}
+.ayd .scroll{margin:0 0 16px;overflow-x:auto}
+.ayd mark{background:color-mix(in srgb,var(--gold) 26%,var(--surface));color:var(--ink);padding:0 3px;border-radius:4px}
+.ayd-d{margin:18px 0;border:1px solid var(--line);border-radius:var(--r);padding:0 16px}
+.ayd-d summary{cursor:pointer;padding:13px 0;font-weight:600;color:var(--brand)}
+.ayd-d .ayd{max-height:52vh;overflow:auto;padding:0 4px 12px;border-top:1px solid var(--line)}
+.demo-not{color:var(--ink);background:color-mix(in srgb,var(--gold) 14%,var(--surface));border-radius:var(--r);padding:9px 12px;margin-top:12px}
+#hesap-genel,#hesap-basvuru{margin-top:18px}
+#hesap-basvuru .grid2{margin-top:14px}
+#b-list:not(:empty){margin-top:16px}
+#grade-box{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.foot-in a{color:inherit;text-decoration:underline}
+
 </style>
 </head>
 <body>
@@ -923,10 +948,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
         <div><label for="t-short">Kod kısaltması (2-4 harf)</label><input id="t-short" type="text" lang="en" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
       </div>
       <div class="try-out" id="t-out"></div>
+      <p class="p-note demo-not" data-demo="deneme" hidden>Uydurma bir kurum adı yazın: deneme sitesinde yazılanları herkes görebilir. Yetkili adı, telefon ve vergi numarası burada istenmez; başvuru kurgusal bilgilerle kaydedilir.</p>
       <div class="grid2" id="t-more" hidden>
         <div><label for="t-cname">Yetkili adı soyadı</label><input id="t-cname" type="text" maxlength="80" autocomplete="name"></div>
         <div><label for="t-cphone">Telefon</label><input id="t-cphone" type="tel" maxlength="40" autocomplete="tel"></div>
         <div class="wide"><label for="t-oid">Vergi numarası ya da MEB kurum kodu</label><input id="t-oid" type="text" maxlength="40" autocomplete="off"></div>
+        <p class="p-note wide">Bu bilgiler yalnız başvurunun incelenmesi için kullanılır: <a href="#aydinlatma">Aydınlatma metni</a>.</p>
       </div>
       <div class="f-actions"><button class="btn pri" type="submit" id="t-submit">Bu adla başvuru oluştur</button><span class="f-err" id="t-err" role="alert"></span></div>
       <div id="t-done" aria-live="polite"></div>
@@ -1032,6 +1059,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
       </div>
       <div class="f-actions"><button class="btn pri" type="submit" id="l-send">Kod gönder</button><button class="link" type="button" data-act="login-again" id="l-again" hidden>Kodu yeniden gönder</button><span class="f-err" id="l-err" role="alert"></span></div>
       <p class="p-note" id="l-note" aria-live="polite" style="margin-top:12px"></p>
+      <p class="p-note" style="margin-top:12px">Kişisel verilerinizin nasıl işlendiği <a href="#aydinlatma">Aydınlatma metninde</a> yazar.</p>
     </form>
     <div class="side" id="demo-box" hidden>
       <section>
@@ -1045,6 +1073,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
 
 <section class="view" id="v-veli" data-view="veli" hidden>
   <p class="notice" id="erase-done" hidden></p>
+  <div class="riza-w" id="beyan-box" hidden></div>
   <div class="panel" id="claim-panel" hidden style="margin:0 0 26px">
     <h2 id="claim-title">Çocuğunuzun portfolyosunu bağlayın</h2>
     <p class="p-note">Belgeyi veren kurum size tek kullanımlık bir davet kodu verir. Kodu buraya yazdığınızda portfolyo hesabınıza bağlanır.</p>
@@ -1095,6 +1124,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
           <div><label for="d-edevlet">e-Devlet barkod numarası (varsa)</label><input id="d-edevlet" type="text" maxlength="40" autocomplete="off"></div>
           <div class="wide"><label for="d-desc">Kısa açıklama</label><textarea id="d-desc" rows="2" maxlength="280"></textarea></div>
         </div>
+        <p class="p-note demo-not" data-demo hidden>Deneme ortamı: gerçek kişi ve belge bilgisi yazmayın.</p>
         <div class="f-actions"><button class="btn pri" type="submit" id="d-submit">Beyan olarak ekle</button><button class="btn" type="button" data-act="decl-toggle">Vazgeç</button><span class="f-err" id="d-err" role="alert"></span></div>
       </form>
     </div>
@@ -1121,9 +1151,23 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
   <header class="vhead">
     <p class="eyebrow">HESAP</p>
     <h1>Hesap ayarları</h1>
-    <p>Verdiğiniz açık rızalar burada durur. Dilediğiniz rızayı istediğiniz an geri alabilirsiniz; geri alma, daha önce rızaya dayanarak yapılan işlemleri geçersiz kılmaz.</p>
+    <p>Verdiğiniz beyanlar ve açık rızalar burada durur. Dilediğiniz rızayı istediğiniz an geri alabilirsiniz; geri alma, daha önce rızaya dayanarak yapılan işlemleri geçersiz kılmaz.</p>
   </header>
   <div class="riza-w" id="hesap-riza"></div>
+  <section class="riza-w panel riza-k" id="hesap-genel"><h2>Aydınlatma ve duyurular</h2><ul class="recent" id="hesap-duyuru"></ul></section>
+  <section class="riza-w panel riza-k" id="hesap-basvuru">
+    <h2>Kişisel verilerinizle ilgili başvuru</h2>
+    <p class="p-note">Bilgi, düzeltme, silme ve hesap kapatma talebinizi buradan iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz yanıtlanır. Kurumların eklediği kayıtlar için önce kuruma başvurun. Portfolyonun silinmesini Veli sayfasındaki “Kurumlar ve veliler” bölümünden isteyebilirsiniz.</p>
+    <form id="basvuru-form" novalidate>
+      <div class="grid2">
+        <div class="wide"><label for="b-kind">Konu</label><select id="b-kind"></select></div>
+        <div class="wide"><label for="b-msg">Talebiniz</label><textarea id="b-msg" rows="3" maxlength="1000"></textarea></div>
+      </div>
+      <p class="p-note demo-not" data-demo="deneme" hidden>Deneme sitesinde yazdığınız metin saklanmaz; gerçek bir başvuru için kullanılamaz.</p>
+      <div class="f-actions"><button class="btn" type="submit">Başvuruyu gönder</button><span class="f-err" id="b-err" role="alert"></span></div>
+    </form>
+    <ul class="recent" id="b-list"></ul>
+  </section>
   <div class="riza-w" id="hesap-gecmis"></div>
 </section>
 
@@ -1161,6 +1205,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
           <div><label for="i-edevlet">e-Devlet barkod numarası (varsa)</label><input id="i-edevlet" type="text" maxlength="40" autocomplete="off"></div>
           <div class="wide"><label for="i-desc">Kısa açıklama</label><textarea id="i-desc" rows="2" maxlength="280"></textarea></div>
         </div>
+        <p class="p-note">Sağlık, din, etnik köken gibi özel nitelikli bilgileri ve TC kimlik numarasını yazmayın.</p>
+        <p class="p-note demo-not" data-demo hidden>Deneme ortamı: gerçek kişi ve belge bilgisi yazmayın.</p>
         <div class="f-actions"><button class="btn pri" type="submit" id="i-submit">Belgeyi ekle ve onayla</button><button class="btn" type="button" data-act="edit-no" id="i-cancel" hidden>Vazgeç</button><span class="f-err" id="i-err" role="alert"></span></div>
         <p class="p-note" id="i-hint" style="margin-top:12px" hidden>Öğrenci ve doğrulama kodu değişmez. Doğrulama sayfası kaydın düzeltildiğini tarihiyle gösterir. Yanlış öğrenciye girilen kayıt düzeltilmez; iptal edilip yeniden girilir.</p>
         <div id="inst-result" aria-live="polite"></div>
@@ -1178,7 +1224,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
             <div class="wide"><label class="chk" for="bulk-new"><input type="checkbox" id="bulk-new"> Listede olmayan öğrencilere yeni portfolyo aç</label></div>
           </div>
           <div class="f-actions"><button class="btn pri" type="submit">Tabloyu denetle</button><button class="btn" type="button" data-act="bulk-sample" id="bulk-sample">Örnek tabloyu indir</button><button class="btn" type="button" data-act="bulk-close">Kapat</button><span class="f-err" id="bulk-err" role="alert"></span><span class="p-note" id="bulk-note" aria-live="polite"></span></div>
-          <p class="p-note" id="bulk-help">Tanınan sütunlar: Öğrenci, Sınıf, Bölüm, Belge adı, Tarih, Düzey, Sonuç, Açıklama, Veren, e-Devlet barkodu. Yalnız Öğrenci ve Belge adı zorunludur. Tarih 14.06.2026 ya da 2026-06-14 biçiminde yazılır.</p>
+          <p class="p-note" id="bulk-help">Tanınan sütunlar: Öğrenci, Sınıf, Bölüm, Belge adı, Tarih, Düzey, Sonuç, Açıklama, Veren, e-Devlet barkodu. Yalnız Öğrenci ve Belge adı zorunludur. Tarih 14.06.2026 ya da 2026-06-14 biçiminde yazılır. Sağlık, din, etnik köken gibi özel nitelikli bilgileri ve TC kimlik numarasını yazmayın.</p>
+          <p class="p-note demo-not" data-demo="deneme" hidden>Deneme sitesine gerçek öğrenci listesi yapıştırmayın. Yeni öğrencinin soyadı baş harfe kısaltılarak kaydedilir.</p>
           <div id="bulk-out" aria-live="polite"></div>
         </div>
       </form>
@@ -1192,6 +1239,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
             <div><label for="stu-grade">Sınıf</label><select id="stu-grade"></select></div>
             <button class="btn" type="submit">Öğrenci ekle</button>
           </form>
+          <p class="p-note demo-not" data-demo="deneme" hidden>Uydurma bir ad yazın: bu hesabı herkes açabilir. Soyadı baş harfe kısaltılarak kaydedilir (Ada Yılmaz, Ada Y. olur).</p>
           <form class="stu-att" id="att-form" novalidate>
             <div><label for="att-code">Başka kurumdan portfolyosu olan öğrenci (velinin verdiği bağlama kodu)</label><input id="att-code" type="text" lang="en" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX"></div>
             <button class="btn" type="submit">Portfolyoyu bağla</button>
@@ -1274,13 +1322,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
   <header class="vhead">
     <p class="eyebrow">DİJİTAL PORTFOLYOM · PLATFORM YÖNETİMİ</p>
     <h1>Kurumlar</h1>
-    <p>Sisteme katılan her kurumu siz onaylarsınız; onaylanmamış kurum kayıt giremez. Onaydan önce başvurudaki vergi numarası ya da MEB kurum kodunu denetleyin. Bu sayfada öğrenci ve kayıt içerikleri görünmez; yalnız sayılar görünür.</p>
+    <p>Sisteme katılan her kurumu siz onaylarsınız; onaylanmamış kurum kayıt giremez. Onaydan önce başvurudaki vergi numarası ya da MEB kurum kodunu denetleyin; kurum ilk kaydını girmeden önce veri işleme sözleşmesi imzalanmış olmalıdır. Bu sayfada öğrenci ve kayıt içerikleri görünmez; yalnız sayılar görünür.</p>
   </header>
   <ul class="ylist" id="yon-list"></ul>
   <section id="yon-erase-sec">
     <h2>Silme talepleri</h2>
     <p class="p-note">Veli, çocuğunun portfolyosunun silinmesini ister; portfolyonun birden çok velisi olsa da bir velinin talebi yeterlidir. Talebi yerine getirdiğinizde portfolyo, veli bağlantıları, beyanlar ve paylaşım linkleri kalıcı olarak silinir. Kurumların verdiği kayıtlar portfolyodan kalkar ve kaydı veren kurumun arşivine alınır; doğrulama sayfası bu belgelerin içeriğini artık göstermez. Bu sayfada öğrencinin adı görünmez; talebi portfolyo numarası ve isteyenin e-postasıyla eşleştirin.</p>
     <ul class="ylist" id="yon-erase" style="margin-bottom:34px"></ul>
+  </section>
+  <section id="yon-req-sec">
+    <h2>KVKK başvuruları</h2>
+    <p class="p-note">Hesap sahiplerinin kişisel verileriyle ilgili talepleri. Her başvuru 30 gün içinde yanıtlanır; kurum kayıtlarıyla ilgili olanlar kuruma iletilir.</p>
+    <ul class="ylist" id="yon-req" style="margin-bottom:34px"></ul>
   </section>
   <section>
     <h2>Denetim kaydı</h2>
@@ -1290,7 +1343,93 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
   </section>
 </section>
 
+<section class="view" id="v-aydinlatma" data-view="aydinlatma" hidden>
+  <header class="vhead">
+    <p class="eyebrow">KİŞİSEL VERİLERİN KORUNMASI</p>
+    <h1>Aydınlatma metni</h1>
+  </header>
+  <p class="notice" data-demo hidden><b>Deneme ortamı.</b> Bu metin henüz yürürlükte değildir. Köşeli parantezli yerler gerçek sisteme geçmeden doldurulur. Bu siteye gerçek bilgi girmeyin.</p>
+  <article class="ayd" id="ayd-body"></article>
+</section>
+
 </main>
+<template id="ayd-metin"><p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 10. maddesi uyarınca Dijital Portfolyom kullanıcılarını bilgilendirmek için hazırlanmıştır. Veliler, öğrenciler, kurum personeli, kurum başvuru yetkilileri ve kayıtları doğrulayan kişiler için geçerlidir.</p>
+<h2>1. Veri sorumlusu</h2>
+<p><mark>[işletme unvanı, adresi, vergi numarası ve iletişim e-postası]</mark>. Bu metinde "platform" olarak anılır.</p>
+<ul>
+<li><b>Kurum kayıtları:</b> Bir okul, kurs ya da yarışma düzenleyicisinin öğrenciye eklediği kayıtlarda veri sorumlusu o kurumdur. Platform bu kayıtları kurum adına ve kurumla imzaladığı veri işleme sözleşmesine göre veri işleyen olarak işler. Bu kayıtlar için kurumun kendi aydınlatma metni de geçerlidir.</li>
+<li><b>Hesap, veli kayıtları, paylaşım ve LinkedIn:</b> Veli hesabı, velinin beyan kayıtları, paylaşım bağlantıları, rozetler ve LinkedIn aktarımında veri sorumlusu platformdur. Veli bir kurum kaydını paylaşım bağlantısıyla ya da LinkedIn'e eklemek için kullandığında, bu paylaşım işlemi için de veri sorumlusu platformdur.</li>
+</ul>
+<h2>2. Hangi verileri işliyoruz</h2>
+<div class="scroll"><table class="btab">
+<tr><th>Kişi</th><th>Veriler</th></tr>
+<tr><td>Öğrenci</td><td>Ad soyad, sınıf, portfolyo numarası; kayıt bilgileri (başlık, veren kurum, tarih, derece, açıklama, e-Devlet barkodu); yüklenen belge görüntüleri; LinkedIn onayında yazdığı ad ve onay kaydı</td></tr>
+<tr><td>Veli</td><td>E-posta adresi, görünen ad, hesap ve oturum bilgileri, onay ve rıza kayıtları, silme talepleri</td></tr>
+<tr><td>Kurum personeli</td><td>Ad soyad, e-posta, rol, yaptığı işlemlerin kaydı</td></tr>
+<tr><td>Kurum başvuru yetkilisi</td><td>Ad soyad, e-posta, telefon, kurumun vergi numarası veya MEB kurum kodu</td></tr>
+<tr><td>Doğrulayan kişi</td><td>Rozet sayfası ve paylaşım bağlantısı erişim kaydı (IP adresi, zaman)</td></tr>
+<tr><td>Herkes</td><td>İşlem güvenliği kayıtları (hangi hesap, ne zaman, hangi işlemi yaptı), hatalı kod denemeleri</td></tr>
+</table></div>
+<p>Sağlık, din, etnik köken gibi özel nitelikli verileri amaç olarak işlemiyoruz. Kurumlardan bu tür bilgileri kayıtlara yazmamalarını istiyoruz. Belge yüklerken TC kimlik numarası gibi gereksiz bilgileri kapatmanızı rica ederiz.</p>
+<h2>3. Neden işliyoruz ve hukuki sebebi</h2>
+<div class="scroll"><table class="btab">
+<tr><th>Amaç</th><th>Hukuki sebep</th></tr>
+<tr><td>Portfolyonun oluşturulması, kayıtların saklanması ve gösterilmesi</td><td>md. 5/2-c, sözleşmenin kurulması ve ifası</td></tr>
+<tr><td>Rozet sayfası (ad maskeli), imzalı rozet ve doğrulama</td><td>md. 5/2-c, sözleşmenin ifası</td></tr>
+<tr><td>PDF rapor (velinin cihazına iner)</td><td>md. 5/2-c, sözleşmenin ifası</td></tr>
+<tr><td>Paylaşım bağlantısı</td><td>md. 5/1, velinin açık rızası</td></tr>
+<tr><td>LinkedIn'e ekleme (11-12. sınıf)</td><td>md. 5/1, velinin açık rızası ve öğrencinin onayı; yurt dışına aktarım için md. 9/6-a, risk bilgilendirmesiyle açık rıza</td></tr>
+<tr><td>Kurum kayıtları</td><td>Kurumun kendi hukuki sebebi; platform veri işleyen</td></tr>
+<tr><td>Kurum kayıt ekleyince veliye bildirim</td><td>md. 5/2-c, sözleşmenin ifası</td></tr>
+<tr><td>Hesap ve işlem güvenliği, kötüye kullanımın önlenmesi</td><td>md. 5/2-ç hukuki yükümlülük ve md. 5/2-f meşru menfaat</td></tr>
+<tr><td>Onay, rıza ve silme talebi kayıtları</td><td>md. 5/2-ç hukuki yükümlülük</td></tr>
+<tr><td>Kurum başvurularının incelenmesi</td><td>md. 5/2-c, sözleşmenin kurulması</td></tr>
+<tr><td>Uyuşmazlıklarda hakların korunması</td><td>md. 5/2-e, bir hakkın tesisi, kullanılması veya korunması</td></tr>
+<tr><td>Yetkili kamu kurumlarının talepleri</td><td>md. 5/2-a ve 5/2-ç</td></tr>
+<tr><td>Duyuru e-postaları</td><td>6563 sayılı Kanun kapsamında ayrı onay</td></tr>
+</table></div>
+<h2>4. Nasıl topluyoruz</h2>
+<p>Verileri web uygulaması üzerinden elektronik yolla topluyoruz: velinin ve kurum personelinin girdiği formlar, kurumun yüklediği Excel veya CSV tablosu (tek seferde en çok 200 kayıt), yüklenen belge görüntüleri, rıza ekranları ve sistemin otomatik tuttuğu işlem kayıtları.</p>
+<h2>5. Kimlere aktarıyoruz</h2>
+<ul>
+<li><b>Kurumlar:</b> Öğrencinin kaydı olan kurum, kendi eklediği kayıtları ve bunlara bağlı öğrenci bilgilerini görür. Diğer kurumların kayıtlarını görmez.</li>
+<li><b>Paylaşım bağlantısının alıcısı:</b> Veli açık rıza verip bir paylaşım bağlantısı oluşturursa, bağlantıyı alan herkes seçilen kayıtları ve öğrencinin adını süre dolana ya da veli iptal edene kadar görebilir.</li>
+<li><b>Rozet sayfasını açan kişi:</b> Kaydın başlığını, kurumu ve tarihi görür. Öğrencinin adı maskelidir.</li>
+<li><b>LinkedIn:</b> Yalnız veli ve öğrenci açık rıza verdiğinde ve veli "LinkedIn'e ekle" bağlantısını kullandığında, seçilen kaydın başlığı, kurumu ve tarihi LinkedIn Ireland Unlimited Company'ye (İrlanda) aktarılır. Kayıt öğrencinin LinkedIn profilinde onun adıyla görünür.</li>
+<li><b>Hizmet sağlayıcılar:</b> Sunucu barındırma <mark>[sağlayıcı, Türkiye]</mark>, yedekleme <mark>[sağlayıcı, Türkiye]</mark>, e-posta gönderimi <mark>[sağlayıcı, ülke]</mark>.</li>
+<li><b>Yetkili kamu kurumları:</b> Kanunen zorunlu olduğunda.</li>
+</ul>
+<h2>6. Yurt dışına aktarım</h2>
+<p>Gerçek kullanımda veriler Türkiye'deki sunucularda saklanır. İki durumda veri yurt dışına çıkar:</p>
+<ul>
+<li><b>E-posta gönderimi:</b> Bildirim ve duyuru e-postalarının gönderimi için e-posta adresiniz ve ileti metni <mark>[ülke]</mark>'deki <mark>[sağlayıcı]</mark>'ya aktarılır. Bu aktarım Kurul'un ilan ettiği standart sözleşme ile yapılır ve sözleşme imzadan sonra 5 iş günü içinde Kurul'a bildirilir (md. 9/4-c ve 9/5).</li>
+<li><b>LinkedIn:</b> Yalnız açık rıza verdiğinizde ve bağlantıyı kullandığınızda, md. 9/6-a uyarınca, rıza ekranında anlatılan riskler bilinerek yapılır.</li>
+</ul>
+<p>Deneme sürümü (deneme.dijitalportfolyom.com) Avrupa Birliği'nde (Almanya) çalışır ve yalnız kurgusal verilerle kullanılır; bu sürüme gerçek bilgi girmeyiniz.</p>
+<h2>7. Ne kadar saklıyoruz</h2>
+<div class="scroll"><table class="btab">
+<tr><th>Veri</th><th>Süre</th></tr>
+<tr><td>Portfolyo ve kayıtlar</td><td>Portfolyo silinene kadar; silmede kalıcı olarak silinir</td></tr>
+<tr><td>İptal edilen kurum kaydı</td><td>Portfolyo silinene kadar, iptal bilgisiyle</td></tr>
+<tr><td>Kurum arşivi (kurumun verdiği kaydın özeti ve öğrenci adı)</td><td><mark>[süre]</mark>, yalnız ilgili kurumun yöneticisi görür</td></tr>
+<tr><td>Veli hesabı</td><td>Hesap kapatılınca 30 gün içinde silinir</td></tr>
+<tr><td>İşlem güvenliği kayıtları</td><td>2 yıl</td></tr>
+<tr><td>Erişim kayıtları</td><td>1 yıl</td></tr>
+<tr><td>Onay, rıza ve silme talebi kayıtları</td><td>3 yıl</td></tr>
+<tr><td>Kurum başvuru bilgileri</td><td><mark>[süre]</mark></td></tr>
+</table></div>
+<h2>8. Silme, rızanın geri alınması ve indirilen dosyalar</h2>
+<p>Velilerden birinin silme talebi yeterlidir. Silmede portfolyo, kayıtlar, belge görüntüleri ve paylaşım bağlantıları kalıcı olarak silinir. Kurumun verdiği kayıtlar da silinir; kurum, verdiği kaydın özetini kendi arşivinde tutabilir. Silinen bir kaydın doğrulama kodu sorgulanırsa sistem içerik ve ad göstermez, soranı kuruma yönlendirir.</p>
+<p>Paylaşım rızasını geri aldığınızda açık bütün paylaşım bağlantıları kapanır. LinkedIn rızasını siz ya da öğrenci geri aldığınızda yeni aktarım yapılmaz; LinkedIn'e daha önce eklenmiş kayıtları öğrencinin LinkedIn profilinden kaldırmanız gerekir. Geri alma, daha önce rızaya dayanarak yapılan işlemleri geçersiz kılmaz.</p>
+<p>Daha önce indirdiğiniz PDF raporlar ve rozet dosyaları sizde kalır; platform bunları geri alamaz. İmzalı rozet dosyalarında öğrencinin adı yerine, adla eşleştirilemeyen karma bir kimlik bulunur. Silinen veya iptal edilen kayıt doğrulamada geçersiz görünür.</p>
+<h2>9. Tarayıcınızda tutulanlar</h2>
+<p>Uygulama tarayıcınızda üç bilgi tutar: oturum bilgisi, tema tercihi ve bildirimlere son bakış zamanı. Reklam veya izleme çerezi kullanmayız.</p>
+<h2>10. Haklarınız (KVKK md. 11)</h2>
+<p>Verinizin işlenip işlenmediğini öğrenme, bilgi isteme, amacını öğrenme, aktarıldığı kişileri bilme, düzeltilmesini, silinmesini veya yok edilmesini isteme, düzeltme ve silmenin aktarılan kişilere bildirilmesini isteme, otomatik analize itiraz etme ve zarar halinde giderim isteme haklarına sahipsiniz.</p>
+<p>Kurum kayıtlarıyla ilgili talepler için önce kuruma başvurmanız gerekir; platform bu talepleri kuruma iletir.</p>
+<h2>11. Başvuru</h2>
+<p>Talebinizi uygulama içindeki silme ve başvuru ekranından, <mark>[e-posta adresi]</mark> adresine ya da yazılı olarak <mark>[adres]</mark> adresine iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz yanıtlanır.</p>
+<p>Aydınlatma metni sürüm 1.0, <mark>[yürürlük tarihi]</mark>.</p></template>
 
 <div class="tema-sec" id="tema-sec" role="group" aria-label="Renk teması" hidden></div>
 
@@ -1298,6 +1437,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
   <div class="wrap foot-in">
     <p class="foot-brand"><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg><b>Dijital Portfolyom</b></p>
     <p id="foot-text"></p>
+    <p><a href="#aydinlatma">Aydınlatma metni</a></p>
   </div>
 </footer>
 
@@ -1610,6 +1750,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
       .replace(/[^A-Z0-9]+/g, ' ').trim();
   }
   function len(s) { return Array.from(String(s || '')).length; }
+  // Herkese açık deneme sitesinde öğrencinin soyadı saklanmaz: "Ada Yılmaz" -> "Ada Y." (db/deneme-koruma.sql app.demo_name ile aynı).
+  function demoName(s) {
+    var w = String(s || '').trim().split(/\s+/).filter(Boolean);
+    return w.length < 2 ? w.join('') : w.slice(0, -1).join(' ') + ' ' + upperTr(Array.from(w[w.length - 1])[0]) + '.';
+  }
   // İki ad arasındaki harf farkı (Levenshtein); yazım hatasını yakalamak için.
   function distance(a, b) {
     if (a === b) return 0;
@@ -1728,6 +1873,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
       if (len(x.d.edevlet) > 40) bad('e-Devlet barkodu en çok 40 karakter olabilir.');
       if (!x.error) {
         var k = nameKey(x.name), hit = byName[k] || [];
+        if (!hit.length && o.alias) hit = byName[nameKey(o.alias(x.name))] || [];   // deneme sitesi: tabloda tam ad, kayıtta kısaltılmış ad
         if (hit.length === 1) { x.sid = hit[0].id; x.name = hit[0].name; }
         else if (hit.length > 1) bad('Bu adda birden çok öğrenci var; bu kaydı panelden tek tek girin.');
         else {
@@ -1802,7 +1948,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
   }
 
   var api = { SECS: SECS, LEVELS: LEVELS, KINDS: KINDS, PLATFORM: PLATFORM, TRUST: TRUST, seed: seed, valid: valid, upgrade: upgrade, trust: trust,
-    GRADES: GRADES, BULK_MAX: BULK_MAX, nameKey: nameKey, dateParse: dateParse, tableParse: tableParse, bulkPlan: bulkPlan, bulkSample: bulkSample, newsOf: newsOf, linkedinUrl: linkedinUrl, linkedinOk: linkedinOk,
+    GRADES: GRADES, BULK_MAX: BULK_MAX, nameKey: nameKey, demoName: demoName, dateParse: dateParse, tableParse: tableParse, bulkPlan: bulkPlan, bulkSample: bulkSample, newsOf: newsOf, linkedinUrl: linkedinUrl, linkedinOk: linkedinOk,
     fmtDate: fmtDate, isoToday: isoToday, student: student, inst: inst, approved: approved, studentsOf: studentsOf, docsOf: docsOf, counts: counts,
     issuersOf: issuersOf, newCode: newCode, normCode: normCode, findByCode: findByCode, maskName: maskName, newPortfolioNo: newPortfolioNo,
     findByNo: findByNo, cleanShort: cleanShort, shortTaken: shortTaken, shortFrom: shortFrom, upperTr: upperTr, reportData: reportData };
@@ -2342,6 +2488,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     rozet_kurum_askida: 'Kurumun platform kaydı askıda olduğu için şu an rozet verilemiyor.',
     rozet_anahtari_yok: 'Rozet imzası bu ortamda henüz kurulmadı.',
     rozet_uretilemedi: 'Rozet şu an üretilemedi. Biraz sonra yeniden deneyin.',
+    beyan_gerekli: 'Portfolyoyu bağlamak için önce beyanları onaylayın.',
+    acik_basvuru_siniri: 'Yanıt bekleyen beş başvurunuz var. Yeni başvuru için onların yanıtlanmasını bekleyin.',
     paylasim_rizasi_gerekli: 'Paylaşım linki için önce açık rızanız gerekir.',
     riza_metni_degisti: 'Rıza metni güncellendi. Sayfayı yenileyip yeni metni okuyun.',
     riza_bulunamadi: 'Geri alınacak geçerli bir rıza yok.',
@@ -2456,7 +2604,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
         // Açık rıza: yürürlükteki metinler, bu hesapta verilmiş rızalar ve iki onayı da tamam olan LinkedIn kayıtları (db/riza.sql).
         sel('consent_texts', 'kind,version,intro,statement,outro', function (q) { return q.eq('is_current', true); }),
         sel('consents', 'student_id,kind,text_version,given_by,student_name,given_at,ended_at,end_reason', function (q) { return q.order('given_at', { ascending: false }); }),
-        rpc('linkedin_records')
+        rpc('linkedin_records'),
+        // Hesap beyanları, KVKK başvuruları (db/beyan.sql).
+        sel('declaration_texts', 'kind,version,required,statement', function (q) { return q.eq('is_current', true); }),
+        sel('declarations', 'student_id,kind,text_version,given_at,ended_at,end_reason', function (q) { return q.order('given_at', { ascending: false }); }),
+        sel('data_requests', 'id,kind,message,created_at,answer,answered_at', function (q) { return q.order('created_at', { ascending: false }); }),
+        admin ? rpc('admin_data_requests') : Promise.resolve([])
       ]);
     }).then(function (res) {
       var mine = (ctx.institutions || []).filter(function (i) { return i.status === 'approved'; });
@@ -2495,8 +2648,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     var now = Date.now(), texts = {}, liRows = {};
     (res[13] || []).forEach(function (x) { texts[x.kind] = { version: x.version, intro: x.intro || [], statement: x.statement, outro: x.outro || [] }; });
     (res[15] || []).forEach(function (x) { liRows[x.record_id] = { title: x.title, inst: x.institution_name, date: x.event_date, code: x.verify_code }; });
+    var decTexts = {};
+    (res[16] || []).forEach(function (x) { decTexts[x.kind] = { version: x.version, required: !!x.required, statement: x.statement }; });
+    var reqOf = function (r) { return { id: r.id, kind: r.kind, message: r.message, at: r.created_at, due: r.due_at || '', email: r.requester_email || '', answer: r.answer || '', answeredAt: r.answered_at || '' }; };
     return {
-      texts: texts, liRows: liRows,
+      texts: texts, liRows: liRows, decTexts: decTexts,
+      decls: (res[17] || []).map(function (c) { return { sid: c.student_id || '', kind: c.kind, version: c.text_version, at: c.given_at, endedAt: c.ended_at || '', reason: c.end_reason || '' }; }),
+      requests: (res[18] || []).map(reqOf), adminRequests: (res[19] || []).map(reqOf),
       consents: (res[14] || []).map(function (c) {
         return { sid: c.student_id, kind: c.kind, version: c.text_version, by: c.given_by, name: c.student_name || '', at: c.given_at, endedAt: c.ended_at || '', reason: c.end_reason || '' };
       }),
@@ -2618,6 +2776,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     revokeRecord: function (id, reason) { return rpc('revoke_record', { p_record: id, p_reason: nn(reason) }); },
     createCode: function (kind, sid, inst) { return rpc('create_code', { p_kind: kind, p_student: nn(sid), p_institution: nn(inst) }); },
     redeemCode: function (code, kind, inst) { return rpc('redeem_code', { p_code: code, p_kind: kind, p_institution: nn(inst) }); },
+    // Veli davet kodu, zorunlu beyanlarla birlikte kullanılır (Ekran 1). announce boşsa duyuru onayı verilmemiştir.
+    claimPortfolio: function (code, veli, notice, announce) { return rpc('claim_portfolio', { p_code: code, p_veli: veli, p_aydinlatma: notice, p_duyuru: nn(announce) }); },
+    giveDeclarations: function (sid, veli, notice, announce) { return rpc('give_declarations', { p_student: sid, p_veli: veli, p_aydinlatma: notice, p_duyuru: nn(announce) }); },
+    setAnnouncements: function (on, version) { return rpc('set_announcements', { p_on: !!on, p_version: nn(version) }); },
+    createRequest: function (kind, message) { return rpc('create_data_request', { p_kind: kind, p_message: message }); },
+    answerRequest: function (id, answer) { return rpc('answer_data_request', { p_request: id, p_answer: answer }); },
     createShare: function (sid, days, declared, scope) {
       return rpc('create_share_link', { p_student: sid, p_days: days, p_include_declared: declared, p_scope: nn(scope) });
     },
@@ -2637,7 +2801,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
 (function () {
   'use strict';
   var C = window.DPCore, D = window.DPData, CFG = window.DP_CONFIG || {};
-  var ROUTES = ['tanitim', 'giris', 'kurum', 'veli', 'rapor', 'dogrula', 'paylasim', 'yonetim', 'riza', 'hesap'];
+  var ROUTES = ['tanitim', 'giris', 'kurum', 'veli', 'rapor', 'dogrula', 'paylasim', 'yonetim', 'riza', 'hesap', 'aydinlatma'];
+  var DEMO = CFG.env === 'deneme';   // herkese açık deneme sitesi: kişi bilgisi istenmez ve saklanmaz (db/deneme-koruma.sql)
   var NEED = { kurum: 1, veli: 1, rapor: 1, yonetim: 1, riza: 1, hesap: 1 };
   var SUG = {
     sertifika: ['Robotik Kodlama 1. Kur Sertifikası', 'Yapay Zekâ Okuryazarlığı Sertifikası', 'Okuma Programı Başarı Belgesi', 'Yıl Sonu Başarı Belgesi', 'Takdir Belgesi'],
@@ -2656,13 +2821,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
   // PDF kaydetme: sayfa bir görüntüleyicinin içinde çalışıyorsa onun kaydetme penceresi, değilse tarayıcının indirmesi kullanılır.
   var dl = null, dlState = (window.claude && typeof window.claude.use === 'function') ? 'wait' : 'direct';
 
-  function blank() { return { me: null, insts: [], students: [], docs: [], revoked: [], links: [], staff: [], roster: {}, apps: [], stats: [], audit: [], erasures: [], adminErasures: [], archive: [], texts: {}, consents: [], liRows: {}, cur: '', panel: '', rep: { declared: true } }; }
+  function blank() { return { me: null, insts: [], students: [], docs: [], revoked: [], links: [], staff: [], roster: {}, apps: [], stats: [], audit: [], erasures: [], adminErasures: [], archive: [], texts: {}, consents: [], liRows: {}, decTexts: {}, decls: [], requests: [], adminRequests: [], cur: '', panel: '', rep: { declared: true } }; }
   function freshUi() {
     return { open: {}, fresh: null, verCode: '', ver: null, verDeep: '', pay: null, payToken: '', instLast: null, del: null, undo: null, share: false, decl: false, links: false,
       claim: false, pdfMsg: '', scope: '', repSid: '', shortEdited: false, stampInst: null, askInst: null, attMsg: '', pick: '', codes: {}, unlink: '',
       edit: null, multi: false, picked: {}, batch: null, lastKind: '', recSid: '', recAll: false, stuEdit: '', instEdit: '', gradeEdit: false,
       eraseAsk: false, eraseDecide: null, auditAll: false, archDel: '', archAll: false, csvMsg: '', bulk: null, news: null,
-      after: '', loginEmail: '', codeSent: false, applied: null, more: false, askShare: false, li: null, wd: '' };
+      after: '', loginEmail: '', codeSent: false, applied: null, more: false, askShare: false, li: null, wd: '', beyan: null, duyuruAsk: false, reqAns: '' };
   }
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -2843,13 +3008,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     'institution.approved': 'Kurum onaylandı', 'institution.suspended': 'Kurum askıya alındı', 'institution.pending': 'Kurum onaya alındı',
     'erasure.request': 'Silme talebi gönderildi', 'erasure.withdraw': 'Silme talebi geri çekildi', 'erasure.reject': 'Silme talebi reddedildi',
     'archive.add': 'Silinen portfolyodaki kayıtlar kurum arşivine alındı', 'archive.delete': 'Kurum arşivinden kayıt silindi',
+    'rozet_indirildi': 'İmzalı rozet indirildi', 'declaration.give': 'Veli beyanları verildi',
+    'request.create': 'KVKK başvurusu yapıldı', 'request.answer': 'KVKK başvurusu yanıtlandı',
     'consent.share.give': 'Paylaşım rızası verildi', 'consent.share.withdraw': 'Paylaşım rızası geri alındı',
     'consent.linkedin.give': 'LinkedIn rızası ve öğrenci onayı verildi', 'consent.linkedin.withdraw': 'LinkedIn rızası ya da öğrenci onayı geri alındı'
   };
 
   var FIELD = { section: 'bölüm', title: 'ad', issuer_name: 'veren kurum', event_date: 'tarih', level: 'düzey', result: 'sonuç', description: 'açıklama',
     signer_name: 'onaylayan', edevlet_code: 'e-Devlet numarası', file_path: 'dosya', full_name: 'ad soyad', grade: 'sınıf' };
-  var OTHER_GUARDIAN = ['share.create', 'share.revoke', 'guardian.join', 'guardian.leave', 'erasure.request', 'erasure.withdraw', 'record.insert', 'record.update', 'record.delete', 'link.remove',
+  var OTHER_GUARDIAN = ['share.create', 'share.revoke', 'guardian.join', 'guardian.leave', 'erasure.request', 'erasure.withdraw', 'record.insert', 'record.update', 'record.delete', 'link.remove', 'declaration.give',
     'consent.share.give', 'consent.share.withdraw', 'consent.linkedin.give', 'consent.linkedin.withdraw'];
   // mode: 'platform' (ad ve belge adı yok), 'kurum' (öğrenci ve personel adıyla), 'veli' (çocuğunun portfolyosu)
   function auditHtml(rows, mode, moreId) {
@@ -2913,7 +3080,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     }).join('');
     $('acct').innerHTML = me
       ? '<span><b>' + esc(me.name || me.email || 'Hesap') + '</b>' + (me.name && me.email ? ' · ' + esc(me.email) : '') + '</span>' +
-        (me.kids.length || state.consents.length ? '<a class="link" href="#hesap"' + (r === 'hesap' ? ' aria-current="page"' : '') + '>Hesap ayarları</a>' : '') +
+        '<a class="link" href="#hesap"' + (r === 'hesap' ? ' aria-current="page"' : '') + '>Hesap ayarları</a>' +
         '<button type="button" class="link" data-act="logout">Çıkış</button>'
       : '';
     $('cta-login').hidden = !!me;
@@ -2932,7 +3099,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
       $('t-cert').innerHTML = certHtml({ inst: { name: 'Örnek Kurum', upper: 'ÖRNEK KURUM' }, title: 'Robotik Kodlama 1. Kur Sertifikası', date: '2026-06-14',
         masked: 'D**** K*****', code: 'DP-ORN-26-7K4Q9', extra: 'Kurum içi · Başarıyla tamamladı', kicker: 'ÖRNEK BELGE', sealLabel: 'KURUM ONAYLI', qr: 'DP-ORN-26-7K4Q9', mini: true });
     }
-    $('t-more').hidden = !ui.more;
+    $('t-more').hidden = !ui.more || DEMO;
     $('t-submit').textContent = ui.more ? 'Başvuruyu gönder' : 'Bu adla başvuru oluştur';
     var a = ui.applied;
     $('t-done').innerHTML = a ? '<div class="done">' + seal(C.upperTr(a.name), 'ONAY BEKLİYOR', mid(a.short), 'stamp') +
@@ -2947,10 +3114,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     if (C.shortTaken(state, short)) { err.textContent = short + ' kısaltması başka bir kurumda. Farklı bir kısaltma yazın.'; return; }
     err.textContent = '';
     if (!state.me) { ui.after = 'tanitim'; flash('Başvuru için önce giriş yapın. Yazdıklarınız saklandı.'); go('giris'); return; }
-    if (!ui.more) { ui.more = true; renderTan(); $('t-cname').focus(); return; }
+    if (!ui.more && !DEMO) { ui.more = true; renderTan(); $('t-cname').focus(); return; }
     var a = { name: name, kind: $('t-kind').value, short: short, cname: clean($('t-cname').value, 80), cphone: clean($('t-cphone').value, 40), oid: clean($('t-oid').value, 40) };
-    if (a.cname.length < 3) { err.textContent = 'Yetkili adını yazın.'; $('t-cname').focus(); return; }
-    if (!a.oid) { err.textContent = 'Vergi numarası ya da MEB kurum kodunu yazın; başvuru bununla denetlenir.'; $('t-oid').focus(); return; }
+    if (!DEMO && a.cname.length < 3) { err.textContent = 'Yetkili adını yazın.'; $('t-cname').focus(); return; }
+    if (!DEMO && !a.oid) { err.textContent = 'Vergi numarası ya da MEB kurum kodunu yazın; başvuru bununla denetlenir.'; $('t-oid').focus(); return; }
     run(D.applyInstitution(a).then(function (id) {
       ui.applied = { name: a.name, short: a.short }; ui.more = false; ui.shortEdited = false; state.panel = id;
       ['t-name', 't-short', 't-cname', 't-cphone', 't-oid'].forEach(function (k) { $(k).value = ''; });
@@ -2992,9 +3159,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
 
   /* ---------- Veli görünümü ---------- */
   function heroHtml(st, docs, c, sealName) {
-    var last = docs.length ? 'son kayıt ' + C.fmtDate(docs[0].date) : '', names = C.issuersOf(docs);
+    var last = docs.length ? 'son kayıt ' + C.fmtDate(docs.reduce(function (m, d) { return d.date > m ? d.date : m; }, '')) : '', names = C.issuersOf(docs);
     var label = c.all + ' kayıttan ' + c.kurum + ' kurum onaylı, ' + c.edevlet + ' e-Devlet barkodlu, ' + c.beyan + ' beyan';
-    return '<div><span class="avatar" aria-hidden="true">' + esc(initials(st.name)) + '</span><p class="eyebrow">PORTFOLYO <span class="mono">' + esc(st.no) + '</span></p>' +
+    return '<div><span class="avatar" aria-hidden="true">' + esc(initials(st.name)) + '</span><p class="eyebrow">' + (st.no ? 'PORTFOLYO <span class="mono">' + esc(st.no) + '</span>' : 'PAYLAŞILAN PORTFOLYO') + '</p>' +
       '<h1 class="name">' + esc(st.name) + '</h1>' +
       '<p class="sub">' + esc([st.grade, names.length ? 'kayıt veren kurumlar: ' + names.join(', ') : '', last].filter(Boolean).join(' · ')) + '</p>' +
       '<dl class="tally"><div><dt>KAYIT</dt><dd>' + c.all + '</dd></div><div class="k"><dt>KURUM ONAYLI</dt><dd>' + c.kurum + '</dd></div>' +
@@ -3181,6 +3348,50 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
   }
   function rizaNo() { ui.li = null; go('veli'); flash('Onay verilmedi; hiçbir şey kaydedilmedi. Portfolyo aynen kullanılır.'); }
 
+  /* ---------- Hesap açılırken istenen beyanlar (Ekran 1) ----------
+     Veli davet kodunu yazınca, portfolyo bağlanmadan önce çıkar; kural veritabanındadır (db/beyan.sql). Metin değişirse
+     ya da beyanı olmayan bir hesap girerse Veli sayfası beyanlar onaylanana kadar açılmaz. */
+  function decOf(kind, sid) {
+    var t = state.decTexts[kind];
+    return state.decls.filter(function (d) { return d.kind === kind && d.sid === (sid || '') && !d.endedAt && t && d.version === t.version; })[0] || null;
+  }
+  function beyanOk(sid) { return !!(decOf('veli', sid) && decOf('aydinlatma')); }
+  function aydVersion() { var m = /sürüm (\d+\.\d+)/.exec($('ayd-metin').content.textContent.slice(-60)); return m ? m[1] : ''; }
+  function beyanBox(kind, id) {
+    return '<label class="chk riza-c" for="' + id + '"><input type="checkbox" id="' + id + '"><span>' + esc(state.decTexts[kind].statement) + '</span></label>';
+  }
+  function renderBeyan(b) {
+    var st = b.sid ? C.student(state, b.sid) : null, tx = state.decTexts, ay = decOf('aydinlatma');
+    var old = b.sid && state.decls.some(function (d) { return !d.endedAt && (d.sid === b.sid || d.kind === 'aydinlatma'); });
+    if (!tx.veli || !tx.aydinlatma || (!ay && tx.aydinlatma.version !== aydVersion())) {
+      $('beyan-box').innerHTML = '<p class="f-err">Beyan metni yüklenemedi. Sayfayı yenileyin.</p>'; return;
+    }
+    $('beyan-box').innerHTML = '<header class="vhead"><p class="eyebrow">HESAP · BEYANLAR</p><h1 id="beyan-h" tabindex="-1">' + (b.code ? 'Portfolyoyu bağlamadan önce' : 'Devam etmeden önce') + '</h1>' +
+      '<p>' + (b.code ? 'Davet kodu <span class="mono">' + esc(b.code.toUpperCase()) + '</span> ile portfolyoyu bağlamak için aşağıdaki beyanlar gerekir.'
+        : '<b>' + esc(st ? st.name : '') + '</b> portfolyosunu açmak için aşağıdaki beyanlar gerekir.' + (old ? ' Metin değiştiği için yeniden isteniyor.' : '')) + '</p></header>' +
+      '<form class="form riza" id="beyan-form" novalidate>' + beyanBox('veli', 'bz-veli') +
+      (ay ? '<p class="p-note">Aydınlatma metnini ' + esc(untilText(ay.at)) + ' tarihinde okuduğunuzu beyan ettiniz. <a class="link" href="#aydinlatma">Metni aç</a></p>'
+        : '<details class="ayd-d"><summary>Aydınlatma metnini oku (sürüm ' + esc(tx.aydinlatma.version) + ')</summary><div class="ayd" id="beyan-ayd" tabindex="0"></div></details>' + beyanBox('aydinlatma', 'bz-ayd')) +
+      (tx.duyuru && !decOf('duyuru') ? beyanBox('duyuru', 'bz-duy') : '') +
+      '<div class="f-actions"><button type="submit" class="btn pri">' + (b.code ? 'Onayla ve portfolyoyu bağla' : 'Onayla ve devam et') + '</button>' +
+      (b.code ? '<button type="button" class="btn" data-act="beyan-no">Vazgeç</button>' : '') + '<span class="f-err" id="bz-err" role="alert"></span></div>' +
+      '<p class="p-note mono riza-v">Metin sürümü ' + esc(tx.veli.version) + '</p></form>';
+    if ($('beyan-ayd')) $('beyan-ayd').appendChild($('ayd-metin').content.cloneNode(true));
+  }
+  function giveBeyan() {
+    var b = ui.beyan || { sid: state.cur }, tx = state.decTexts, err = $('bz-err');
+    if (!$('bz-veli').checked) { err.textContent = 'Devam etmek için velilik beyanını işaretleyin.'; $('bz-veli').focus(); return; }
+    if ($('bz-ayd') && !$('bz-ayd').checked) { err.textContent = 'Devam etmek için aydınlatma metnini okuyup kutuyu işaretleyin.'; $('bz-ayd').focus(); return; }
+    var duy = $('bz-duy') && $('bz-duy').checked ? tx.duyuru.version : '';
+    if (!b.code) { run(D.giveDeclarations(b.sid, tx.veli.version, tx.aydinlatma.version, duy).then(function () { return refresh(); }), null, err); return; }
+    run(D.claimPortfolio(b.code, tx.veli.version, tx.aydinlatma.version, duy).then(codeResult).then(function (r) {
+      $('c-code').value = ''; ui.claim = false; ui.beyan = null; state.cur = r.student_id;
+      flash('Portfolyo hesabınıza bağlandı.');
+      return refresh();
+    }).catch(function (e) { ui.beyan = null; ui.claim = true; renderVeli(); throw e; }), null, $('c-err'));
+  }
+  function renderAyd() { if (!$('ayd-body').firstChild) $('ayd-body').appendChild($('ayd-metin').content.cloneNode(true)); }
+
   /* ---------- Hesap ayarları: verilen rızalar ve geri alma ---------- */
   function rizaRow(st, kind) {
     var c = openConsent(st.id, kind), old = c && !consentOf(st.id, kind), key = st.id + ':' + kind, nLinks, note;
@@ -3198,18 +3409,46 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
       : 'LinkedIn\'e yeni kayıt eklenmez. ' + esc(LI_SIL)) + '</p>' +
       '<div class="f-actions"><button type="button" class="btn" data-act="wd-yes" data-id="' + esc(key) + '">Geri almayı onayla</button><button type="button" class="link" data-act="wd-no">Vazgeç</button></div></li>';
   }
+  function beyanRow(ad, kind, sid) {
+    var d = decOf(kind, sid);
+    return '<li><div><b>' + esc(ad) + '</b><small>' + (d ? esc(fmtWhen(d.at)) + ' · metin sürümü ' + esc(d.version) : 'Verilmedi. Veli sayfası açılırken istenir.') + '</small></div></li>';
+  }
+  var BASVURU = [['bilgi', 'Verilerim hakkında bilgi'], ['duzeltme', 'Yanlış verinin düzeltilmesi'], ['silme', 'Verimin silinmesi'], ['kapatma', 'Hesabımın kapatılması'], ['itiraz', 'İtiraz'], ['diger', 'Diğer']];
+  function basvuruAd(k) { return (BASVURU.filter(function (x) { return x[0] === k; })[0] || ['', k])[1]; }
+  function renderHesapGenel() {
+    var duy = decOf('duyuru'), tx = state.decTexts.duyuru;
+    $('hesap-duyuru').innerHTML = (state.me.kids.length ? beyanRow('Aydınlatma metni okundu', 'aydinlatma', '') : '') +
+      (!tx ? '' : '<li' + (ui.duyuruAsk ? ' class="ask"' : '') + '><div><b>Duyuru e-postaları</b><small>' + (duy ? 'Açık. ' + esc(fmtWhen(duy.at)) + ' tarihinde onay verdiniz.' : 'Kapalı.') +
+        (CFG.env === 'canli' ? '' : ' Deneme ortamından e-posta gönderilmez.') + '</small></div>' +
+        (duy ? '<button type="button" class="link del" data-act="duyuru-off">Onayı geri al</button>'
+          : ui.duyuruAsk ? '<p class="p-note" style="margin-top:8px">' + esc(tx.statement) + '</p><div class="f-actions"><button type="button" class="btn" data-act="duyuru-on">Onay veriyorum</button><button type="button" class="link" data-act="duyuru-no">Vazgeç</button></div>'
+          : '<button type="button" class="link" data-act="duyuru-ask">Aç</button>') + '</li>') +
+      '<li><div><a href="#aydinlatma">Aydınlatma metnini aç</a></div></li>';
+    if (!$('b-kind').options.length) $('b-kind').innerHTML = opts(BASVURU, 'bilgi');
+    $('b-list').innerHTML = state.requests.map(function (r) {
+      return '<li><div><b>' + esc(basvuruAd(r.kind)) + '</b><small>' + esc(r.message) + '</small>' + (r.answer ? '<small>Yanıt: ' + esc(r.answer) + '</small>' : '') + '</div>' +
+        '<span class="when">' + esc(untilText(r.at)) + '<br>' + (r.answer ? 'yanıtlandı' : 'yanıt bekliyor') + '</span></li>';
+    }).join('');
+  }
+  function sendRequest() {
+    var msg = clean($('b-msg').value, 1000), err = $('b-err');
+    if (msg.length < 5) { err.textContent = 'Talebinizi birkaç sözcükle yazın.'; $('b-msg').focus(); return; }
+    run(D.createRequest($('b-kind').value, msg).then(function () { $('b-msg').value = ''; flash('Başvurunuz alındı. En geç 30 gün içinde bu sayfada yanıtlanır.'); return refresh(); }), null, err);
+  }
   function renderHesap() {
+    renderHesapGenel();
     var kids = state.me.kids.map(function (id) { return C.student(state, id); }).filter(Boolean);
     $('hesap-riza').innerHTML = kids.length ? kids.map(function (st) {
       var off = liWithdrawn(st.id) && liState(st.id) === 'off';
-      return '<section class="panel riza-k"><h2>' + esc(st.name) + '</h2><ul class="recent">' + ['paylasim', 'linkedin_veli', 'linkedin_ogrenci'].map(function (k) { return rizaRow(st, k); }).join('') + '</ul>' +
+      return '<section class="panel riza-k"><h2>' + esc(st.name) + '</h2><ul class="recent">' + beyanRow('Velilik beyanı', 'veli', st.id) + ['paylasim', 'linkedin_veli', 'linkedin_ogrenci'].map(function (k) { return rizaRow(st, k); }).join('') + '</ul>' +
         (off ? '<p class="p-note riza-off">' + liOffText(st.id) + '</p>' +
           (C.linkedinOk(st.grade) ? '<div class="f-actions"><button type="button" class="btn" data-act="li-ask" data-id="" data-sid="' + esc(st.id) + '">LinkedIn için yeniden rıza ver</button></div>' : '') : '') + '</section>';
     }).join('') : '<p class="empty">Bu hesaba bağlı portfolyo yok.</p>';
-    var past = state.consents.filter(function (c) { return c.endedAt; });
-    $('hesap-gecmis').innerHTML = past.length ? '<h2>Biten rızalar</h2><ul class="recent">' + past.map(function (c) {
+    var BEYAN = { veli: 'Velilik beyanı', aydinlatma: 'Aydınlatma metni okundu', duyuru: 'Duyuru e-postası onayı' };
+    var past = state.consents.concat(state.decls).filter(function (c) { return c.endedAt; }).sort(function (a, b) { return a.endedAt < b.endedAt ? 1 : -1; });
+    $('hesap-gecmis').innerHTML = past.length ? '<h2>Biten rıza ve beyanlar</h2><ul class="recent">' + past.map(function (c) {
       var s = C.student(state, c.sid);
-      return '<li><div><b>' + esc(RIZA[c.kind]) + '</b><small>' + esc([s ? s.name : 'Bağlı olmayan portfolyo', fmtWhen(c.at) + ' tarihinde verildi', 'metin sürümü ' + c.version].join(' · ')) + '</small></div>' +
+      return '<li><div><b>' + esc(RIZA[c.kind] || BEYAN[c.kind]) + '</b><small>' + esc([!c.sid ? 'Hesap' : s ? s.name : 'Bağlı olmayan portfolyo', fmtWhen(c.at) + ' tarihinde verildi', 'metin sürümü ' + c.version].join(' · ')) + '</small></div>' +
         '<span class="when">' + esc(fmtWhen(c.endedAt)) + '<br>' + esc(RIZA_SON[c.reason] || 'bitti') + '</span></li>';
     }).join('') + '</ul>' : '';
   }
@@ -3268,15 +3507,20 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
 
   function renderVeli() {
     var me = state.me, kids = me.kids.map(function (id) { return C.student(state, id); }).filter(Boolean);
+    if (state.cur && kids.length && !C.student(state, state.cur)) state.cur = kids[0].id;
+    var gate = ui.beyan || (kids.length && !ui.claim && !beyanOk(state.cur || kids[0].id) ? { sid: state.cur || kids[0].id } : null);
+    $('beyan-box').hidden = !gate;
+    if (gate) { $('claim-panel').hidden = true; $('veli-body').hidden = true; $('erase-done').hidden = true; renderBeyan(gate); return; }
+    $('beyan-box').innerHTML = '';
     $('claim-panel').hidden = !!kids.length && !ui.claim;
     $('claim-title').textContent = kids.length ? 'Başka bir çocuğun portfolyosunu bağlayın' : 'Çocuğunuzun portfolyosunu bağlayın';
-    $('veli-body').hidden = !kids.length;
+    $('veli-body').hidden = !kids.length || !beyanOk(state.cur || kids[0].id);
     var gone = state.erasures.filter(function (e) { return e.status === 'done' && e.by === me.id; });
     $('erase-done').hidden = !gone.length;
     $('erase-done').innerHTML = gone.map(function (e) {
       return '<b>' + esc(e.no) + '</b> numaralı portfolyo, talebiniz üzerine ' + esc(untilText(e.decidedAt)) + ' tarihinde kalıcı olarak silindi.';
     }).join('<br>');
-    if (!kids.length) return;
+    if ($('veli-body').hidden) return;
     var st = C.student(state, state.cur) || kids[0];
     state.cur = st.id;
     var docs = C.docsOf(state, st.id), c = C.counts(docs);
@@ -3518,6 +3762,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
         (e.note ? '<small>Velinin notu: ' + esc(e.note) + '</small>' : '') + (e.reason ? '<small>Ret nedeni: ' + esc(e.reason) + '</small>' : '') + '</div>' +
         '<div>' + mk + '</div><div class="f-actions">' + acts + '</div></li>';
     }).join('') : '<li class="empty">Bekleyen silme talebi yok.</li>';
+    var rq = state.adminRequests;
+    $('yon-req').innerHTML = rq.length ? rq.slice(0, 50).map(function (r) {
+      var ask = ui.reqAns === r.id, late = !r.answer && Date.parse(r.due) < Date.now();
+      return '<li class="erow' + (ask ? ' ask' : '') + '"><div><b>' + esc(basvuruAd(r.kind)) + '</b><small>' + esc(r.email) + ' · ' + esc(untilText(r.at)) + (r.answer ? ' · yanıt: ' + esc(untilText(r.answeredAt)) : ' · son yanıt günü: ' + esc(untilText(r.due))) + '</small>' +
+        '<small>' + esc(r.message) + '</small>' + (r.answer ? '<small>Yanıt: ' + esc(r.answer) + '</small>' : '') + '</div>' +
+        '<div>' + (r.answer ? '<span class="t-by">Yanıtlandı</span>' : late ? '<span class="t-x">SÜRESİ GEÇTİ</span>' : '<span class="t-b">AÇIK BAŞVURU</span>') + '</div><div class="f-actions">' +
+        (r.answer ? '' : ask ? '<input id="req-ans" type="text" maxlength="1000" aria-label="Yanıt" placeholder="Yanıtınız" style="flex:1 1 260px"><button type="button" class="btn" data-act="req-yes" data-id="' + esc(r.id) + '">Yanıtı gönder</button><button type="button" class="link" data-act="req-no">Vazgeç</button>'
+          : '<button type="button" class="btn" data-act="req-ask" data-id="' + esc(r.id) + '">Yanıtla</button>') + '</div></li>';
+    }).join('') : '<li class="empty">Bekleyen başvuru yok.</li>';
     $('yon-audit').innerHTML = auditHtml(state.audit, 'platform', 'yon-audit-more');
   }
 
@@ -3579,7 +3832,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
   /* Rapor alınabilecek öğrenciler: velinin çocukları ve açık kurum panelinin kayıt verdiği öğrenciler. */
   function repStudents() {
     var list = [], seen = {};
-    state.me.kids.forEach(function (id) { var s = C.student(state, id); if (s && !seen[id]) { seen[id] = 1; list.push({ s: s, kid: true }); } });
+    state.me.kids.forEach(function (id) { var s = C.student(state, id); if (s && !seen[id] && beyanOk(id)) { seen[id] = 1; list.push({ s: s, kid: true }); } });
     (state.roster[state.panel] || []).forEach(function (r) {
       var s = C.student(state, r.sid);
       if (s && !seen[s.id] && r.n) { seen[s.id] = 1; list.push({ s: s, kid: false }); }
@@ -3610,6 +3863,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
   function renderRep() {
     var rd = repData();
     $('rep-none').hidden = !!rd; $('rep-body').hidden = !rd;
+    $('rep-none').textContent = state.me.kids.some(function (id) { return !beyanOk(id); }) ? 'Rapor için önce Veli sayfasındaki beyanları onaylayın.'
+      : 'Rapor için önce bir portfolyo bağlayın ya da kurum panelinden bir öğrenci seçin.';
     if (!rd) return;
     var seen = {}, scopes;
     if (rd.cur.kid) {
@@ -3758,7 +4013,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     var existing = state.docs.filter(function (d) { return d.verified && d.inst === inst.id; })
       .map(function (d) { return { sid: d.sid, title: d.title, date: d.date, code: d.code }; });
     var plan = C.bulkPlan(C.tableParse(text), { students: students, existing: existing, issuer: inst.name, sec: $('bulk-sec').value,
-      date: $('bulk-date').value, createMissing: $('bulk-new').checked, today: C.isoToday() });
+      alias: DEMO ? C.demoName : null, date: $('bulk-date').value, createMissing: $('bulk-new').checked, today: C.isoToday() });
     ui.bulk = { open: true, plan: plan.error ? null : plan };
     if (plan.error) err.textContent = plan.error;
     renderBulk();
@@ -4066,7 +4321,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
       el.innerHTML = noBox('none', 'i-lock', '<h2>Bu paylaşım linki açık değil</h2><p>Link kapatılmış ya da süresi dolmuş olabilir. Portfolyoyu paylaşan veliden yeni bir link isteyin.</p>');
       return;
     }
-    var d = p.data, st = { name: d.student.name, grade: d.student.grade || '', no: d.student.portfolio_no };
+    var d = p.data, st = { name: d.student.name, grade: d.student.grade || '', no: '' };
     var docs = (d.records || []).map(function (r, k) {
       return { id: 'p' + k, sec: r.section, title: r.title, issuer: r.issuer, date: r.date, level: r.level || '', result: r.result || '', desc: r.description || '',
         edevlet: r.edevlet || '', verified: r.trust === 'kurum', by: r.institution ? r.institution.name : '', signer: r.signer || '', code: r.code || '', at: 0,
@@ -4080,7 +4335,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
   }
 
   /* ---------- Gezinme ---------- */
-  var RENDER = { tanitim: renderTan, giris: renderLogin, kurum: renderKurum, veli: renderVeli, rapor: renderRep, dogrula: renderVer, paylasim: renderPay, yonetim: renderYon, riza: renderRiza, hesap: renderHesap };
+  var RENDER = { tanitim: renderTan, giris: renderLogin, kurum: renderKurum, veli: renderVeli, rapor: renderRep, dogrula: renderVer, paylasim: renderPay, yonetim: renderYon, riza: renderRiza, hesap: renderHesap, aydinlatma: renderAyd };
   function route() {
     var h = (window.location.hash || '').replace(/^#\/?/, '');
     var m = /^d\/([A-Za-z0-9-]{4,40})$/.exec(h);
@@ -4192,7 +4447,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     if (name.length < 3) { $('stu-name').focus(); return; }
     run(D.addStudent(state.panel, name, $('stu-grade').value).then(function (id) {
       $('stu-name').value = ''; ui.pick = id;
-      ui.attMsg = esc(name) + ' için yeni portfolyo açıldı. Velisinin bağlanması için listeden “Veli daveti” üretin.';
+      ui.attMsg = esc(DEMO ? C.demoName(name) : name) + ' için yeni portfolyo açıldı. Velisinin bağlanması için listeden “Veli daveti” üretin.';
       return refresh();
     }));
   }
@@ -4254,6 +4509,22 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
       case 'riza-share-no': ui.askShare = false; renderVeli(); $('share-make').focus(); break;
       case 'li-ask': ui.li = { sid: sid, rid: id, step: 1, version: '' }; go('riza'); if ($('riza-h')) $('riza-h').focus(); break;
       case 'riza-no': rizaNo(); break;
+      case 'beyan-no': ui.beyan = null; renderVeli(); if ($('c-code')) $('c-code').focus(); break;
+      case 'duyuru-ask': ui.duyuruAsk = true; renderHesapGenel(); break;
+      case 'duyuru-no': ui.duyuruAsk = false; renderHesapGenel(); break;
+      case 'duyuru-on':
+        ui.duyuruAsk = false;
+        run(D.setAnnouncements(true, state.decTexts.duyuru.version).then(function () { flash('Duyuru e-postası onayınız kaydedildi.'); return refresh(); }));
+        break;
+      case 'duyuru-off': run(D.setAnnouncements(false).then(function () { flash('Duyuru e-postası onayınız geri alındı.'); return refresh(); })); break;
+      case 'req-ask': ui.reqAns = id; renderYon(); if ($('req-ans')) $('req-ans').focus(); break;
+      case 'req-no': ui.reqAns = ''; renderYon(); break;
+      case 'req-yes':
+        reason = clean($('req-ans').value, 1000);
+        if (reason.length < 2) { $('req-ans').focus(); break; }
+        ui.reqAns = '';
+        run(D.answerRequest(id, reason).then(function () { flash('Başvuru yanıtlandı.'); return refresh(); }));
+        break;
       case 'wd-ask': ui.wd = id; renderHesap(); break;
       case 'wd-no': ui.wd = ''; renderHesap(); break;
       case 'wd-yes':
@@ -4408,6 +4679,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     else if (f === 'bulk-form') bulkCheck();
     else if (f === 'att-form') attach();
     else if (f === 'riza-share') giveShare();
+    else if (f === 'beyan-form') giveBeyan();
+    else if (f === 'basvuru-form') sendRequest();
     else if (f === 'riza-veli') rizaVeli();
     else if (f === 'riza-ogrenci') rizaOgrenci();
     else if (f === 'ver-form') openBadge($('ver-code').value);
@@ -4416,11 +4689,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     else if (f === 'claim-form') {
       code = clean($('c-code').value, 20);
       if (code.length < 8) { $('c-err').textContent = 'Kurumun verdiği davet kodunu yazın.'; return; }
-      run(D.redeemCode(code, 'guardian').then(codeResult).then(function (r) {
-        $('c-code').value = ''; ui.claim = false; state.cur = r.student_id;
-        flash('Portfolyo hesabınıza bağlandı.');
-        return refresh();
-      }), null, $('c-err'));
+      $('c-err').textContent = '';
+      ui.beyan = { code: code }; renderVeli(); window.scrollTo(0, 0);
+      if ($('beyan-h')) $('beyan-h').focus();
     } else if (f === 'staff-code-form') {
       code = clean($('s-code').value, 20);
       if (code.length < 8) { $('s-err').textContent = 'Kurum yöneticinizin verdiği kodu yazın.'; return; }
@@ -4481,6 +4752,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     $('d-date').value = C.isoToday(); $('i-date').value = C.isoToday();
     temaBasla();
     $('env-chip').hidden = CFG.env === 'canli';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-demo]'), function (el) {
+      el.hidden = CFG.env === 'canli' || (el.getAttribute('data-demo') === 'deneme' && !DEMO);
+    });
     if (CFG.envLabel) $('env-chip').textContent = CFG.envLabel;
     $('foot-text').textContent = CFG.footText || (CFG.env === 'canli'
       ? 'Dijital Portfolyom · Kurum onaylı kayıtlar doğrulama kodu ile sorgulanır.'
