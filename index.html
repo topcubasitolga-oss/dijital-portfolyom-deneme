@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qNExZXBOPpFuNjE2B1vnJa1sdr/dIPfptjxB3w+y+ok=' 'sha256-xpVxTuOWZAWFU+C58iDBwZcw/mY4NAfUBrlRToIhH48=' 'sha256-adSh5UDl9ROA1BVrBY+ELVvPxdcCYVmAu09ngsQZ40s=' 'sha256-daEdpEyAJIa8b2VkCqSKcw8PaExcB6Qro80XNes/sHA=' 'sha256-92F83wLA7Vl/uq65FT/EX7P+RsYy4zLQaabuTVgortY=' 'sha256-TIzxVaztqtGQJgUdooLTZQq5I4PC0+AsxafeqxujaGE='; style-src 'unsafe-inline'; font-src 'self'; img-src data: blob:; connect-src https://erfejfzlpbnqsjhuynci.supabase.co; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qNExZXBOPpFuNjE2B1vnJa1sdr/dIPfptjxB3w+y+ok=' 'sha256-xpVxTuOWZAWFU+C58iDBwZcw/mY4NAfUBrlRToIhH48=' 'sha256-adSh5UDl9ROA1BVrBY+ELVvPxdcCYVmAu09ngsQZ40s=' 'sha256-daEdpEyAJIa8b2VkCqSKcw8PaExcB6Qro80XNes/sHA=' 'sha256-Wb72AwgKpbywW2zrGrVOg0kYIDHxmpJHqArC0g7RE3c=' 'sha256-0vDT6xPdYTBKQHcyCXVRr7hqkfqqum5cbpcbyMPfc3s='; style-src 'unsafe-inline'; font-src 'self'; img-src data: blob:; connect-src https://erfejfzlpbnqsjhuynci.supabase.co; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dijital Portfolyom</title>
 
@@ -830,6 +830,23 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
 .news-l li{margin:2px 0}
 .r-title .bst{margin-left:8px;vertical-align:2px}
 
+/* ---------- Açık rıza ekranları ve hesap ayarları ---------- */
+.riza-w{max-width:760px}
+.riza-t p{margin:0 0 12px;max-width:68ch}
+.riza-c{align-items:flex-start;gap:12px;margin:18px 0;padding:14px 16px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--wash);font:600 15px/1.5 var(--body);color:var(--ink);cursor:pointer}
+.riza-c input{flex:none;width:20px;height:20px;margin:2px 0 0}
+.riza-ad{max-width:420px;margin-top:16px}
+.riza-ad label{display:block;margin-bottom:6px}
+.riza-v{margin-top:16px;font-size:12.5px}
+.riza-n{margin-top:16px}
+#share-riza .riza{margin-top:18px;padding-top:4px;border-top:1px solid var(--line)}
+#share-riza .riza-have{margin-top:14px}
+.riza-k+.riza-k{margin-top:18px}
+.riza-k .riza-off{margin-top:14px}
+#hesap-gecmis{margin-top:30px}
+#hesap-gecmis h2{font-size:21px;margin-bottom:6px}
+#riza-h:focus,#riza-share-h:focus{outline:none}
+
 </style>
 </head>
 <body>
@@ -1060,7 +1077,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
         <div><label for="share-scope">Kapsam</label><select id="share-scope"></select></div>
         <label class="chk" for="share-only"><input type="checkbox" id="share-only"> Yalnız kurum onaylı kayıtları göster</label>
       </div>
-      <div class="f-actions"><button type="button" class="btn pri" data-act="share-make">Link oluştur</button><span class="f-err" id="share-err" role="alert"></span></div>
+      <div class="f-actions"><button type="button" class="btn pri" id="share-make" data-act="share-make">Link oluştur</button><span class="f-err" id="share-err" role="alert"></span></div>
+      <div id="share-riza"></div>
       <div id="share-state"></div>
     </div>
     <div class="panel" id="decl-panel" hidden>
@@ -1093,6 +1111,20 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     <nav class="index" id="veli-index" aria-label="Bölümler"></nav>
     <div id="veli-ledger"></div>
   </div>
+</section>
+
+<section class="view" id="v-riza" data-view="riza" hidden>
+  <div class="riza-w" id="riza-body"></div>
+</section>
+
+<section class="view" id="v-hesap" data-view="hesap" hidden>
+  <header class="vhead">
+    <p class="eyebrow">HESAP</p>
+    <h1>Hesap ayarları</h1>
+    <p>Verdiğiniz açık rızalar burada durur. Dilediğiniz rızayı istediğiniz an geri alabilirsiniz; geri alma, daha önce rızaya dayanarak yapılan işlemleri geçersiz kılmaz.</p>
+  </header>
+  <div class="riza-w" id="hesap-riza"></div>
+  <div class="riza-w" id="hesap-gecmis"></div>
 </section>
 
 <section class="view" id="v-kurum" data-view="kurum" hidden>
@@ -2309,7 +2341,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     rozet_iptal: 'İptal edilen kayıt için rozet verilmez.',
     rozet_kurum_askida: 'Kurumun platform kaydı askıda olduğu için şu an rozet verilemiyor.',
     rozet_anahtari_yok: 'Rozet imzası bu ortamda henüz kurulmadı.',
-    rozet_uretilemedi: 'Rozet şu an üretilemedi. Biraz sonra yeniden deneyin.'
+    rozet_uretilemedi: 'Rozet şu an üretilemedi. Biraz sonra yeniden deneyin.',
+    paylasim_rizasi_gerekli: 'Paylaşım linki için önce açık rızanız gerekir.',
+    riza_metni_degisti: 'Rıza metni güncellendi. Sayfayı yenileyip yeni metni okuyun.',
+    riza_bulunamadi: 'Geri alınacak geçerli bir rıza yok.',
+    linkedin_sinif: 'LinkedIn\'e ekleme yalnız 11. ve 12. sınıf öğrencileri içindir.',
+    ogrenci_adi_uyusmuyor: 'Yazılan ad portfolyodaki adla aynı değil. Öğrenci adını ve soyadını portfolyoda göründüğü gibi yazmalı.'
   };
 
   // retry: hata geçicidir (ağ kesintisi ya da sunucunun henüz yanıt verememesi); çağıran isterse yeniden dener.
@@ -2415,7 +2452,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
         (ctx.institutions || []).some(function (i) { return i.role === 'admin' && i.status === 'approved'; })
           ? sel('institution_archive', 'id,institution_id,verify_code,student_name,section,title,issuer_name,event_date,level,result,description,signer_name,status,revoked_at,revoke_reason,issued_at,corrected_at,archived_at',
               function (q) { return q.order('archived_at', { ascending: false }).limit(500); })
-          : Promise.resolve([])
+          : Promise.resolve([]),
+        // Açık rıza: yürürlükteki metinler, bu hesapta verilmiş rızalar ve iki onayı da tamam olan LinkedIn kayıtları (db/riza.sql).
+        sel('consent_texts', 'kind,version,intro,statement,outro', function (q) { return q.eq('is_current', true); }),
+        sel('consents', 'student_id,kind,text_version,given_by,student_name,given_at,ended_at,end_reason', function (q) { return q.order('given_at', { ascending: false }); }),
+        rpc('linkedin_records')
       ]);
     }).then(function (res) {
       var mine = (ctx.institutions || []).filter(function (i) { return i.status === 'approved'; });
@@ -2451,8 +2492,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     res[3].forEach(function (r) { (r.status === 'revoked' ? revoked : docs).push(docOf(r, instName, ctx.user_id)); });
     var names = {};
     res[6].forEach(function (p) { names[p.user_id] = p.display_name; });
-    var now = Date.now();
+    var now = Date.now(), texts = {}, liRows = {};
+    (res[13] || []).forEach(function (x) { texts[x.kind] = { version: x.version, intro: x.intro || [], statement: x.statement, outro: x.outro || [] }; });
+    (res[15] || []).forEach(function (x) { liRows[x.record_id] = { title: x.title, inst: x.institution_name, date: x.event_date, code: x.verify_code }; });
     return {
+      texts: texts, liRows: liRows,
+      consents: (res[14] || []).map(function (c) {
+        return { sid: c.student_id, kind: c.kind, version: c.text_version, by: c.given_by, name: c.student_name || '', at: c.given_at, endedAt: c.ended_at || '', reason: c.end_reason || '' };
+      }),
       me: { id: ctx.user_id, email: ctx.email || '', name: ctx.display_name || '', admin: !!ctx.platform_admin,
         insts: (ctx.institutions || []).map(function (i) { return { id: i.id, name: i.name, upper: i.seal || C.upperTr(i.name), short: i.short, role: i.role,
           status: i.status === 'approved' ? 'ok' : (i.status === 'pending' ? 'wait' : 'susp') }; }),
@@ -2575,6 +2622,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
       return rpc('create_share_link', { p_student: sid, p_days: days, p_include_declared: declared, p_scope: nn(scope) });
     },
     revokeShare: function (id) { return rpc('revoke_share_link', { p_link: id }); },
+    giveShareConsent: function (sid, version) { return rpc('give_share_consent', { p_student: sid, p_version: version }); },
+    giveLinkedinConsent: function (sid, version, studentVersion, studentName) {
+      return rpc('give_linkedin_consent', { p_student: sid, p_version: version, p_student_version: studentVersion, p_student_name: studentName });
+    },
+    withdrawConsent: function (sid, kind) { return rpc('withdraw_consent', { p_student: sid, p_kind: kind }); },
     ob3Badge: ob3Badge
   };
 })(window);
@@ -2585,8 +2637,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
 (function () {
   'use strict';
   var C = window.DPCore, D = window.DPData, CFG = window.DP_CONFIG || {};
-  var ROUTES = ['tanitim', 'giris', 'kurum', 'veli', 'rapor', 'dogrula', 'paylasim', 'yonetim'];
-  var NEED = { kurum: 1, veli: 1, rapor: 1, yonetim: 1 };
+  var ROUTES = ['tanitim', 'giris', 'kurum', 'veli', 'rapor', 'dogrula', 'paylasim', 'yonetim', 'riza', 'hesap'];
+  var NEED = { kurum: 1, veli: 1, rapor: 1, yonetim: 1, riza: 1, hesap: 1 };
   var SUG = {
     sertifika: ['Robotik Kodlama 1. Kur Sertifikası', 'Yapay Zekâ Okuryazarlığı Sertifikası', 'Okuma Programı Başarı Belgesi', 'Yıl Sonu Başarı Belgesi', 'Takdir Belgesi'],
     egitim: ['Blok Tabanlı Kodlama', 'Python ile Kodlama', 'Üç Boyutlu Tasarım ve Baskı', 'Drone Soccer Antrenman Programı', 'Eğlenceli Bilim Atölyesi'],
@@ -2604,13 +2656,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
   // PDF kaydetme: sayfa bir görüntüleyicinin içinde çalışıyorsa onun kaydetme penceresi, değilse tarayıcının indirmesi kullanılır.
   var dl = null, dlState = (window.claude && typeof window.claude.use === 'function') ? 'wait' : 'direct';
 
-  function blank() { return { me: null, insts: [], students: [], docs: [], revoked: [], links: [], staff: [], roster: {}, apps: [], stats: [], audit: [], erasures: [], adminErasures: [], archive: [], cur: '', panel: '', rep: { declared: true } }; }
+  function blank() { return { me: null, insts: [], students: [], docs: [], revoked: [], links: [], staff: [], roster: {}, apps: [], stats: [], audit: [], erasures: [], adminErasures: [], archive: [], texts: {}, consents: [], liRows: {}, cur: '', panel: '', rep: { declared: true } }; }
   function freshUi() {
     return { open: {}, fresh: null, verCode: '', ver: null, verDeep: '', pay: null, payToken: '', instLast: null, del: null, undo: null, share: false, decl: false, links: false,
       claim: false, pdfMsg: '', scope: '', repSid: '', shortEdited: false, stampInst: null, askInst: null, attMsg: '', pick: '', codes: {}, unlink: '',
       edit: null, multi: false, picked: {}, batch: null, lastKind: '', recSid: '', recAll: false, stuEdit: '', instEdit: '', gradeEdit: false,
       eraseAsk: false, eraseDecide: null, auditAll: false, archDel: '', archAll: false, csvMsg: '', bulk: null, news: null,
-      after: '', loginEmail: '', codeSent: false, applied: null, more: false };
+      after: '', loginEmail: '', codeSent: false, applied: null, more: false, askShare: false, li: null, wd: '' };
   }
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -2790,12 +2842,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     'institution.apply': 'Kurum başvurusu yapıldı', 'institution.update': 'Kurum bilgisi düzeltildi',
     'institution.approved': 'Kurum onaylandı', 'institution.suspended': 'Kurum askıya alındı', 'institution.pending': 'Kurum onaya alındı',
     'erasure.request': 'Silme talebi gönderildi', 'erasure.withdraw': 'Silme talebi geri çekildi', 'erasure.reject': 'Silme talebi reddedildi',
-    'archive.add': 'Silinen portfolyodaki kayıtlar kurum arşivine alındı', 'archive.delete': 'Kurum arşivinden kayıt silindi'
+    'archive.add': 'Silinen portfolyodaki kayıtlar kurum arşivine alındı', 'archive.delete': 'Kurum arşivinden kayıt silindi',
+    'consent.share.give': 'Paylaşım rızası verildi', 'consent.share.withdraw': 'Paylaşım rızası geri alındı',
+    'consent.linkedin.give': 'LinkedIn rızası ve öğrenci onayı verildi', 'consent.linkedin.withdraw': 'LinkedIn rızası ya da öğrenci onayı geri alındı'
   };
 
   var FIELD = { section: 'bölüm', title: 'ad', issuer_name: 'veren kurum', event_date: 'tarih', level: 'düzey', result: 'sonuç', description: 'açıklama',
     signer_name: 'onaylayan', edevlet_code: 'e-Devlet numarası', file_path: 'dosya', full_name: 'ad soyad', grade: 'sınıf' };
-  var OTHER_GUARDIAN = ['share.create', 'share.revoke', 'guardian.join', 'guardian.leave', 'erasure.request', 'erasure.withdraw', 'record.insert', 'record.update', 'record.delete', 'link.remove'];
+  var OTHER_GUARDIAN = ['share.create', 'share.revoke', 'guardian.join', 'guardian.leave', 'erasure.request', 'erasure.withdraw', 'record.insert', 'record.update', 'record.delete', 'link.remove',
+    'consent.share.give', 'consent.share.withdraw', 'consent.linkedin.give', 'consent.linkedin.withdraw'];
   // mode: 'platform' (ad ve belge adı yok), 'kurum' (öğrenci ve personel adıyla), 'veli' (çocuğunun portfolyosu)
   function auditHtml(rows, mode, moreId) {
     var me = state.me, total = rows.length, list = ui.auditAll ? rows : rows.slice(0, 8);
@@ -2858,6 +2913,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     }).join('');
     $('acct').innerHTML = me
       ? '<span><b>' + esc(me.name || me.email || 'Hesap') + '</b>' + (me.name && me.email ? ' · ' + esc(me.email) : '') + '</span>' +
+        (me.kids.length || state.consents.length ? '<a class="link" href="#hesap"' + (r === 'hesap' ? ' aria-current="page"' : '') + '>Hesap ayarları</a>' : '') +
         '<button type="button" class="link" data-act="logout">Çıkış</button>'
       : '';
     $('cta-login').hidden = !!me;
@@ -2959,9 +3015,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
       // LinkedIn 16 yaşından küçüklere kapalıdır: bağlantı yalnız 11. ve 12. sınıf öğrencisinin kayıtlarında çıkar.
       var stu = ro ? null : C.student(state, d.sid);
       if (stu && C.linkedinOk(stu.grade)) {
-        var li = CFG.localLinks ? '' : C.linkedinUrl({ name: (CFG.env === 'canli' ? '' : 'DENEME · ') + d.title, org: d.by, date: d.date, url: link('d', d.code), code: d.code });
+        // Bağlantı yalnızca veritabanının verdiği satırdan kurulur: veli rızası ya da öğrenci onayı eksikse satır gelmez.
+        var lr = state.liRows[d.id], ls = lr ? 'ok' : liState(d.sid);
+        var li = !lr || CFG.localLinks ? '' : C.linkedinUrl({ name: (CFG.env === 'canli' ? '' : 'DENEME · ') + lr.title, org: lr.inst, date: lr.date, url: link('d', lr.code), code: lr.code });
+        if (ls === 'ask') acts += '<button type="button" class="link" data-act="li-ask" data-id="' + esc(d.id) + '" data-sid="' + esc(d.sid) + '">LinkedIn profiline ekle</button>';
         if (li) acts += '<a class="link" href="' + esc(li) + '" target="_blank" rel="noopener noreferrer" data-li="' + esc(d.id) + '">LinkedIn profiline ekle</a>';
-        liNote = '<p class="p-note li-not">' + (li
+        liNote = '<p class="p-note li-not">' + (ls === 'off' ? liOffText(d.sid) + ' <a class="link" href="#hesap">Hesap ayarları</a>'
+          : ls !== 'ok' ? 'LinkedIn 16 yaş ve üzeri içindir. İlk eklemede sizin açık rızanız ve öğrencinin kendi onayı istenir.'
+          : li
           ? 'LinkedIn 16 yaş ve üzeri içindir; belgeyi öğrencinin kendi profiline ekleyin. LinkedIn belgeyi kendisi doğrulamaz, profildeki kayıt bu belgenin rozet sayfasına bağlanır.' +
             (CFG.env === 'canli' ? '' : ' Deneme ortamındaki belgeler kurgusaldır: açılan formu kaydetmeyin.')
           : 'LinkedIn profiline ekleme bu önizlemede kapalıdır; internet adresi olan sitede açılır.') + '</p>';
@@ -3027,6 +3088,130 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
         '<button type="button" class="link del" data-act="share-close" data-id="' + esc(l.id) + '">Kapat</button></div></li>';
     }).join('') + '</ul><p class="p-note" id="share-msg" aria-live="polite" style="margin-top:8px">' +
       (CFG.localLinks ? 'Bu denemede link yalnızca bu sayfada açılır. Gerçek sistemde, hesabı olmayan kişilere de gönderilebilen bir adres olur.' : '') + '</p>';
+  }
+  /* ---------- Açık rıza (KVKK) ----------
+     Metinler ve sürümleri veritabanından gelir (db/riza.sql); burada metin yazılmaz. Rıza, işin yapıldığı anda
+     istenir. Kural veritabanındadır: rıza yoksa link açılmaz, LinkedIn satırı gelmez. */
+  var RIZA = { paylasim: 'Paylaşım linki', linkedin_veli: 'LinkedIn: veli rızası', linkedin_ogrenci: 'LinkedIn: öğrencinin onayı' };
+  var RIZA_SON = { geri_alindi: 'geri alındı', yenilendi: 'yenisi verildi', veli_ayrildi: 'veli portfolyodan ayrıldı', portfolyo_silindi: 'portfolyo silindi' };
+  function openConsent(sid, kind) { return state.consents.filter(function (c) { return c.sid === sid && c.kind === kind && !c.endedAt; })[0] || null; }
+  function consentOf(sid, kind) {
+    var c = openConsent(sid, kind), t = state.texts[kind];
+    return c && t && c.version === t.version ? c : null;
+  }
+  // ok: iki onay da var · off: biri geri alınmış · ask: henüz verilmemiş ya da metin değişmiş
+  function liState(sid) {
+    if (consentOf(sid, 'linkedin_veli') && consentOf(sid, 'linkedin_ogrenci')) return 'ok';
+    return liWithdrawn(sid) ? 'off' : 'ask';
+  }
+  function liWithdrawn(sid) {
+    return ['linkedin_veli', 'linkedin_ogrenci'].map(function (k) { return state.consents.filter(function (c) { return c.sid === sid && c.kind === k; })[0]; })
+      .filter(function (c) { return c && c.reason === 'geri_alindi'; })[0] || null;
+  }
+  var LI_SIL = 'Daha önce eklenen bir kaydı kaldırmak için öğrenci LinkedIn\'de profilini açar, “Lisanslar ve sertifikalar” bölümünde kaydı düzenler ve siler. Dijital Portfolyom LinkedIn\'deki kaydı silemez.';
+  function liOffText(sid) {
+    var c = liWithdrawn(sid);
+    return (c && c.by === 'ogrenci' ? 'Öğrenci LinkedIn onayını' : 'LinkedIn rızanızı') + (c ? ' ' + esc(untilText(c.endedAt)) + ' tarihinde' : '') + ' geri ' + (c && c.by === 'ogrenci' ? 'aldı' : 'aldınız') + '; yeni kayıt eklenmez. ' + LI_SIL;
+  }
+  function paras(list) { return list.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join(''); }
+  function consentHtml(kind, boxId, extra) {
+    var t = state.texts[kind];
+    if (!t) return '<p class="f-err">Rıza metni yüklenemedi. Sayfayı yenileyin.</p>';
+    return '<div class="riza-t">' + paras(t.intro) + '</div>' + (extra || '') +
+      '<label class="chk riza-c" for="' + boxId + '"><input type="checkbox" id="' + boxId + '"><span>' + esc(t.statement) + '</span></label>' +
+      (t.outro.length ? '<div class="riza-t">' + paras(t.outro) + '</div>' : '');
+  }
+  function rizaFoot(kind) { return '<p class="p-note mono riza-v">Metin sürümü ' + esc((state.texts[kind] || {}).version || '') + '</p>'; }
+  function renderShareConsent(sid) {
+    var have = consentOf(sid, 'paylasim');
+    if (have) ui.askShare = false;
+    $('share-make').hidden = ui.askShare;
+    $('share-riza').innerHTML = ui.askShare
+      ? '<form class="riza" id="riza-share" novalidate><h3 class="sub-h" id="riza-share-h" tabindex="-1">Paylaşım için açık rızanız</h3>' +
+        (openConsent(sid, 'paylasim') ? '<p class="p-note">Metin değiştiği için rızanız yeniden isteniyor.</p>' : '') +
+        consentHtml('paylasim', 'rz-share') +
+        '<div class="f-actions"><button type="submit" class="btn pri">Rıza ver ve link oluştur</button><button type="button" class="btn" data-act="riza-share-no">Vazgeç</button>' +
+        '<span class="f-err" id="rz-share-err" role="alert"></span></div>' + rizaFoot('paylasim') + '</form>'
+      : (have ? '<p class="p-note riza-have">Paylaşım rızanız ' + esc(untilText(have.at)) + ' tarihinde alındı. Dilediğiniz an <a class="link" href="#hesap">Hesap ayarları</a> sayfasından geri alabilirsiniz.</p>' : '');
+  }
+  function giveShare() {
+    var err = $('rz-share-err'), sid = state.cur;
+    if (!$('rz-share').checked) { err.textContent = 'Devam etmek için kutuyu işaretleyin ya da vazgeçin.'; $('rz-share').focus(); return; }
+    // Rıza yazılıp link açılamazsa (ör. link sınırı) kutu kapanmış olur; hata o zaman panelin kendi satırına yazılır.
+    run(D.giveShareConsent(sid, state.texts.paylasim.version).then(function () { ui.askShare = false; return makeShare(); }), null,
+      { set textContent(v) { ($('rz-share-err') || $('share-err')).textContent = v; } });
+  }
+  function makeShare() {
+    var after = function () { return refresh(); };
+    return D.createShare(state.cur, +$('share-days').value, !$('share-only').checked, $('share-scope').value)
+      .then(after, function (e) { return after().then(function () { throw e; }); });
+  }
+  /* Ekran 3a ve 3b. Velinin sayfası bitince hiçbir şey kaydedilmez; iki onay, öğrenci kendi sayfasını onaylayınca birlikte yazılır. */
+  function renderRiza() {
+    var f = ui.li, st = f ? C.student(state, f.sid) : null;
+    if (!st || state.me.kids.indexOf(f.sid) < 0 || !C.linkedinOk(st.grade)) { ui.li = null; go('veli'); return; }
+    var d = state.docs.filter(function (x) { return x.id === f.rid; })[0], rec = d ? '<p>Eklenmek istenen kayıt: <b>' + esc(d.title) + '</b> · ' + esc(d.by) + '</p>' : '';
+    $('riza-body').innerHTML = f.step === 1
+      ? '<header class="vhead"><p class="eyebrow">LINKEDIN · 1 / 2 · VELİ</p><h1 id="riza-h" tabindex="-1">LinkedIn için açık rızanız</h1>' + rec + '</header>' +
+        '<form class="form riza" id="riza-veli" novalidate>' + consentHtml('linkedin_veli', 'rz-veli') +
+        '<div class="f-actions"><button type="submit" class="btn pri">Rıza veriyorum, öğrenci sayfasına geç</button><button type="button" class="btn" data-act="riza-no">Rıza vermiyorum</button>' +
+        '<span class="f-err" id="rz-err" role="alert"></span></div>' + rizaFoot('linkedin_veli') + '</form>' +
+        '<p class="p-note riza-n">Sonraki sayfayı ' + esc(st.name) + ' kendisi okuyup onaylar. İki onay birlikte kaydedilir; biri eksikse hiçbir şey kaydedilmez.</p>'
+      : '<header class="vhead"><p class="eyebrow">LINKEDIN · 2 / 2 · ÖĞRENCİ</p><h1 id="riza-h" tabindex="-1">Bu sayfa senin için</h1>' + rec + '</header>' +
+        '<form class="form riza" id="riza-ogrenci" novalidate>' +
+        consentHtml('linkedin_ogrenci', 'rz-ogr', '<div class="riza-ad"><label for="rz-ad">Adın ve soyadın</label><input id="rz-ad" type="text" maxlength="120" autocomplete="off" spellcheck="false"></div>') +
+        '<div class="f-actions"><button type="submit" class="btn pri">Onaylıyorum</button><button type="button" class="btn" data-act="riza-no">Onay vermiyorum</button>' +
+        '<span class="f-err" id="rz-err" role="alert"></span></div>' + rizaFoot('linkedin_ogrenci') + '</form>';
+  }
+  function rizaStep(n) { ui.li.step = n; renderRiza(); window.scrollTo(0, 0); if ($('riza-h')) $('riza-h').focus(); }
+  function rizaVeli() {
+    if (!$('rz-veli').checked) { $('rz-err').textContent = 'Rıza veriyorsanız kutuyu işaretleyin.'; $('rz-veli').focus(); return; }
+    ui.li.version = state.texts.linkedin_veli.version;
+    rizaStep(2);
+  }
+  function rizaOgrenci() {
+    var f = ui.li, name = clean($('rz-ad').value, 120), err = $('rz-err');
+    if (name.length < 3) { err.textContent = 'Adını ve soyadını yaz.'; $('rz-ad').focus(); return; }
+    if (!$('rz-ogr').checked) { err.textContent = 'Onay veriyorsan kutuyu işaretle.'; $('rz-ogr').focus(); return; }
+    run(D.giveLinkedinConsent(f.sid, f.version, state.texts.linkedin_ogrenci.version, name).then(function () {
+      ui.li = null; state.cur = f.sid;
+      if (f.rid) { ui.open[f.rid] = true; ui.fresh = f.rid; }
+      return D.loadAll().then(function (data) { apply(data); go('veli'); flash('İki onay kaydedildi. “LinkedIn profiline ekle” bağlantısı açıldı.'); });
+    }), null, err);
+  }
+  function rizaNo() { ui.li = null; go('veli'); flash('Onay verilmedi; hiçbir şey kaydedilmedi. Portfolyo aynen kullanılır.'); }
+
+  /* ---------- Hesap ayarları: verilen rızalar ve geri alma ---------- */
+  function rizaRow(st, kind) {
+    var c = openConsent(st.id, kind), old = c && !consentOf(st.id, kind), key = st.id + ':' + kind, nLinks, note;
+    var lead = '<li' + (ui.wd === key ? ' class="ask"' : '') + '><div><b>' + esc(RIZA[kind]) + '</b><small>';
+    if (!c) {
+      note = kind === 'paylasim' ? 'Verilmedi. İlk paylaşım linki oluşturulurken istenir.'
+        : (liWithdrawn(st.id) ? 'Geçerli değil.' : 'Verilmedi. 11. ve 12. sınıfta, ilk LinkedIn eklemesinde istenir.');
+      return lead + esc(note) + '</small></div></li>';
+    }
+    note = (c.by === 'ogrenci' ? esc(c.name) + ', ' : '') + esc(fmtWhen(c.at)) + ' · metin sürümü ' + esc(c.version) + (old ? ' · metin değişti, yeni işlemde yeniden istenir' : '');
+    if (ui.wd !== key) return lead + note + '</small></div><button type="button" class="link del" data-act="wd-ask" data-id="' + esc(key) + '">Geri al</button></li>';
+    nLinks = state.links.filter(function (l) { return l.sid === st.id && l.active; }).length;
+    return lead + note + '</small></div><p class="p-note" style="margin-top:8px">' + (kind === 'paylasim'
+      ? (nLinks ? 'Açık ' + nLinks + ' paylaşım linki hemen kapanır.' : 'Açık paylaşım linki yok.') + ' Yeni link için rıza yeniden istenir.'
+      : 'LinkedIn\'e yeni kayıt eklenmez. ' + esc(LI_SIL)) + '</p>' +
+      '<div class="f-actions"><button type="button" class="btn" data-act="wd-yes" data-id="' + esc(key) + '">Geri almayı onayla</button><button type="button" class="link" data-act="wd-no">Vazgeç</button></div></li>';
+  }
+  function renderHesap() {
+    var kids = state.me.kids.map(function (id) { return C.student(state, id); }).filter(Boolean);
+    $('hesap-riza').innerHTML = kids.length ? kids.map(function (st) {
+      var off = liWithdrawn(st.id) && liState(st.id) === 'off';
+      return '<section class="panel riza-k"><h2>' + esc(st.name) + '</h2><ul class="recent">' + ['paylasim', 'linkedin_veli', 'linkedin_ogrenci'].map(function (k) { return rizaRow(st, k); }).join('') + '</ul>' +
+        (off ? '<p class="p-note riza-off">' + liOffText(st.id) + '</p>' +
+          (C.linkedinOk(st.grade) ? '<div class="f-actions"><button type="button" class="btn" data-act="li-ask" data-id="" data-sid="' + esc(st.id) + '">LinkedIn için yeniden rıza ver</button></div>' : '') : '') + '</section>';
+    }).join('') : '<p class="empty">Bu hesaba bağlı portfolyo yok.</p>';
+    var past = state.consents.filter(function (c) { return c.endedAt; });
+    $('hesap-gecmis').innerHTML = past.length ? '<h2>Biten rızalar</h2><ul class="recent">' + past.map(function (c) {
+      var s = C.student(state, c.sid);
+      return '<li><div><b>' + esc(RIZA[c.kind]) + '</b><small>' + esc([s ? s.name : 'Bağlı olmayan portfolyo', fmtWhen(c.at) + ' tarihinde verildi', 'metin sürümü ' + c.version].join(' · ')) + '</small></div>' +
+        '<span class="when">' + esc(fmtWhen(c.endedAt)) + '<br>' + esc(RIZA_SON[c.reason] || 'bitti') + '</span></li>';
+    }).join('') + '</ul>' : '';
   }
   function linksHtml(st) {
     var h = '<ul class="links">' + (st.insts.length ? st.insts.map(function (id) {
@@ -3127,6 +3312,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     var keepScope = $('share-scope').value;
     $('share-scope').innerHTML = opts(scopes, seen[keepScope] ? keepScope : '');
     $('share-state').innerHTML = shareHtml();
+    renderShareConsent(st.id);
     $('links-state').innerHTML = linksHtml(st);
     $('v-audit').innerHTML = auditHtml(state.audit.filter(function (a) { return a.sid === st.id; }), 'veli', 'v-audit-more');
     $('erase-box').innerHTML = eraseHtml(st);
@@ -3894,7 +4080,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
   }
 
   /* ---------- Gezinme ---------- */
-  var RENDER = { tanitim: renderTan, giris: renderLogin, kurum: renderKurum, veli: renderVeli, rapor: renderRep, dogrula: renderVer, paylasim: renderPay, yonetim: renderYon };
+  var RENDER = { tanitim: renderTan, giris: renderLogin, kurum: renderKurum, veli: renderVeli, rapor: renderRep, dogrula: renderVer, paylasim: renderPay, yonetim: renderYon, riza: renderRiza, hesap: renderHesap };
   function route() {
     var h = (window.location.hash || '').replace(/^#\/?/, '');
     var m = /^d\/([A-Za-z0-9-]{4,40})$/.exec(h);
@@ -4061,7 +4247,21 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
         break;
       case 'links-toggle': ui.links = !ui.links; if (ui.links) { ui.share = false; ui.decl = false; } renderVeli(); break;
       case 'share-make':
-        run(D.createShare(state.cur, +$('share-days').value, !$('share-only').checked, $('share-scope').value).then(function () { return refresh(); }), null, $('share-err'));
+        if (!consentOf(state.cur, 'paylasim')) {     // ilk link: önce açık rıza (Ekran 2)
+          $('share-err').textContent = ''; ui.askShare = true; renderVeli(); $('riza-share-h').focus();
+        } else run(makeShare(), null, $('share-err'));
+        break;
+      case 'riza-share-no': ui.askShare = false; renderVeli(); $('share-make').focus(); break;
+      case 'li-ask': ui.li = { sid: sid, rid: id, step: 1, version: '' }; go('riza'); if ($('riza-h')) $('riza-h').focus(); break;
+      case 'riza-no': rizaNo(); break;
+      case 'wd-ask': ui.wd = id; renderHesap(); break;
+      case 'wd-no': ui.wd = ''; renderHesap(); break;
+      case 'wd-yes':
+        ui.wd = ''; s = id.split(':');
+        run(D.withdrawConsent(s[0], s[1]).then(function () {
+          flash(s[1] === 'paylasim' ? 'Paylaşım rızanız geri alındı; açık bütün paylaşım linkleri kapandı.' : (s[1] === 'linkedin_ogrenci' ? 'Öğrencinin LinkedIn onayı' : 'LinkedIn rızanız') + ' geri alındı; yeni kayıt eklenmez.');
+          return refresh();
+        }));
         break;
       case 'share-close': run(D.revokeShare(id).then(function () { return refresh(); }), null, $('share-err')); break;
       case 'share-open':
@@ -4207,6 +4407,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
     else if (f === 'stu-form') addStudent();
     else if (f === 'bulk-form') bulkCheck();
     else if (f === 'att-form') attach();
+    else if (f === 'riza-share') giveShare();
+    else if (f === 'riza-veli') rizaVeli();
+    else if (f === 'riza-ogrenci') rizaOgrenci();
     else if (f === 'ver-form') openBadge($('ver-code').value);
     else if (f === 't-form') applyInst();
     else if (f === 'login-form') { if (ui.codeSent) verifyLogin(); else sendCode(); }
@@ -4239,7 +4442,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0
   });
   document.addEventListener('change', function (ev) {
     var t = ev.target;
-    if (t.id === 'cur-student') { state.cur = t.value; ui.del = null; ui.unlink = ''; renderVeli(); }
+    if (t.id === 'cur-student') { state.cur = t.value; ui.askShare = false; ui.del = null; ui.unlink = ''; renderVeli(); }
     else if (t.id === 'rep-student') { ui.repSid = t.value; ui.scope = ''; ui.pdfMsg = ''; renderRep(); }
     else if (t.id === 'rep-scope') { ui.scope = t.value; ui.pdfMsg = ''; renderRep(); }
     else if (t.id === 'rep-declared') { state.rep.declared = t.checked; ui.pdfMsg = ''; renderRep(); }
